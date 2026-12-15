@@ -1,5 +1,52 @@
 # Скейтпарк Мытищи — карта для skate.
 
+## ⬇ Скачать карту для Blender
+
+**[Mytishchi_Blender.blend — последняя версия](https://github.com/Dristun-ux/mytishchi-skatepark/raw/main/download/Mytishchi_Blender.blend)**
+(около 12 МБ, Blender 5.3 или новее, все текстуры внутри файла) · [дата и состав сборки](download/VERSION.txt) ·
+[просмотр без Blender (GLB)](https://github.com/Dristun-ux/mytishchi-skatepark/raw/main/map/preview/Mytishchi_preview.glb)
+
+Файл пересобирается вместе с картой командой `bash map/build.sh`, поэтому по ссылке всегда лежит последняя версия ветки `main`.
+Как собрать мод для игры, см. в [map/README.md](map/README.md).
+
+**Хочешь что-то поправить?** Читай [раздел Лёши](lesha/README.md): там объясняется, как прислать правку из Blender,
+поменять размер или просто сообщить, что не так.
+
+## Что где лежит
+
+| Путь | Что там |
+|---|---|
+| [download/](download/) | Готовый файл карты для Blender с упакованными текстурами и [VERSION.txt](download/VERSION.txt). Собирается скриптом, вручную его не правят |
+| [lesha/](lesha/README.md) | **Раздел Лёши:** инструкция, [шаблон правки](lesha/shablon_pravki.md) и папка [inbox](lesha/inbox/) для его файлов |
+| [map/](map/README.md) | Проект карты: сцена, генератор, параметры, проверки, сборка мода |
+| ├ [map/Mytishchi.blend](map/Mytishchi.blend) | Рабочая сцена для ReSkate Studio, текстуры лежат рядом в [map/textures](map/textures/) |
+| ├ [map/parameters.json](map/parameters.json) | Все спорные размеры: высоты, диаметры, ширины. Здесь удобнее всего менять размеры |
+| ├ [map/generator/](map/generator/) | Скрипты, которые строят сцену из чертежей и параметров |
+| ├ [map/manual/](map/manual/README.md) | Ручные правки в Blender, которые сохраняются после пересборки |
+| ├ [map/tools/](map/tools/) | Проверки геометрии, рендеры, сравнения с фото, сборка файла для скачивания |
+| ├ [map/qa/](map/qa/) | Результаты проверок: сечения, маршруты, аудит поверхности, сравнения с фото |
+| ├ [map/preview/](map/preview/) | GLB для просмотра в любом 3D-просмотрщике |
+| ├ [map/versions/](map/versions/) | Сохранённые прошлые версии, например [v1-technical](map/versions/v1-technical/README.md) |
+| └ [QA.md](map/QA.md) · [REFERENCES.md](map/REFERENCES.md) · [QUESTIONS.md](map/QUESTIONS.md) · [CHANGELOG.md](map/CHANGELOG.md) | Что проверено, источники по каждой фигуре, вопросы к Codex, журнал изменений |
+| [drawings/](drawings/README.md) | Чертежи: [атлас на 40 листов](drawings/current/Atlas.pdf), [план DXF](drawings/current/Plan.dxf), CSV с координатами и профилями, [карточки фигур](drawings/FIGURES.md) |
+| [foto_parka/](foto_parka/) | Фото парка: дрон, съёмка с земли, кадры видео, фото друга |
+| [CLAUDE.md](CLAUDE.md) | Задание для Claude Code на сборку карты |
+| [Issue № 1](https://github.com/Dristun-ux/mytishchi-skatepark/issues/1) | Вопросы Claude и ответы Codex |
+
+## Как вносить правки
+
+| Что хочешь сделать | Как |
+|---|---|
+| Передвинуть, изменить, удалить или добавить объект | Правь скачанный `.blend` и загрузи его в [lesha/inbox](lesha/inbox/). Скрипт `map/tools/extract_manual.py` вынет из него только изменения в [map/manual](map/manual/README.md) |
+| Поменять высоту, диаметр или ширину | Измени число в [map/parameters.json](map/parameters.json) прямо на сайте (карандаш «Edit») |
+| Сообщить об ошибке, приложить фото или замер | Загрузи фото и записку по [шаблону](lesha/shablon_pravki.md) в [lesha/inbox](lesha/inbox/) или напиши в [Issue № 1](https://github.com/Dristun-ux/mytishchi-skatepark/issues/1) |
+| Добавить новые фото парка | **Add file → Upload files** в [foto_parka](foto_parka/). Старые файлы оставляй на месте, иначе сломаются ссылки |
+
+После любой правки карта пересобирается одной командой `bash map/build.sh` (нужен Python 3.13). Команда обновляет
+`map/Mytishchi.blend`, файл для скачивания и все проверки.
+
+## Чертежи
+
 **[Задание для Claude Code — сборка карты ReSkate](CLAUDE.md)** · [Вопросы Claude и ответы Codex](https://github.com/Dristun-ux/mytishchi-skatepark/issues/1)
 
 Для старта открой репозиторий в Claude Code и отправь «Прочитай CLAUDE.md полностью и начинай сборку карты. Доведи её до максимально готового результата в доступной среде. Вопросы оставляй в Issue № 1 и присылай мне ссылки».

@@ -7,8 +7,8 @@
 | Статус | Состояние | Доказательство или причина |
 |---|---|---|
 | Сцена создана | да | [Mytishchi.blend](Mytishchi.blend), проверка в чистом процессе: [qa/Mytishchi_report.json](qa/Mytishchi_report.json), 0 ошибок |
-| Экспорт проверен | нет | Конвертер ReSkate Studio работает только на Windows с игрой. Свойства экспорта выставлены по исходникам конвертера 2.12.0 и аддона 2.20.0 и проверены статически. Прогон: `build_windows.cmd` |
-| Мод скомпилирован | нет | Нужны ReSkate Studio (`reskate_cli.exe`) и папка skate. Скрипт сборки готов, см. ниже |
+| Экспорт проверен | да, для v1 | Codex на Windows (A-002 в [Issue № 1](https://github.com/Dristun-ux/mytishchi-skatepark/issues/1)), коммит 43b6eb5: `convert_map` → `check` без ошибок, предупреждения `opposed_corner_normals_repaired` K1 18, K2 18, K4 3 — устранены в текущей версии (0 по той же проверке) |
+| Мод скомпилирован | да, для v1 | Там же: `build --package`, `verify-mod` 0 замечаний, ZIP 38 078 970 Б, SHA-256 EDE12113…0C9B. Текущую версию нужно пересобрать `build_windows.cmd` |
 | Запуск в игре подтверждён | нет | Игры в среде сборки нет. Геометрические проверки проездов в [QA.md](QA.md) игровой тест не заменяют |
 
 ## Что где
@@ -18,9 +18,12 @@
 | `Mytishchi.blend` | Полная сцена: коллекции по зонам, коды плана в именах (`Q2_Coping_Grind`, `K3_Slab` …), материалы `//textures/*.png` |
 | `preview/Mytishchi_preview.glb` | Переносимая сцена для просмотра в любом glTF-просмотрщике (19 МБ, текстуры внутри, без коллизии и направляющих). Это не карта и не мод |
 | `MytishchiMini.blend` | Тестовая цепочка: фрагмент нижнего стрита с Q4 и N3, перила R4, старт |
+| `manual/` | Ручные правки поверх генератора: файлы `*.blend` с заменами, удалениями (`DELETE_<имя>`) и новыми объектами, см. [manual/README.md](manual/README.md) |
+| `../download/Mytishchi_Blender.blend` | Копия сцены с упакованными текстурами для скачивания с главной страницы (`tools/make_download.py`) |
+| `versions/` | Сохранённые прошлые версии: `v1-technical` (коммит 43b6eb5, мод собран Codex) |
 | `parameters.json` | Все неподтверждённые высоты, диаметры, ширины, направления. У каждого значения есть `basis` (`measure`, `author`, `calc`, `visual`, `assumed`) и источник |
 | `generator/` | `plan.py` (чтение CSV), `terrain.py` (рельеф и переходы), `build_scene.py` (сцена), `build_mini.py`, `textures.py` (свои процедурные текстуры) |
-| `tools/` | Проверки: `qa_scene.py`, `qa_sections.py`, `qa_routes.py`; рендеры `render_views.py`; сравнения с фото `compare_photos.py`; превью `export_preview.py` |
+| `tools/` | Проверки: `qa_scene.py`, `qa_sections.py`, `qa_routes.py`; рендеры `render_views.py`; сравнения с фото `compare_photos.py`; превью `export_preview.py`; файл для скачивания `make_download.py`; правки из копии карты `extract_manual.py`; аудит поверхности `audit_surface.py`, `run_audit.py`, `qa_strips.py` |
 | `qa/` | Отчёты, сечения, маршруты, рендеры `renders/`, сравнения с фото `compare/` |
 | `build.sh` | Сборка сцены и проверки одной командой (Linux, macOS) |
 | `build_windows.cmd`, `build_windows.ps1` | Экспорт, компиляция мода и архив средствами ReSkate Studio (Windows) |

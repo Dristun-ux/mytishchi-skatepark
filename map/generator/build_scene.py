@@ -1088,6 +1088,7 @@ def build(out_path: Path):
         e["bus_stop_shelter"] = False
     guides(m, coll("95_Guides"))
     cameras(P, coll("99_Cameras"))
+    apply_manual_edits(coll("90_Manual"))
     sc["mytishchi_generator"] = "map/generator/build_scene.py"
     sc["mytishchi_parameters_version"] = int(P.data.get("version", 1))
     out_path.parent.mkdir(parents=True, exist_ok=True)
@@ -1269,6 +1270,78 @@ def guides(m, c):
 def cameras(P, c):
     """Cameras for the photo comparisons (map/qa/compare); not exported (hide_render on the objects)."""
     pass
+
+
+def apply_manual_edits(c_manual):
+    """Hand-made edits kept apart from the generator (map/manual/*.blend, see map/manual/README.md).
+
+    Every object of a manual file is appended after the generated scene, in file name order:
+      * same name as a generated object -> the generated object is replaced (keeps its collection),
+      * name starting with DELETE_<name>  -> the generated object <name> is removed (marker not kept),
+      * any other name                     -> added to the collection 90_Manual.
+    Materials, textures and ReSkate settings come with the appended objects.
+    """
+    folder = ROOT / "map" / "manual"
+    files = sorted(folder.glob("*.blend")) if folder.is_dir() else []
+    log = []
+    for f in files:
+        with bpy.data.libraries.load(str(f), link=False) as (src, dst):
+            names = list(src.objects)
+            dst.objects = list(names)
+        for name, ob in zip(names, dst.objects):
+            if ob is None:
+                continue
+            if name.startswith("DELETE_"):
+                target = bpy.data.objects.get(name[len("DELETE_"):])
+                if target is not None:
+                    bpy.data.objects.remove(target, do_unlink=True)
+                    log.append(f"{f.name}: removed {name[len('DELETE_'):]}")
+                bpy.data.objects.remove(ob, do_unlink=True)
+                continue
+            old = bpy.data.objects.get(name)
+            if old is not None and old is not ob:
+                cols = list(old.users_collection)
+                bpy.data.objects.remove(old, do_unlink=True)
+                ob.name = name
+                for col in cols:
+                    col.objects.link(ob)
+                log.append(f"{f.name}: replaced {name}")
+            else:
+                c_manual.objects.link(ob)
+                log.append(f"{f.name}: added {ob.name}")
+    # appended materials that share a generated material's name ("concrete.001") use the generated one,
+    # so the scene keeps one material per surface; new materials keep their own, packed images are written out
+    import re
+    for ob in bpy.data.objects:
+        for slot in ob.material_slots:
+            m = slot.material
+            if m is None:
+                continue
+            base = re.sub(r"\.\d{3}$", "", m.name)
+            if base != m.name and base in bpy.data.materials:
+                slot.material = bpy.data.materials[base]
+    for m in list(bpy.data.materials):
+        if m.users == 0:
+            bpy.data.materials.remove(m)
+    for img in list(bpy.data.images):
+        if img.users == 0:
+            bpy.data.images.remove(img)
+    tex_dir = ROOT / "map" / "textures" / "manual"
+    for img in bpy.data.images:
+        if img.packed_file is None:
+            continue
+        ext = ".jpg" if img.file_format == "JPEG" else ".png"
+        tex_dir.mkdir(parents=True, exist_ok=True)
+        name = re.sub(r"[^A-Za-z0-9_.-]+", "_", img.name)
+        if not name.lower().endswith(ext):
+            name += ext
+        (tex_dir / name).write_bytes(img.packed_file.data)
+        img.unpack(method="REMOVE")
+        img.filepath = "//textures/manual/" + name
+        log.append(f"texture written: textures/manual/{name}")
+    bpy.context.scene["mytishchi_manual_edits"] = "\n".join(log)
+    for line in log:
+        print("manual edit:", line)
 
 
 if __name__ == "__main__":
