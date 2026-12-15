@@ -96,11 +96,29 @@ def main(blend):
         open_e = ek[cnt == 1]
         over = ek[cnt > 2]
         mid = (uniq[open_e[:, 0]] + uniq[open_e[:, 1]]) / 2
-        # the world border is the only allowed open boundary
-        xmin, ymin = uniq[:, 0].min(), uniq[:, 1].min()
-        xmax, ymax = uniq[:, 0].max(), uniq[:, 1].max()
-        border = (np.abs(mid[:, 0] - xmin) < 1e-3) | (np.abs(mid[:, 0] - xmax) < 1e-3) | \
-                 (np.abs(mid[:, 1] - ymin) < 1e-3) | (np.abs(mid[:, 1] - ymax) < 1e-3)
+        # the outer border of the ground (world box, or the outline of a cut fragment) is the only allowed
+        # open boundary: group open edges into connected chains, the chain with the largest extent is the border
+        parent = {}
+
+        def find(a):
+            while parent.setdefault(a, a) != a:
+                parent[a] = parent[parent[a]]
+                a = parent[a]
+            return a
+        for a, b in open_e:
+            ra, rb = find(int(a)), find(int(b))
+            if ra != rb:
+                parent[ra] = rb
+        comp = np.array([find(int(a)) for a in open_e[:, 0]]) if len(open_e) else np.zeros(0, int)
+        border = np.zeros(len(open_e), bool)
+        if len(open_e):
+            best, best_area = None, -1.0
+            for r in np.unique(comp):
+                pts = mid[comp == r][:, :2]
+                area = float(np.prod(np.ptp(pts, axis=0)))
+                if area > best_area:
+                    best, best_area = r, area
+            border = comp == best
         inner = open_e[~border]
         rep["ground_vertices_welded"] = int(len(uniq))
         rep["ground_open_edges_inside"] = int(len(inner))

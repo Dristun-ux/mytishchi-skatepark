@@ -26,7 +26,13 @@ def main(out=bs.ROOT / "map" / "MytishchiMini.blend"):
     res = build_mesh(verbose=False)
     m = res["model"]
     ground = bs.Ground(res)
-    bs.textures.build_all(bs.TEX_DIR, (8.19, 2.07))
+    court = m.court                        # same hoop position as build_scene.py
+    A = np.array(court.exterior.coords[0])
+    D = np.array(court.exterior.coords[3])
+    B = np.array(court.exterior.coords[1])
+    hoop = m.xy("H4").mean(axis=0)
+    bs.textures.build_all(bs.TEX_DIR, (float((hoop - A) @ (D - A) / np.linalg.norm(D - A)),
+                                       float((hoop - A) @ (B - A) / np.linalg.norm(B - A))))
     xyz, tris = res["xyz"], res["tris"]
     C = xyz[tris].mean(axis=1)
     x0, y0, x1, y1 = BOX

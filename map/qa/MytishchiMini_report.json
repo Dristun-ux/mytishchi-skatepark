@@ -1,0 +1,127 @@
+{
+ "file": "map/MytishchiMini.blend",
+ "blender": "5.3.1",
+ "errors": [],
+ "warnings": [],
+ "objects_total": 5,
+ "mesh_objects_exported": 4,
+ "triangles_total": 30393,
+ "collision_triangles": 30393,
+ "objects": {
+  "MINI_Street_Ground": {
+   "triangles": 19129,
+   "collision": "triangle_mesh",
+   "round_rail": false,
+   "materials": [
+    "concrete",
+    "concrete_street",
+    "grass",
+    "path",
+    "wall"
+   ]
+  },
+  "R4_Grind": {
+   "triangles": 3168,
+   "collision": "triangle_mesh",
+   "round_rail": true,
+   "materials": [
+    "rail_orange"
+   ]
+  },
+  "R4_Posts": {
+   "triangles": 160,
+   "collision": "convex_parts",
+   "round_rail": false,
+   "materials": [
+    "rail_orange"
+   ]
+  },
+  "Q4_Coping_Grind": {
+   "triangles": 7936,
+   "collision": "triangle_mesh",
+   "round_rail": true,
+   "materials": [
+    "coping_orange"
+   ]
+  }
+ },
+ "ground_vertices_welded": 9668,
+ "ground_open_edges_inside": 0,
+ "ground_edges_shared_by_more_than_two": 0,
+ "spawn": [
+  [
+   23.45,
+   -9.0,
+   0.02
+  ]
+ ],
+ "travel_points": [],
+ "textures": {
+  "concrete.png": {
+   "path": "//textures/concrete.png",
+   "relative": true,
+   "exists": true,
+   "size": [
+    1024,
+    1024
+   ],
+   "bytes": 930988
+  },
+  "concrete_street.png": {
+   "path": "//textures/concrete_street.png",
+   "relative": true,
+   "exists": true,
+   "size": [
+    1024,
+    1024
+   ],
+   "bytes": 719070
+  },
+  "grass.png": {
+   "path": "//textures/grass.png",
+   "relative": true,
+   "exists": true,
+   "size": [
+    1024,
+    1024
+   ],
+   "bytes": 1445125
+  },
+  "metal_orange.png": {
+   "path": "//textures/metal_orange.png",
+   "relative": true,
+   "exists": true,
+   "size": [
+    256,
+    256
+   ],
+   "bytes": 32059
+  },
+  "tiles.png": {
+   "path": "//textures/tiles.png",
+   "relative": true,
+   "exists": true,
+   "size": [
+    1024,
+    1024
+   ],
+   "bytes": 455744
+  },
+  "wall.png": {
+   "path": "//textures/wall.png",
+   "relative": true,
+   "exists": true,
+   "size": [
+    1024,
+    1024
+   ],
+   "bytes": 541866
+  }
+ },
+ "texture_bytes": 4124852,
+ "materials": 7,
+ "round_rails": [
+  "Q4_Coping_Grind",
+  "R4_Grind"
+ ]
+}
