@@ -31,6 +31,7 @@ import shapely  # noqa: E402
 from shapely.geometry import LineString, Point, Polygon  # noqa: E402
 
 import textures  # noqa: E402
+import uvmap  # noqa: E402
 from plan import Params, load_xy  # noqa: E402
 from terrain import build_mesh, densify  # noqa: E402
 
@@ -396,15 +397,17 @@ def build_terrain(res, P):
         F = inv.reshape(-1, 3)
         mats = sorted(set(mat[sel]))
         fm = [mats.index(x) for x in mat[sel]]
-        # per loop UVs: court in court frame, others box mapped in world metres
+        # per loop UVs: court in the court frame; everything else continuous and metric (uvmap.py),
+        # seams only on creases above 30 degrees and on material borders
         co = V[F].reshape(-1, 3)
-        p = V[F]
-        nrm = np.cross(p[:, 1] - p[:, 0], p[:, 2] - p[:, 0])
-        nrm /= np.maximum(np.linalg.norm(nrm, axis=1, keepdims=True), 1e-12)
-        ln = np.repeat(nrm, 3, axis=0)
         lm = np.repeat(np.array([mat[s] for s in sel]), 3)
         sc = np.array([MATS[x][1] or 1.0 for x in lm])
-        uv = box_uv(co, ln, sc[:, None])
+        fm_arr = np.asarray(fm)
+        skip = {mats.index("court")} if "court" in mats else set()
+        cuv, rep = uvmap.continuous_uv(V, F, fm_arr, crease_deg=30.0, iters=10, skip=skip)
+        uv = cuv.reshape(-1, 2) / sc[:, None]
+        res.setdefault("uv_report", {})[oname] = rep
+        print(f"  uv {oname}: {rep['islands']} islands, stretch p95 {rep['stretch_p95']:.3f}, flipped {rep['flipped']}")
         isc = lm == "court"
         if np.any(isc):
             rel = co[isc, :2] - A

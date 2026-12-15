@@ -3,7 +3,7 @@
  "blender": "5.3.1",
  "errors": [],
  "warnings": [],
- "objects_total": 309,
+ "objects_total": 331,
  "mesh_objects_exported": 202,
  "triangles_total": 220705,
  "collision_triangles": 196281,
@@ -1865,7 +1865,7 @@
   }
  },
  "texture_bytes": 6939153,
- "materials": 21,
+ "materials": 25,
  "round_rails": [
   "L_Coping_Grind",
   "Q1_Coping_Grind",
