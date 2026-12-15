@@ -3,10 +3,10 @@
  "blender": "5.3.1",
  "errors": [],
  "warnings": [],
- "objects_total": 310,
- "mesh_objects_exported": 203,
- "triangles_total": 253345,
- "collision_triangles": 232661,
+ "objects_total": 309,
+ "mesh_objects_exported": 202,
+ "triangles_total": 261129,
+ "collision_triangles": 236869,
  "objects": {
   "U_Bowl_Ground": {
    "triangles": 120674,
@@ -427,7 +427,7 @@
    ]
   },
   "K1_Slab": {
-   "triangles": 588,
+   "triangles": 1064,
    "collision": "triangle_mesh",
    "round_rail": false,
    "materials": [
@@ -443,7 +443,7 @@
    ]
   },
   "K1_Edge_Steel": {
-   "triangles": 1776,
+   "triangles": 2160,
    "collision": "none",
    "round_rail": false,
    "materials": [
@@ -451,7 +451,7 @@
    ]
   },
   "K2_Slab": {
-   "triangles": 468,
+   "triangles": 2260,
    "collision": "triangle_mesh",
    "round_rail": false,
    "materials": [
@@ -467,7 +467,7 @@
    ]
   },
   "K2_Edge_Steel": {
-   "triangles": 1416,
+   "triangles": 1632,
    "collision": "none",
    "round_rail": false,
    "materials": [
@@ -475,23 +475,15 @@
    ]
   },
   "K3_Slab": {
-   "triangles": 412,
+   "triangles": 1244,
    "collision": "triangle_mesh",
    "round_rail": false,
    "materials": [
     "concrete"
    ]
   },
-  "K3_Supports": {
-   "triangles": 12,
-   "collision": "convex_parts",
-   "round_rail": false,
-   "materials": [
-    "concrete"
-   ]
-  },
   "K3_Edge_Steel": {
-   "triangles": 1248,
+   "triangles": 2520,
    "collision": "none",
    "round_rail": false,
    "materials": [
@@ -499,7 +491,7 @@
    ]
   },
   "K4_Slab": {
-   "triangles": 556,
+   "triangles": 1676,
    "collision": "triangle_mesh",
    "round_rail": false,
    "materials": [
@@ -515,7 +507,7 @@
    ]
   },
   "K4_Edge_Steel": {
-   "triangles": 1680,
+   "triangles": 3384,
    "collision": "none",
    "round_rail": false,
    "materials": [

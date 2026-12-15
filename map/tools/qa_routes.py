@@ -45,7 +45,9 @@ ROUTES = {
 RAILS = {"R1_Grind": (0.42, "R1"), "R2_Grind": (0.45, "R2"), "R3_Grind": (0.38, "R3"), "R4_Grind": (0.35, "R4"),
          "R5_Grind": (0.28, "R5")}
 LEDGES = {"M1_Ledge": 0.50, "M2_Ledge": 0.30, "M3M4_Ledge": 0.45, "M5_Ledge": 0.45, "E1E2_Ledge": 0.45,
-          "M6_Ledge": 0.45, "M7_Ledge": 0.30, "K1_Slab": 0.32, "K2_Slab": 0.37, "K3_Slab": 0.35, "K4_Slab": 0.56}
+          "M6_Ledge": 0.45, "M7_Ledge": 0.30}
+# court figures: maximum height of the top above the ground (profiles of sheets 11-14)
+KMAX = {"K1_Slab": 0.32, "K2_Slab": 0.37, "K3_Slab": 0.35, "K4_Slab": 0.56}
 
 
 def bvh_of(objs):
@@ -168,6 +170,19 @@ def main(blend):
         hg = tree_g.ray_cast(Vector((c[0], c[1], 20)), down)
         res["ledges"][oname] = {"design_height": h, "measured_at_centre": round(float(ht[0].z - hg[0].z), 3)
                                 if ht[0] is not None and hg[0] is not None else None}
+    res["court_figures"] = {}
+    for oname, h in KMAX.items():
+        ob = bpy.data.objects.get(oname)
+        if ob is None:
+            res["court_figures"][oname] = {"error": "missing"}
+            continue
+        V = np.array([ob.matrix_world @ v.co for v in ob.data.vertices])
+        hz = []
+        for x, y, z in V[V[:, 2] > np.percentile(V[:, 2], 50)]:
+            hg = tree_g.ray_cast(Vector((x, y, 20)), down)
+            if hg[0] is not None:
+                hz.append(z - hg[0].z)
+        res["court_figures"][oname] = {"design_max_height": h, "measured_max": round(float(max(hz)), 3)}
     out = ROOT / "map" / "qa" / "routes.json"
     out.write_text(json.dumps(res, indent=1, ensure_ascii=False), encoding="utf-8")
     try:
@@ -193,6 +208,8 @@ def main(blend):
         print("rail", k, v)
     for k, v in res["ledges"].items():
         print("ledge", k, v)
+    for k, v in res["court_figures"].items():
+        print("court figure", k, v)
     return res
 
 

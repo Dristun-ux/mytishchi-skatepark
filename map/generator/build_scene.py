@@ -608,75 +608,184 @@ def principal_axis(poly):
     return c, u, np.array([-u[1], u[0]])
 
 
+K_SHEETS = {"K1": 11, "K2": 12, "K3": 13, "K4": 14}
+
+
+def k_frame(D, sheet):
+    """Local (u, v) frame of a court figure: sheets 11-14 give the centre and the turn of view 0;
+    world = centre + R(angle) @ ((u, v) - centre of the local bounding box)."""
+    import re
+    keys = sorted(k for k in D if k[0] == sheet and k[1] == 0)
+    m = re.search(r"\(([-\d.]+),\s*([-\d.]+)\)\s*/\s*([+\-−]?\d+)", D[keys[0]]["name"])
+    c = np.array([float(m.group(1)), float(m.group(2))])
+    ang = math.radians(float(m.group(3).replace("−", "-")))
+    plan_uv = D[keys[0]]["pts"]
+    bc = (plan_uv.min(axis=0) + plan_uv.max(axis=0)) / 2
+    R = np.array([[math.cos(ang), -math.sin(ang)], [math.sin(ang), math.cos(ang)]])
+    return plan_uv, (lambda uv: (np.asarray(uv, float) - bc) @ R.T + c), ang
+
+
+def loop_branches(loop):
+    """Closed side-view loop (u, z) -> top(u) and underside(u) as sorted arrays."""
+    L = np.asarray(loop, float)
+    if np.allclose(L[0], L[-1]):
+        L = L[:-1]
+    i0 = int(np.argmin(L[:, 0] + 1e-3 * L[:, 1]))
+    L = np.roll(L, -i0, axis=0)
+    i1 = int(np.argmax(L[:, 0] + 1e-3 * L[:, 1]))
+    A = L[:i1 + 1]
+    B = np.vstack([L[i1:], L[:1]])
+    top, bot = (A, B) if A[:, 1].mean() >= B[:, 1].mean() else (B, A)
+
+    def fn(ch):
+        o = np.argsort(ch[:, 0], kind="stable")
+        u, z = ch[o, 0], ch[o, 1]
+        return u, z
+    return fn(top), fn(bot)
+
+
 def court_figure(name, poly, kind, P, ground, c):
-    """K1-K4: slabs on two supports, outlined in yellow steel (sheets 11-14)."""
+    """K1-K4 from the separate views of Details.csv (sheets 11-14): plan outline, side profile (view 1) or
+    cross profile (K2, view 2), supports from the DETAIL rectangles. Heights are scaled to parameters.json."""
+    from shapely.geometry import LineString as LS
+    from plan import load_details
+    D = load_details()
+    sheet = K_SHEETS[kind]
     spec = P[f"court_figures.{name}"]
-    pg = Polygon(poly).buffer(0)
-    pts = np.array(pg.exterior.coords)[:-1]
-    cen, u, v = principal_axis(pts)
-    su = (pts - cen) @ u
-    sv = (pts - cen) @ v
-    umin, umax = su.min(), su.max()
-    Lr = umax - umin
-    # width at both ends to orient profiles
-    w_lo = np.ptp(sv[su < umin + 0.25 * Lr]) if np.any(su < umin + 0.25 * Lr) else 0
-    w_hi = np.ptp(sv[su > umax - 0.25 * Lr]) if np.any(su > umax - 0.25 * Lr) else 0
-    if w_lo > w_hi:            # make +u point to the wide end
-        u = -u
-        v = -v
-        su = -su
-        umin, umax = -umax, -umin
     h = spec["h"]
-    th = 0.10
+    plan_uv, to_world, ang = k_frame(D, sheet)
+    pg = Polygon(plan_uv).buffer(0)
+    umin, vmin_all, umax, vmax_all = pg.bounds
+    Lu = umax - umin
+    views = {k: v for k, v in D.items() if k[0] == sheet}
+    # the profile is the widest piece of a view, the rest are support details
+    side = sorted([v["pts"] for k, v in views.items() if k[1] == 1], key=lambda a: -np.ptp(a[:, 0]))
+    cross = sorted([v["pts"] for k, v in views.items() if k[1] == 2], key=lambda a: -np.ptp(a[:, 0]))
+    sup = []          # (u0, u1, v0, v1, z_top) in local metres of the plan
+    if kind in ("K1", "K4"):
+        prof = side[0]
+        if kind == "K1":                       # rectangle slab 0.23-0.32 in view 1
+            top = (np.array([prof[:, 0].min(), prof[:, 0].max()]), np.full(2, prof[:, 1].max()))
+            bot = (top[0], np.full(2, prof[:, 1].min()))
+        else:
+            top, bot = loop_branches(prof)
+        su = Lu / np.ptp(prof[:, 0])          # side view length -> plan length
+        zs = h / top[1].max()
+        topf = lambda u, v: np.interp(u, umin + top[0] * su, top[1] * zs)
+        botf = lambda u, v: np.interp(u, umin + bot[0] * su, bot[1] * zs)
+        cr = cross[-1] if len(cross) > 1 else None
+        for pts in side[1:]:
+            if np.ptp(pts[:, 1]) > 0.06:      # posts (feet are 0.04 high)
+                vw = np.ptp(cr[:, 0]) if cr is not None and np.ptp(cr[:, 0]) < 0.2 else 0.08
+                sup.append((umin + pts[:, 0].min() * su, umin + pts[:, 0].max() * su, None, vw))
+        breaks = list(umin + top[0] * su) + list(umin + bot[0] * su)
+        vb = None
+    elif kind == "K3":
+        top, bot = loop_branches(side[0])
+        su = Lu / np.ptp(side[0][:, 0])
+        zs = h / top[1].max()
+        topf = lambda u, v: np.interp(u, umin + top[0] * su, top[1] * zs)
+        botf = lambda u, v: np.interp(u, umin + bot[0] * su, bot[1] * zs)
+        breaks = list(umin + top[0] * su) + list(umin + bot[0] * su)
+        vb = None
+    else:                                       # K2: cross profile across v (wallride on the low side)
+        cp = cross[0]
+        top, bot = loop_branches(cp)
+        zs = h / top[1].max()
+        topf = lambda u, v: np.interp(v, top[0], top[1] * zs)
+        botf = lambda u, v: np.interp(v, bot[0], bot[1] * zs)
+        breaks = []
+        vb = sorted(set(np.round(list(top[0]) + list(bot[0]) + [0.23, 0.35, 0.7, 0.95], 4)))
+        for pts in cross[1:]:
+            sup.append((umin + 0.20 * Lu - 0.08, umin + 0.20 * Lu + 0.08, (pts[:, 0].min(), pts[:, 0].max()), None))
+            sup.append((umin + 0.80 * Lu - 0.08, umin + 0.80 * Lu + 0.08, (pts[:, 0].min(), pts[:, 0].max()), None))
+    eps = 2e-3
+    us = list(np.linspace(umin + eps, umax - eps, max(8, int(math.ceil(Lu / 0.04)))))
+    us += [u for u in list(plan_uv[:, 0]) + breaks if umin + eps < u < umax - eps]
+    us = np.array(sorted(us))
+    us = us[np.concatenate([[True], np.diff(us) > 2e-3])]
 
-    def top_z(t):
-        """t in [0,1] along +u"""
-        if kind == "K4":
-            hl = spec.get("h_low", 0.32)
-            return hl + (h - hl) * np.clip((t - 0.45) / 0.55, 0, 1) ** 1.6
-        if kind == "K3":
-            return h * np.clip(t / 0.75, 0, 1) ** 1.0
-        return np.full_like(t, h)
-
-    # densify outline so the top can bend
-    ring = densify(np.vstack([pts, pts[:1]]), 0.06)[:-1]
-    t = ((ring - cen) @ u - umin) / Lr
-    zg = ground.z(ring)
-    ztop = zg + top_z(t)
-    zbot = ztop - th
-    if kind == "K3":
-        zbot = np.minimum(np.maximum(zg - 0.02, ztop - th), ztop - 0.01)
-    if kind == "K2":
-        # wallride slope from the ground on the low long side up to the break line (0.46 of 1.04)
-        tv = ((ring - cen) @ v - sv.min()) / max(np.ptp(sv), 1e-6)
-        ztop = zg + np.where(tv < 0.44, h * np.clip(tv / 0.44, 0, 1), h)
-        zbot = np.where(tv < 0.44, zg - 0.02, ztop - th)
-    V, F = prism(ring, 0, 0)
-    n = len(ring)
-    V[:n, 2] = zbot
-    V[n:, 2] = ztop
-    ob = make_mesh(f"{name}_Slab", V, F, ["concrete"], collection=c, mode="triangle_mesh")
-    fix_normals(ob)
+    def vrange(u):
+        g = pg.intersection(LS([(u, vmin_all - 1), (u, vmax_all + 1)]))
+        b = g.bounds
+        return b[1], b[3]
+    rows = []
+    for u in us:
+        v0, v1 = vrange(u)
+        if vb is None:
+            vv = np.array([v0, (v0 + v1) / 2, v1])
+        else:
+            vv = np.clip(np.array([v0] + [x for x in vb] + [v1]), v0, v1)
+        rows.append([(u, v) for v in vv])
+    rows = np.array(rows)                      # (nu, nv, 2)
+    nu, nv = rows.shape[:2]
+    flat = rows.reshape(-1, 2)
+    W = to_world(flat)
+    zg = ground.z(W)
+    zt = zg + np.array([topf(u, v) for u, v in flat])
+    zb = zg + np.array([botf(u, v) for u, v in flat])
+    zt = np.maximum(zt, zb + 0.008)
+    zb = np.maximum(zb, zg - 0.02)
+    zb = np.where(zb - zg < 0.005, zg - 0.02, zb)   # sit slightly into the ground where it touches
+    V = np.vstack([np.column_stack([W, zt]), np.column_stack([W, zb])])
+    N = nu * nv
+    idx = lambda i, j: i * nv + j
+    F = []
+    for i in range(nu - 1):
+        for j in range(nv - 1):
+            q = (idx(i, j), idx(i + 1, j), idx(i + 1, j + 1), idx(i, j + 1))
+            F += [(q[0], q[1], q[2]), (q[0], q[2], q[3])]
+            F += [(q[0] + N, q[2] + N, q[1] + N), (q[0] + N, q[3] + N, q[2] + N)]
+    for i in range(nu - 1):                    # long sides
+        for j in (0, nv - 1):
+            a0, a1 = idx(i, j), idx(i + 1, j)
+            F += [(a0, a0 + N, a1 + N), (a0, a1 + N, a1)]
+    for i in (0, nu - 1):                      # end caps
+        for j in range(nv - 1):
+            a0, a1 = idx(i, j), idx(i, j + 1)
+            F += [(a0, a0 + N, a1 + N), (a0, a1 + N, a1)]
+    # drop degenerate triangles from clipped v samples, then weld
+    Fk = []
+    for f in F:
+        A, B, C = V[f[0]], V[f[1]], V[f[2]]
+        if np.linalg.norm(np.cross(B - A, C - A)) > 1e-8:
+            Fk.append(f)
+    ob = make_mesh(f"{name}_Slab", V, Fk, ["concrete"], collection=c, mode="triangle_mesh")
+    import bmesh
+    bm = bmesh.new()
+    bm.from_mesh(ob.data)
+    bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=1e-5)
+    bmesh.ops.dissolve_degenerate(bm, dist=1e-6, edges=bm.edges)
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    bm.to_mesh(ob.data)
+    bm.free()
     out = [ob]
-    # supports (two blocks under the slab, leaving a gap)
+    # supports under the slab (convex parts), leaving the gap under the overhang open
     parts = []
-    for tt in (0.22, 0.78):
-        q = cen + u * (umin + tt * Lr)
-        zq = float(ground.z(q[None])[0])
-        ztq = zq + float(top_z(np.array([tt]))[0]) - th
-        if kind == "K2":
-            q = q + v * (sv.max() - 0.15)
-            ztq = zq + h - th
-        if ztq - zq > 0.03:
-            bv, bf = box(q[0], q[1], zq - 0.03, 0.16, 0.24, ztq - zq + 0.03, math.atan2(u[1], u[0]))
-            parts.append((bv, bf, 0))
+    for u0, u1, vr, vw in sup:
+        um = (u0 + u1) / 2
+        v0, v1 = vrange(um)
+        if vr is None:
+            vm = (v0 + v1) / 2
+            vr = (vm - vw / 2, vm + vw / 2)
+        q = np.array([[u0, vr[0]], [u1, vr[0]], [u1, vr[1]], [u0, vr[1]]])
+        Wq = to_world(q)
+        zq = float(np.min(ground.z(Wq)))
+        zt_s = float(min(botf(u, v) for u, v in q)) + zq
+        if zt_s - zq > 0.03:
+            parts.append(prism(Wq, zq - 0.03, zt_s + 0.005) + (0,))
     if parts:
         V2, F2, M2 = merge(parts)
         out.append(make_mesh(f"{name}_Supports", V2, F2, ["concrete"], M2, c, mode="convex_parts"))
     # yellow steel edging around the top outline
-    top_ring = np.column_stack([ring, ztop])
-    tv, tf = tube(np.vstack([top_ring, top_ring[:1]]), 0.012, 6, cap=False)
+    ring_ij = [(i, 0) for i in range(nu)] + [(nu - 1, j) for j in range(1, nv)] + \
+              [(i, nv - 1) for i in range(nu - 2, -1, -1)] + [(0, j) for j in range(nv - 2, 0, -1)]
+    ring = np.array([[V[idx(i, j), 0], V[idx(i, j), 1], V[idx(i, j), 2]] for i, j in ring_ij])
+    keep = np.concatenate([[True], np.linalg.norm(np.diff(ring, axis=0), axis=1) > 1e-4])
+    ring = ring[keep]
+    tv, tf = tube(np.vstack([ring, ring[:1]]), 0.012, 6, cap=False)
     out.append(make_mesh(f"{name}_Edge_Steel", tv, tf, ["steel_yellow"], collection=c, mode="none"))
+    ob["k_frame_deg"] = round(math.degrees(ang), 1)
     return out
 
 

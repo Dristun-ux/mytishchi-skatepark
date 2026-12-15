@@ -336,22 +336,24 @@
   "M7_Ledge": {
    "design_height": 0.3,
    "measured_at_centre": 0.3
-  },
+  }
+ },
+ "court_figures": {
   "K1_Slab": {
-   "design_height": 0.32,
-   "measured_at_centre": 0.32
+   "design_max_height": 0.32,
+   "measured_max": 0.32
   },
   "K2_Slab": {
-   "design_height": 0.37,
-   "measured_at_centre": 0.187
+   "design_max_height": 0.37,
+   "measured_max": 0.37
   },
   "K3_Slab": {
-   "design_height": 0.35,
-   "measured_at_centre": 0.233
+   "design_max_height": 0.35,
+   "measured_max": 0.35
   },
   "K4_Slab": {
-   "design_height": 0.56,
-   "measured_at_centre": 0.336
+   "design_max_height": 0.56,
+   "measured_max": 0.563
   }
  }
 }
