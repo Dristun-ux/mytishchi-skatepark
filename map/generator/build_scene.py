@@ -700,6 +700,12 @@ def court_figure(name, poly, kind, P, ground, c):
         for pts in cross[1:]:
             sup.append((umin + 0.20 * Lu - 0.08, umin + 0.20 * Lu + 0.08, (pts[:, 0].min(), pts[:, 0].max()), None))
             sup.append((umin + 0.80 * Lu - 0.08, umin + 0.80 * Lu + 0.08, (pts[:, 0].min(), pts[:, 0].max()), None))
+    if spec.get("flip", False):              # parameters.json: reverse the profile along u
+        tf0, bf0 = topf, botf
+        topf = lambda u, v: tf0(umin + umax - u, v)
+        botf = lambda u, v: bf0(umin + umax - u, v)
+        breaks = [umin + umax - x for x in breaks]
+        sup = [(umin + umax - u1, umin + umax - u0, vr, vw) for u0, u1, vr, vw in sup]
     eps = 2e-3
     us = list(np.linspace(umin + eps, umax - eps, max(8, int(math.ceil(Lu / 0.04)))))
     us += [u for u in list(plan_uv[:, 0]) + breaks if umin + eps < u < umax - eps]

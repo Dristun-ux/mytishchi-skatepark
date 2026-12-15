@@ -90,11 +90,11 @@
   },
 
   "court_figures": {
-    "_note": "Plan, side and cross views from Details.csv sheets 11-14, placed by the centre and turn of view 0; profiles are scaled so that the highest point of the top equals h",
+    "_note": "Plan, side and cross views from Details.csv sheets 11-14, placed by the centre and turn of view 0; profiles are scaled so that the highest point of the top equals h; flip = true reverses the profile along u (thin entry and high end swap)",
     "K1": {"h": 0.32, "basis": "author", "src": "sheet 09 K1 +0.32; sheet 11: slab 0.23-0.32 on two posts, narrows in the middle"},
     "K2": {"h": 0.37, "basis": "author", "src": "sheet 09 K2 +0.37; sheet 12 view 2: wallride slope over v 0-0.46, flat 0.46-1.04, post at v 0.80-0.88"},
-    "K3": {"h": 0.35, "basis": "author", "src": "sheet 09 K3 ~0.35; sheet 13 view 1: thin entry, crest at u 1.57, rounded drop to the back support u 1.74-1.85 (u direction preliminary, QUESTIONS Q-003)"},
-    "K4": {"h": 0.56, "basis": "author", "src": "sheet 09 K4 up to +0.56; sheet 14 view 1: flat 0.26 to u 0.85, rising to the wide end; posts at u 0.37-0.45 and 2.08-2.16"}
+    "K3": {"h": 0.35, "flip": false, "basis": "author", "src": "sheet 09 K3 ~0.35; sheet 13 view 1: thin entry, crest at u 1.57, rounded drop to the back support u 1.74-1.85 (u direction preliminary, QUESTIONS Q-003)"},
+    "K4": {"h": 0.56, "flip": false, "basis": "author", "src": "sheet 09 K4 up to +0.56; sheet 14 view 1: flat 0.26 to u 0.85, rising to the wide end; posts at u 0.37-0.45 and 2.08-2.16"}
   },
 
   "fence": {
