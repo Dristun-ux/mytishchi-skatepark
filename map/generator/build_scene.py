@@ -368,6 +368,16 @@ def build_terrain(res, P):
     east = (label == "U_floor") & ~is_wall & (C[:, 0] > 16.16) & (C[:, 0] < 17.5) & (C[:, 1] > 16.2) & \
         (C[:, 1] < 19.45) & (C[:, 2] > zfl + 0.08)
     mat[east] = "wall_graffiti"
+    # L1 radius (frame 036, later than the FK-Ramps/drone photos): graffiti from the west straight to mid-arc
+    l1 = LineString(load_xy()["L1"]["pts"])
+    s0, s1 = P["decor.L1_graffiti_s"]
+    pts = shapely.points(C[:, :2])
+    s_l1 = shapely.line_locate_point(l1, pts)
+    near = shapely.distance(pts, l1) < 2.7
+    l1_side = (C[:, 1] < 20.8) & (C[:, 0] > 24.75) & (C[:, 0] < 30.4)   # bowl side of the radius, not N2
+    graf_l1 = (label == "U_floor") & ~is_wall & near & l1_side & (s_l1 > s0) & (s_l1 < s1) & \
+        (C[:, 2] > zfl + P["decor.L1_graffiti_zmin"])
+    mat[graf_l1] = "wall_graffiti"
     court = res["model"].court
     A = np.array(court.exterior.coords[0])
     Dd = np.array(court.exterior.coords[3])

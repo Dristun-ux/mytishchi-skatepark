@@ -16,10 +16,11 @@
 | Путь | Что это |
 |---|---|
 | `Mytishchi.blend` | Полная сцена: коллекции по зонам, коды плана в именах (`Q2_Coping_Grind`, `K3_Slab` …), материалы `//textures/*.png` |
+| `preview/Mytishchi_preview.glb` | Переносимая сцена для просмотра в любом glTF-просмотрщике (19 МБ, текстуры внутри, без коллизии и направляющих). Это не карта и не мод |
 | `MytishchiMini.blend` | Тестовая цепочка: фрагмент нижнего стрита с Q4 и N3, перила R4, старт |
 | `parameters.json` | Все неподтверждённые высоты, диаметры, ширины, направления. У каждого значения есть `basis` (`measure`, `author`, `calc`, `visual`, `assumed`) и источник |
 | `generator/` | `plan.py` (чтение CSV), `terrain.py` (рельеф и переходы), `build_scene.py` (сцена), `build_mini.py`, `textures.py` (свои процедурные текстуры) |
-| `tools/` | Проверки: `qa_scene.py`, `qa_sections.py`, `qa_routes.py`; рендеры `render_views.py`; сравнения с фото `compare_photos.py` |
+| `tools/` | Проверки: `qa_scene.py`, `qa_sections.py`, `qa_routes.py`; рендеры `render_views.py`; сравнения с фото `compare_photos.py`; превью `export_preview.py` |
 | `qa/` | Отчёты, сечения, маршруты, рендеры `renders/`, сравнения с фото `compare/` |
 | `build.sh` | Сборка сцены и проверки одной командой (Linux, macOS) |
 | `build_windows.cmd`, `build_windows.ps1` | Экспорт, компиляция мода и архив средствами ReSkate Studio (Windows) |
@@ -33,13 +34,17 @@
 bash map/build.sh
 ```
 
-Скрипт создаёт `map/build/venv`, ставит `map/requirements.txt`, строит обе сцены за 2 минуты и
+Скрипт создаёт `map/build/venv`, ставит `map/requirements.txt`, строит обе сцены за 2 минуты, GLB-превью и
 прогоняет все проверки. Журнал пишется в `map/build/build.log`. Скрипт падает, если в отчёте сцены есть ошибки.
 С флагом `--renders` дополнительно перерисовываются `qa/renders/`.
 
 ```bash
 bash map/build.sh --renders
 ```
+
+Готовую площадку без игры можно посмотреть в `map/preview/Mytishchi_preview.glb`. Файл открывается в
+«3D Viewer» Windows, в Blender (File → Import → glTF 2.0) или в любом просмотрщике glTF. Это только
+превью: в нём нет коллизии и свойств ReSkate, мод собирается из `Mytishchi.blend`.
 
 Чтобы изменить размер, поправь значение в `map/parameters.json` и снова запусти `map/build.sh`.
 Повторная сборка с теми же данными даёт ту же геометрию.

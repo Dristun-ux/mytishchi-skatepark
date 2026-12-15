@@ -104,6 +104,11 @@
     "clearance": {"v": 0.08, "basis": "assumed", "src": "gap under the bottom rail"}
   },
 
+  "decor": {
+    "L1_graffiti_s": {"v": [0.40, 5.60], "basis": "visual", "src": "frame 036 (foto_druga v1_022): graffiti on the L1 radius from the west straight to mid-arc; metres along COPING_L1 from (24.8, 21.3); not on the FK-Ramps and drone photos of the opening"},
+    "L1_graffiti_zmin": {"v": 0.25, "basis": "visual", "src": "frame 036: paint covers the upper part of the transition, height above the bowl floor"}
+  },
+
   "mesh": {
     "ramp_along": {"v": 0.08, "basis": "calc", "src": "max spacing along transitions"},
     "ramp_dz": {"v": 0.035, "basis": "calc", "src": "row spacing by height inside transitions"},
