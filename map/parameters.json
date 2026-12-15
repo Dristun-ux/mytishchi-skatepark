@@ -1,0 +1,124 @@
+{
+  "_about": "Editable parameters of the Mytishchi skatepark scene. Metres, plan X right, Y up, Z up. basis: measure = field measurement, author = explicit note of the park author (markup.json / atlas text), calc = derived from other values, visual = estimated from photos, assumed = working assumption pending answer (see map/QUESTIONS.md). Change a value and rerun map/build.sh.",
+  "version": 1,
+
+  "levels": {
+    "street":        {"v": 0.00, "basis": "author", "src": "sheet 06 D-D': lower street is zero"},
+    "bowl_floor":    {"v": 0.45, "basis": "author", "src": "sheet 06 D-D': upper flat +0.45 (conditional)"},
+    "ne_deck_rel":   {"v": 0.60, "basis": "author", "src": "sheet 06 C-C' / sheet 28: eurogap deck 0.60 above bank foot"},
+    "outside_north": {"v": 0.45, "basis": "visual", "src": "photos 010, 087: north strip flush with outer path"},
+    "outside_east_top": {"v": 0.45, "basis": "visual", "src": "photo 017: east path near the E floor"},
+    "outside_east_y_top": {"v": 2.0, "basis": "assumed", "src": "east path descends south of this Y"},
+    "outside_east_y_bottom": {"v": -6.0, "basis": "assumed", "src": "east path reaches street level here"},
+    "outside_north_x0": {"v": 0.0, "basis": "assumed", "src": "north path at street level west of X 0"},
+    "outside_north_x1": {"v": 7.6, "basis": "assumed", "src": "north path at outside_north east of X 7.6"}
+  },
+
+  "walls": {
+    "f1_west_wall_offset": {"v": 0.20, "basis": "assumed", "src": "retaining wall face outside the F1 axis (west part)"},
+    "f1_diag_wall_offset": {"v": 0.32, "basis": "calc", "src": "F1 diagonal offset that passes through the start of COPING_Q4 (16.40, 3.55)"}
+  },
+
+  "heights_rel_bowl": {
+    "_note": "Top of each edge above bowl_floor unless stated",
+    "Q1":           {"v": 0.90, "basis": "assumed", "src": "sheet 09 gives Q1 +1.10; lowered by D2-D3 step so that A keeps 1.10 (markup levels Q1=4, D3 top=5)"},
+    "A_top":        {"v": 1.10, "basis": "author", "src": "sheet 06 A-A' dZ 1.10"},
+    "Q2":           {"v": 1.40, "basis": "author", "src": "sheet 09 Q2 +1.40"},
+    "funbox_table": {"v": 0.90, "basis": "author", "src": "sheet 06 B-B' dZ 0.90"},
+    "spine":        {"v": 1.60, "basis": "author", "src": "sheet 06 E-E' dZ 1.60"},
+    "spine_south":  {"v": 1.30, "basis": "assumed", "src": "spine lips rise from the funbox table to full height by Y 17.0"},
+    "Q3":           {"v": 1.20, "basis": "calc", "src": "sheet 06 D-D': ridge 1.65 minus floor 0.45"},
+    "L1":           {"v": 1.10, "basis": "author", "src": "sheet 09 L1 +1.10, sheet 27 radius 1.10"},
+    "L2_drop_total":{"v": 0.76, "basis": "author", "src": "sheet 27: top lowers 0.76 over 5.80"},
+    "L2_drop_start_y": {"v": 13.20, "basis": "author", "src": "sheet 27: lowering starts opposite E3 at Y 13.20"},
+    "volcano":      {"v": 0.70, "basis": "author", "src": "sheet 06 V-V' dZ 0.70"},
+    "C1":           {"v": 1.20, "basis": "author", "src": "sheet 09 C1 +1.20 (taken from bowl floor)"},
+    "eurogap_kick": {"v": 0.17, "basis": "author", "src": "sheet 28: kicker rises 0.17 over 1.50"},
+    "eurogap_lip_drop": {"v": 0.30, "basis": "author", "src": "sheet 28: lip drop 0.30"}
+  },
+
+  "heights_abs": {
+    "Q4_top":   {"v": 1.65, "basis": "author", "src": "sheet 06 D-D': flat ridge 1.65 between the lips of Q3 and Q4 (markup level index of Q4 is 4, Q3 is 5: see QUESTIONS Q-001)"},
+    "ridge_Q3": {"v": 1.65, "basis": "author", "src": "sheet 06 D-D' crest 1.65"}
+  },
+
+  "transitions": {
+    "Q1_toe_x": {"v": 9.50, "basis": "author", "src": "FIGURES p15: exit to flat at X 9.50"},
+    "D_bank_low_y": {"v": 23.50, "basis": "author", "src": "BANK_D2"},
+    "D_bank_top_y": {"v": 22.10, "basis": "author", "src": "BANK_D3"},
+    "L1_back_width": {"v": 1.60, "basis": "assumed", "src": "back slope of the L1 deck down to the NE deck (photo 021)"},
+    "N4_length": {"v": 1.10, "basis": "assumed", "src": "steep wallride with smooth exit, markup 155"},
+    "N3_blend_len": {"v": 1.50, "basis": "assumed", "src": "radius of Q4 replaced by plane of N3 over this length"},
+    "C1_shape": {"v": "roll", "basis": "author", "src": "markup 137: smooth rise, not a quarter"}
+  },
+
+  "coping": {
+    "diameter": {"v": 0.060, "basis": "assumed", "src": "typical 60 mm steel pool coping; not measured"},
+    "embed": {"v": 0.35, "basis": "assumed", "src": "fraction of diameter below the deck"},
+    "color": {"v": [0.85, 0.27, 0.06], "basis": "visual", "src": "orange copings on FK-Ramps photos"}
+  },
+  "spine": {
+    "pipe_diameter": {"v": 0.050, "basis": "author", "src": "Ø50 mm conditional (sheet 06)"},
+    "concrete_gap": {"v": 0.050, "basis": "author", "src": "markup 111: 5 cm of concrete between pipes"}
+  },
+
+  "rails": {
+    "R1": {"height": 0.42, "diameter": 0.048, "pipes": 2, "lower_pipe_height": 0.22, "posts": 3, "basis": "author+assumed", "src": "sheet 09, FIGURES p23"},
+    "R2": {"height": 0.45, "diameter": 0.048, "pipes": 2, "pipe_spacing": 0.30, "posts": 4, "basis": "author+assumed", "src": "sheet 09, markup 44/45"},
+    "R3": {"height": 0.38, "diameter": 0.048, "pipes": 1, "posts": 2, "kink_len": 0.45, "basis": "author+assumed", "src": "sheet 09, FIGURES p30"},
+    "R4": {"height": 0.35, "diameter": 0.042, "pipes": 1, "posts": 4, "brace": true, "basis": "author+assumed", "src": "sheet 09, markup 18"},
+    "R5": {"height": 0.28, "diameter": 0.060, "pipes": 1, "posts": 4, "basis": "author+assumed", "src": "sheet 09, markup 17"}
+  },
+
+  "rails_extra": {
+    "R3_kink_end": "end",
+    "_R3_kink_end": {"basis": "assumed", "src": "FIGURES p30: short sloped end goes into the concrete; end at Y 18.90 chosen (frame 050 not checked)"}
+  },
+
+  "ledges": {
+    "_note": "top height above the local surface",
+    "M1": {"h": 0.50, "chamfer": 0.45, "basis": "author", "src": "sheet 09/22"},
+    "M2": {"h": 0.30, "basis": "author", "src": "sheet 09/22 manual pad"},
+    "M3M4": {"h": 0.45, "basis": "author", "src": "markup 1: level with R2"},
+    "M5": {"h": 0.45, "basis": "assumed", "src": "sheet 09 ledges ~0.45"},
+    "E1E2": {"h": 0.45, "basis": "assumed", "src": "sheet 09 ledges ~0.45"},
+    "M6": {"h": 0.45, "basis": "author", "src": "markup 15 normal height"},
+    "M7": {"h": 0.30, "basis": "author", "src": "markup 16 lower than all others"},
+    "G":  {"h": 0.55, "rim": 0.25, "soil_drop": 0.05, "basis": "author+assumed", "src": "markup 15: planter higher than M6"},
+    "edge_angle": {"v": 0.05, "basis": "assumed", "src": "yellow steel angle leg"},
+    "W_wall_h": {"v": 0.45, "basis": "assumed", "src": "east side walls W1-W3"}
+  },
+
+  "court_figures": {
+    "K1": {"h": 0.32, "basis": "author", "src": "sheet 09"},
+    "K2": {"h": 0.37, "basis": "author", "src": "sheet 09"},
+    "K3": {"h": 0.35, "basis": "author", "src": "sheet 09"},
+    "K4": {"h": 0.56, "h_low": 0.32, "basis": "author+assumed", "src": "sheet 09 K4 up to 0.56"}
+  },
+
+  "fence": {
+    "height": {"v": 1.20, "basis": "visual", "src": "photos 073, 089"},
+    "post_step": {"v": 2.00, "basis": "assumed", "src": "sheet 37 conditional module"},
+    "bar_step": {"v": 0.13, "basis": "assumed", "src": "sheet 37 conditional"},
+    "clearance": {"v": 0.08, "basis": "assumed", "src": "gap under the bottom rail"}
+  },
+
+  "mesh": {
+    "ramp_along": {"v": 0.08, "basis": "calc", "src": "max spacing along transitions"},
+    "ramp_dz": {"v": 0.035, "basis": "calc", "src": "row spacing by height inside transitions"},
+    "ramp_dd": {"v": 0.12, "basis": "calc", "src": "row spacing by distance inside transitions"},
+    "flat": {"v": 0.45, "basis": "calc", "src": "grid on flats inside the park"},
+    "outside": {"v": 1.5, "basis": "calc", "src": "grid outside the path ring"},
+    "segment": {"v": 0.08, "basis": "calc", "src": "densify constrained lines"}
+  },
+
+  "spawn": {
+    "main": {"pos": [3.20, 20.40], "yaw_deg": 0, "basis": "assumed", "src": "NW deck above roll-in A, heading +X to the pocket and spine"},
+    "travel": [
+      {"name": "Нижний стрит", "name_en": "Lower street", "pos": [17.5, -6.2], "yaw_deg": 0},
+      {"name": "Корт", "name_en": "Court", "pos": [-2.0, 6.0], "yaw_deg": 45},
+      {"name": "Северная дорожка", "name_en": "North path", "pos": [11.0, 24.0], "yaw_deg": 0},
+      {"name": "Евро-гэп", "name_en": "Euro gap", "pos": [34.0, 18.5], "yaw_deg": -90}
+    ]
+  }
+}

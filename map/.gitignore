@@ -1,0 +1,4 @@
+build/
+*.blend1
+__pycache__/
+qa/renders/*_tmp*

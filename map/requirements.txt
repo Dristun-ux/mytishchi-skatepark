@@ -1,0 +1,8 @@
+# Python 3.13 environment for the scene generator (Linux, Windows, macOS)
+bpy==5.3.1
+numpy>=2.0
+scipy>=1.13
+shapely>=2.0
+triangle>=20250106
+pillow>=10.0
+matplotlib>=3.8
