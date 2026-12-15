@@ -65,14 +65,14 @@
   "rails": {
     "R1": {"height": 0.42, "diameter": 0.048, "pipes": 2, "lower_pipe_height": 0.22, "posts": 3, "basis": "author+assumed", "src": "sheet 09, FIGURES p23"},
     "R2": {"height": 0.45, "diameter": 0.048, "pipes": 2, "pipe_spacing": 0.30, "posts": 4, "basis": "author+assumed", "src": "sheet 09, markup 44/45"},
-    "R3": {"height": 0.38, "diameter": 0.048, "pipes": 1, "posts": 2, "kink_len": 0.45, "basis": "author+assumed", "src": "sheet 09, FIGURES p30"},
+    "R3": {"height": 0.38, "diameter": 0.042, "pipes": 1, "posts": 2, "kink_len": 0.60, "basis": "author+visual", "src": "sheet 09 +0.38; markup 41 and FIGURES p30: diameter as R4; frame 021: sloped end about 0.6 m"},
     "R4": {"height": 0.35, "diameter": 0.042, "pipes": 1, "posts": 4, "brace": true, "basis": "author+assumed", "src": "sheet 09, markup 18"},
     "R5": {"height": 0.28, "diameter": 0.060, "pipes": 1, "posts": 4, "basis": "author+assumed", "src": "sheet 09, markup 17"}
   },
 
   "rails_extra": {
-    "R3_kink_end": "end",
-    "_R3_kink_end": {"basis": "assumed", "src": "FIGURES p30: short sloped end goes into the concrete; end at Y 18.90 chosen (frame 050 not checked)"}
+    "R3_kink_end": "start",
+    "_R3_kink_end": {"basis": "visual", "src": "frame 021 (camera looks north, M5 on the right): the sloped end goes into the concrete at the south end, Y 15.70 = start of RAIL_R3"}
   },
 
   "ledges": {

@@ -454,8 +454,9 @@ def rail(name, axis_pts, ground, P, spec, c, kink_end=None, brace=False):
     npost = spec.get("posts", 3)
     s = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(path, axis=0), axis=1))])
     Ltot = s[-1]
-    lim = Ltot - (0.45 if kink_end == "end" else 0.0)
-    st = (0.45 if kink_end == "start" else 0.0)
+    kl = P["rails.R3"].get("kink_len", 0.45) if name.startswith("R3") else 0.45
+    lim = Ltot - (kl if kink_end == "end" else 0.0)
+    st = (kl if kink_end == "start" else 0.0)
     pos = np.linspace(st + 0.15, lim - 0.15, npost)
     for k, sp_ in enumerate(pos):
         x = np.interp(sp_, s, path[:, 0])
