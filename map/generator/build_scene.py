@@ -1087,6 +1087,7 @@ def build(out_path: Path):
         e["bus_stop_name"] = t.get("name_en", t["name"])
         e["bus_stop_shelter"] = False
     guides(m, coll("95_Guides"))
+    scale_layer(ground, coll("96_Scale"))
     cameras(P, coll("99_Cameras"))
     apply_manual_edits(coll("90_Manual"))
     sc["mytishchi_generator"] = "map/generator/build_scene.py"
@@ -1270,6 +1271,164 @@ def guides(m, c):
 def cameras(P, c):
     """Cameras for the photo comparisons (map/qa/compare); not exported (hide_render on the objects)."""
     pass
+
+
+# ------------------------------------------------------------------------------------------------
+# scale check layer (A-002): people of known height and a board of known length, never exported
+SCALE_SPOTS = [
+    # name, figure positions (x, y), facing (degrees, 0 = +X), board (x, y, yaw) or None
+    ("R1", [(15.5, 22.7), (16.2, 22.7), (16.9, 22.7)], 90, (17.7, 22.6, 0)),
+    ("Bowl_Q2", [(10.4, 13.9), (11.1, 13.7), (11.8, 13.5)], 233, (12.4, 14.4, 40)),
+    ("Bench_D1_F1", [(1.5, 23.7), (1.5, 24.5), (1.5, 25.3)], 180, (1.6, 26.2, 90)),
+    ("Hoop_H4", [(6.2, 8.5), (6.9, 8.3), (7.6, 8.5)], 90, (5.6, 8.9, 20)),
+    ("R4_R5", [(22.6, -6.2), (23.3, -6.2), (24.0, -6.2)], 90, (24.8, -6.3, 0)),
+    ("Spawn", [(3.2, 21.1)], 0, "spawn"),
+]
+SCALE_HEIGHTS = (1.70, 1.80, 1.90)
+SCALE_COLORS = {1.70: (0.20, 0.35, 0.75, 1), 1.80: (0.85, 0.40, 0.10, 1), 1.90: (0.15, 0.55, 0.25, 1),
+                "board": (0.10, 0.10, 0.10, 1)}
+
+
+def _tube(bm, pts, radii, seg=12, depth_scale=1.0, cap=True):
+    """Tapered tube through 3D points with elliptic rings (radius r across, r*depth_scale front-back)."""
+    import bmesh  # noqa: F401
+    from mathutils import Vector
+    pts = [Vector(p) for p in pts]
+    rings = []
+    for i, (p, r) in enumerate(zip(pts, radii)):
+        t = (pts[min(i + 1, len(pts) - 1)] - pts[max(i - 1, 0)]).normalized()
+        side = Vector((1, 0, 0)) if abs(t.x) < 0.9 else Vector((0, 1, 0))
+        a = (side - t * side.dot(t)).normalized()
+        b = t.cross(a)
+        rings.append([bm.verts.new(p + a * (r * math.cos(2 * math.pi * k / seg))
+                                   + b * (r * depth_scale * math.sin(2 * math.pi * k / seg))) for k in range(seg)])
+    for r0, r1 in zip(rings, rings[1:]):
+        for k in range(seg):
+            bm.faces.new((r0[k], r0[(k + 1) % seg], r1[(k + 1) % seg], r1[k]))
+    if cap:
+        bm.faces.new(list(reversed(rings[0])))
+        bm.faces.new(rings[-1])
+
+
+def _ellipsoid(bm, c, r, seg=12, rings=8):
+    from mathutils import Vector
+    top = bm.verts.new(Vector((c[0], c[1], c[2] + r[2])))
+    bot = bm.verts.new(Vector((c[0], c[1], c[2] - r[2])))
+    rows = []
+    for i in range(1, rings):
+        th = math.pi * i / rings
+        rows.append([bm.verts.new(Vector((c[0] + r[0] * math.sin(th) * math.cos(2 * math.pi * k / seg),
+                                          c[1] + r[1] * math.sin(th) * math.sin(2 * math.pi * k / seg),
+                                          c[2] + r[2] * math.cos(th)))) for k in range(seg)])
+    for k in range(seg):
+        bm.faces.new((top, rows[0][k], rows[0][(k + 1) % seg]))
+        bm.faces.new((bot, rows[-1][(k + 1) % seg], rows[-1][k]))
+    for r0, r1 in zip(rows, rows[1:]):
+        for k in range(seg):
+            bm.faces.new((r0[k], r1[k], r1[(k + 1) % seg], r0[(k + 1) % seg]))
+
+
+def person_mesh(H):
+    """Standing person of height H (m), facing +X, feet on z = 0. Segment ratios after Drillis & Contini."""
+    import bmesh
+    bm = bmesh.new()
+    _ellipsoid(bm, (0.004 * H, 0, 0.936 * H), (0.054 * H, 0.043 * H, 0.064 * H))            # head
+    _tube(bm, [(0, 0, 0.862 * H), (0, 0, 0.885 * H)], [0.030 * H] * 2)                         # neck
+    lv = [0.520, 0.560, 0.620, 0.700, 0.770, 0.818, 0.862]
+    hw = [0.096, 0.092, 0.080, 0.088, 0.104, 0.112, 0.034]
+    hd = [0.058, 0.056, 0.050, 0.060, 0.062, 0.052, 0.030]
+    _tube(bm, [(0, 0, z * H) for z in lv], [w * H for w in hw], seg=16, depth_scale=1.0)
+    bm.verts.ensure_lookup_table()
+    # flatten the torso front-back: scale x of the last 16*len(lv) verts by depth/width per ring
+    vs = bm.verts[-16 * len(lv):]
+    for i, (w, d) in enumerate(zip(hw, hd)):
+        for v in vs[i * 16:(i + 1) * 16]:
+            v.co.x *= d / w
+    for side in (-1, 1):
+        y = side * 0.048 * H
+        _tube(bm, [(0, y, 0.530 * H), (0.005 * H, y, 0.285 * H), (0, y * 0.95, 0.045 * H)],
+              [0.050 * H, 0.031 * H, 0.020 * H])                                                  # leg
+        _ellipsoid(bm, (0.045 * H, y * 0.95, 0.022 * H), (0.078 * H, 0.030 * H, 0.024 * H), seg=10, rings=5)
+        ys = side * 0.112 * H
+        _tube(bm, [(0, ys, 0.812 * H), (-0.004 * H, ys * 1.08, 0.630 * H), (0.012 * H, ys * 1.10, 0.485 * H)],
+              [0.030 * H, 0.023 * H, 0.017 * H])                                                  # arm
+        _ellipsoid(bm, (0.014 * H, ys * 1.11, 0.435 * H), (0.018 * H, 0.010 * H, 0.052 * H), seg=8, rings=5)
+    me = bpy.data.meshes.new(f"SCALE_Person_{H:.2f}")
+    bm.to_mesh(me)
+    bm.free()
+    for poly in me.polygons:
+        poly.use_smooth = True
+    return me
+
+
+def board_mesh():
+    """Skateboard: deck 0.80 x 0.205 m with kicktails, two trucks, four 53 mm wheels; along +X, wheels on z = 0."""
+    import bmesh
+    from mathutils import Vector
+    bm = bmesh.new()
+    L, W, T, tail, kick = 0.80, 0.205, 0.012, 0.15, 0.055
+    zd = 0.053 + 0.045                       # wheel diameter + truck height: deck bottom
+    xs = np.linspace(-L / 2, L / 2, 33)
+    z = np.where(np.abs(xs) > L / 2 - tail, kick * ((np.abs(xs) - (L / 2 - tail)) / tail) ** 1.4, 0.0)
+    halfw = np.where(np.abs(xs) > L / 2 - 0.10, W / 2 * np.sqrt(np.clip(1 - ((np.abs(xs) - (L / 2 - 0.10)) / 0.10) ** 2, 0.05, 1)), W / 2)
+    rows = []
+    for x, zz, hw_ in zip(xs, z, halfw):
+        rows.append([bm.verts.new(Vector((x, yy, zd + zz + dz))) for yy, dz in
+                     ((-hw_, 0), (hw_, 0), (hw_, T), (-hw_, T))])
+    for r0, r1 in zip(rows, rows[1:]):
+        for k in range(4):
+            bm.faces.new((r0[k], r0[(k + 1) % 4], r1[(k + 1) % 4], r1[k]))
+    bm.faces.new(list(reversed(rows[0])))
+    bm.faces.new(rows[-1])
+    for xt in (-0.18, 0.18):                 # wheelbase 0.36 m
+        _tube(bm, [(xt, -0.08, 0.0265), (xt, 0.08, 0.0265)], [0.008, 0.008], seg=8)       # axle
+        _tube(bm, [(xt, 0, 0.0265), (xt, 0, zd)], [0.022, 0.018], seg=8)                   # hanger and base
+        for yw in (-0.095, 0.095):
+            _tube(bm, [(xt, yw - 0.016, 0.0265), (xt, yw + 0.016, 0.0265)], [0.0265, 0.0265], seg=16)
+    me = bpy.data.meshes.new("SCALE_Board_0.80")
+    bm.to_mesh(me)
+    bm.free()
+    return me
+
+
+def scale_layer(ground, c):
+    """People of 1.70 / 1.80 / 1.90 m and a 0.80 m board next to the rail, bowl, bench and fence, hoop,
+    lower rails and the spawn. Guides only: sk8_guide and hide_render, so ReSkate Studio skips them."""
+    c.hide_render = True
+    mats = {}
+    for key, col in SCALE_COLORS.items():
+        m = bpy.data.materials.new(f"SCALE_{key}")
+        m.use_nodes = True
+        m.node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value = col
+        m.node_tree.nodes["Principled BSDF"].inputs["Roughness"].default_value = 0.6
+        m.diffuse_color = col
+        mats[key] = m
+    meshes = {}
+    for H in SCALE_HEIGHTS:
+        meshes[H] = person_mesh(H)
+        meshes[H].materials.append(mats[H])
+    board = board_mesh()
+    board.materials.append(mats["board"])
+    spawn = bpy.data.objects.get("spawn")
+
+    def put(name, me, x, y, yaw_deg):
+        ob = bpy.data.objects.new(name, me)
+        ob.location = (x, y, float(ground.z(np.array([[x, y]]))[0]))
+        ob.rotation_euler = (0, 0, math.radians(yaw_deg))
+        ob["sk8_guide"] = 1
+        ob.hide_render = True
+        c.objects.link(ob)
+        return ob
+
+    for spot, figs, yaw, brd in SCALE_SPOTS:
+        hs = SCALE_HEIGHTS if len(figs) == 3 else (1.80,)
+        for (x, y), H in zip(figs, hs):
+            put(f"SCALE_{spot}_Person_{H:.2f}", meshes[H], x, y, yaw)
+        if brd == "spawn" and spawn is not None:
+            b = put(f"SCALE_{spot}_Board", board, spawn.location.x, spawn.location.y,
+                    math.degrees(spawn.rotation_euler.z) + 90)
+        elif brd:
+            put(f"SCALE_{spot}_Board", board, *brd)
 
 
 def apply_manual_edits(c_manual):

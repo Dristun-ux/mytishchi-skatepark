@@ -32,6 +32,7 @@ echo "== download/Mytishchi_Blender.blend (textures packed, link on the main pag
 if [ "${1:-}" = "--renders" ]; then
   echo "== renders"
   "$VENV/bin/python" map/tools/render_views.py
+  "$VENV/bin/python" map/tools/render_scale.py
 fi
 python3 - <<'PY'
 import json, sys
