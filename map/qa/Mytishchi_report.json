@@ -5,7 +5,7 @@
  "warnings": [],
  "objects_total": 309,
  "mesh_objects_exported": 202,
- "triangles_total": 261129,
+ "triangles_total": 261357,
  "collision_triangles": 236869,
  "objects": {
   "U_Bowl_Ground": {
@@ -14,7 +14,9 @@
    "round_rail": false,
    "materials": [
     "concrete",
-    "wall"
+    "ledge_black",
+    "wall",
+    "wall_graffiti"
    ]
   },
   "W_Deck_Ground": {
@@ -23,6 +25,7 @@
    "round_rail": false,
    "materials": [
     "concrete",
+    "ledge_black",
     "wall",
     "wall_graffiti"
    ]
@@ -33,6 +36,7 @@
    "round_rail": false,
    "materials": [
     "concrete",
+    "ledge_black",
     "wall"
    ]
   },
@@ -42,6 +46,7 @@
    "round_rail": false,
    "materials": [
     "concrete",
+    "ledge_black",
     "wall"
    ]
   },
@@ -320,7 +325,7 @@
    ]
   },
   "E1E2_Edge_Steel": {
-   "triangles": 188,
+   "triangles": 416,
    "collision": "none",
    "round_rail": false,
    "materials": [
@@ -431,6 +436,8 @@
    "collision": "triangle_mesh",
    "round_rail": false,
    "materials": [
+    "concrete_dark",
+    "steel_yellow",
     "concrete"
    ]
   },
@@ -455,6 +462,8 @@
    "collision": "triangle_mesh",
    "round_rail": false,
    "materials": [
+    "concrete_dark",
+    "steel_yellow",
     "concrete"
    ]
   },
@@ -479,6 +488,8 @@
    "collision": "triangle_mesh",
    "round_rail": false,
    "materials": [
+    "concrete_dark",
+    "steel_yellow",
     "concrete"
    ]
   },
@@ -495,6 +506,8 @@
    "collision": "triangle_mesh",
    "round_rail": false,
    "materials": [
+    "concrete_dark",
+    "steel_yellow",
     "concrete"
    ]
   },

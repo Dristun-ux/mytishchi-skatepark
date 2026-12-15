@@ -1,0 +1,112 @@
+{
+ "000": {
+  "mode": "ortho",
+  "px_per_m": 14.6,
+  "origin_px": [
+   449,
+   505
+  ]
+ },
+ "084": {
+  "mode": "points",
+  "camera_xyz": [
+   42.8,
+   47.14,
+   27.91
+  ],
+  "fov_h_deg": 33.0,
+  "focal_px": 1518.2,
+  "rms_px": 0.34,
+  "n_points": 6
+ },
+ "020": {
+  "mode": "points",
+  "camera_xyz": [
+   37.16,
+   8.55,
+   1.51
+  ],
+  "fov_h_deg": 108.1,
+  "focal_px": 464.3,
+  "rms_px": 42.82,
+  "n_points": 7
+ },
+ "026": {
+  "mode": "points",
+  "camera_xyz": [
+   -7.85,
+   9.83,
+   0.73
+  ],
+  "fov_h_deg": 88.9,
+  "focal_px": 652.0,
+  "rms_px": 35.8,
+  "n_points": 6
+ },
+ "092": {
+  "mode": "points",
+  "camera_xyz": [
+   31.63,
+   9.32,
+   4.02
+  ],
+  "fov_h_deg": 73.8,
+  "focal_px": 599.4,
+  "rms_px": 3.75,
+  "n_points": 5
+ },
+ "037": {
+  "mode": "points",
+  "camera_xyz": [
+   21.52,
+   14.59,
+   8.74
+  ],
+  "fov_h_deg": 66.1,
+  "focal_px": 691.5,
+  "rms_px": 3.74,
+  "n_points": 6
+ },
+ "063": {
+  "mode": "manual",
+  "loc": [
+   16.1,
+   21.3,
+   1.95
+  ],
+  "look": [
+   16.1,
+   0.0,
+   3.2
+  ],
+  "fov_h": 95
+ },
+ "014": {
+  "mode": "manual",
+  "loc": [
+   27.0,
+   5.0,
+   2.0
+  ],
+  "look": [
+   21.0,
+   15.0,
+   1.2
+  ],
+  "fov_h": 100
+ },
+ "036": {
+  "mode": "manual",
+  "loc": [
+   25.0,
+   8.0,
+   10.0
+  ],
+  "look": [
+   31.5,
+   15.5,
+   0.8
+  ],
+  "fov_h": 80
+ }
+}

@@ -355,6 +355,19 @@ def build_terrain(res, P):
     d_f1 = shapely.distance(shapely.points(C[:, :2]), f1)
     mat = mat.copy()
     mat[is_wall & (d_f1 < 0.6) & (label == "W_deck")] = "wall_graffiti"
+    # black painted vertical faces (frame 020, cards 27-28): back face of the L2 wall along L3 and its end,
+    # lip and cheeks of the eurogap niche E4
+    l3 = LineString([(30.9, 14.9), (30.9, 9.1), (30.4, 9.1)])
+    d_l3 = shapely.distance(shapely.points(C[:, :2]), l3)
+    mat[is_wall & (d_l3 < 0.05)] = "ledge_black"
+    niche = (C[:, 0] > 33.0) & (C[:, 0] < 34.8) & (C[:, 1] > 10.65) & (C[:, 1] < 11.75)
+    mat[is_wall & niche] = "ledge_black"
+    # spine (frames 037, 063): black end face S3 at Y 19.45, graffiti on the east transition (S2 side)
+    mat[is_wall & (np.abs(C[:, 1] - 19.45) < 0.05) & (C[:, 0] > 14.0) & (C[:, 0] < 17.6)] = "ledge_black"
+    zfl = res["model"].levels["zb"]
+    east = (label == "U_floor") & ~is_wall & (C[:, 0] > 16.16) & (C[:, 0] < 17.5) & (C[:, 1] > 16.2) & \
+        (C[:, 1] < 19.45) & (C[:, 2] > zfl + 0.08)
+    mat[east] = "wall_graffiti"
     court = res["model"].court
     A = np.array(court.exterior.coords[0])
     Dd = np.array(court.exterior.coords[3])
@@ -526,10 +539,16 @@ def ledge(name, rect, h, ground, c, chamfer=0.0, edges=(), top_follow=True, mat_
     parts = []
     tops = {"a": np.column_stack([a, ztop]), "b": np.column_stack([b, ztop])}
     nrm_a = np.array([0, -1.0]) if long_x else np.array([1.0, 0])
+    axis = (a[-1] - a[0]) / np.linalg.norm(a[-1] - a[0])
     for e in edges:
-        key = "a" if e == "a" else "b"
-        pth = tops[key]
-        nr = nrm_a if key == "a" else -nrm_a
+        if e in ("s", "e"):        # across the start / end of the ledge
+            i = 0 if e == "s" else n - 1
+            pth = np.array([[a[i][0], a[i][1], ztop[i]], [b[i][0], b[i][1], ztop[i]]])
+            nr = -axis if e == "s" else axis
+        else:
+            key = "a" if e == "a" else "b"
+            pth = tops[key]
+            nr = nrm_a if key == "a" else -nrm_a
         v, f = angle_profile(pth, nr)
         parts.append((v, f, 0))
     if parts:
@@ -737,27 +756,33 @@ def court_figure(name, poly, kind, P, ground, c):
     V = np.vstack([np.column_stack([W, zt]), np.column_stack([W, zb])])
     N = nu * nv
     idx = lambda i, j: i * nv + j
-    F = []
+    F, FM = [], []                             # materials: 0 dark painted top, 1 yellow steel edge, 2 concrete
     for i in range(nu - 1):
         for j in range(nv - 1):
             q = (idx(i, j), idx(i + 1, j), idx(i + 1, j + 1), idx(i, j + 1))
             F += [(q[0], q[1], q[2]), (q[0], q[2], q[3])]
             F += [(q[0] + N, q[2] + N, q[1] + N), (q[0] + N, q[3] + N, q[2] + N)]
+            FM += [0, 0, 2, 2]
     for i in range(nu - 1):                    # long sides
         for j in (0, nv - 1):
             a0, a1 = idx(i, j), idx(i + 1, j)
             F += [(a0, a0 + N, a1 + N), (a0, a1 + N, a1)]
+            FM += [1, 1]
     for i in (0, nu - 1):                      # end caps
         for j in range(nv - 1):
             a0, a1 = idx(i, j), idx(i, j + 1)
             F += [(a0, a0 + N, a1 + N), (a0, a1 + N, a1)]
+            FM += [1, 1]
     # drop degenerate triangles from clipped v samples, then weld
-    Fk = []
-    for f in F:
+    Fk, Mk = [], []
+    for f, mi in zip(F, FM):
         A, B, C = V[f[0]], V[f[1]], V[f[2]]
         if np.linalg.norm(np.cross(B - A, C - A)) > 1e-8:
             Fk.append(f)
-    ob = make_mesh(f"{name}_Slab", V, Fk, ["concrete"], collection=c, mode="triangle_mesh")
+            Mk.append(mi)
+    # frames 026, 096: dark painted top, sides covered by the yellow steel edging
+    ob = make_mesh(f"{name}_Slab", V, Fk, ["concrete_dark", "steel_yellow", "concrete"], Mk, collection=c,
+                   mode="triangle_mesh")
     import bmesh
     bm = bmesh.new()
     bm.from_mesh(ob.data)
@@ -790,7 +815,7 @@ def court_figure(name, poly, kind, P, ground, c):
     ring = np.array([[V[idx(i, j), 0], V[idx(i, j), 1], V[idx(i, j), 2]] for i, j in ring_ij])
     keep = np.concatenate([[True], np.linalg.norm(np.diff(ring, axis=0), axis=1) > 1e-4])
     ring = ring[keep]
-    tv, tf = tube(np.vstack([ring, ring[:1]]), 0.012, 6, cap=False)
+    tv, tf = tube(np.vstack([ring, ring[:1]]), 0.02, 6, cap=False)
     out.append(make_mesh(f"{name}_Edge_Steel", tv, tf, ["steel_yellow"], collection=c, mode="none"))
     ob["k_frame_deg"] = round(math.degrees(ang), 1)
     return out
@@ -925,7 +950,10 @@ def build(out_path: Path):
     ledge("M3M4", m34, lg["M3M4"]["h"], ground, c_l, edges=("a",), top_follow=True)
     ledge("M5", b("M5"), lg["M5"]["h"], ground, c_l, edges=("a", "b"), top_follow=False)
     e12 = (b("E1")[0], b("E1")[1], b("E2")[2], b("E2")[3])
-    ledge("E1E2", e12, lg["E1E2"]["h"], ground, c_l, edges=("b",), top_follow=True)
+    hE, hE_low = lg["E1E2"]["h"], lg["E1E2"].get("h_low_end", lg["E1E2"]["h"])
+    tE = (11.25 - e12[1]) / (e12[3] - e12[1])          # break of E1/E2 at Y 11.25 (card 29)
+    ledge("E1E2", e12, hE, ground, c_l, edges=("a", "b", "s", "e"), top_follow=True,
+          h_fn=lambda t: np.where(t >= tE, hE, hE_low + (hE - hE_low) * t / tE))
     ledge("M6", b("M6"), lg["M6"]["h"], ground, c_l, edges=("a", "b"), top_follow=False)
     ledge("M7", b("M7"), lg["M7"]["h"], ground, c_l, edges=("a", "b"), top_follow=False)
     # parapet walls on the east and north edge of the NE deck

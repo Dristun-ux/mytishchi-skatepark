@@ -1,0 +1,143 @@
+# Карта «Скейтпарк ЦПКиО Мытищи» для skate. + ReSkate
+
+Процедурная сцена Blender в реальном масштабе: обе зоны катания, корт с K1–K4, грани, перила,
+трубы, ограды, дорожки и окружение в границах плана. Геометрия строится из
+`drawings/current/*.csv` и `map/parameters.json`, ручные правки в генератор не нужны.
+
+| Статус | Состояние | Доказательство или причина |
+|---|---|---|
+| Сцена создана | да | [Mytishchi.blend](Mytishchi.blend), проверка в чистом процессе: [qa/Mytishchi_report.json](qa/Mytishchi_report.json), 0 ошибок |
+| Экспорт проверен | нет | Конвертер ReSkate Studio работает только на Windows с игрой. Свойства экспорта выставлены по исходникам конвертера 2.12.0 и аддона 2.20.0 и проверены статически. Прогон: `build_windows.cmd` |
+| Мод скомпилирован | нет | Нужны ReSkate Studio (`reskate_cli.exe`) и папка skate. Скрипт сборки готов, см. ниже |
+| Запуск в игре подтверждён | нет | Игры в среде сборки нет. Геометрические проверки проездов в [QA.md](QA.md) игровой тест не заменяют |
+
+## Что где
+
+| Путь | Что это |
+|---|---|
+| `Mytishchi.blend` | Полная сцена: коллекции по зонам, коды плана в именах (`Q2_Coping_Grind`, `K3_Slab` …), материалы `//textures/*.png` |
+| `MytishchiMini.blend` | Тестовая цепочка: фрагмент нижнего стрита с Q4 и N3, перила R4, старт |
+| `parameters.json` | Все неподтверждённые высоты, диаметры, ширины, направления. У каждого значения есть `basis` (`measure`, `author`, `calc`, `visual`, `assumed`) и источник |
+| `generator/` | `plan.py` (чтение CSV), `terrain.py` (рельеф и переходы), `build_scene.py` (сцена), `build_mini.py`, `textures.py` (свои процедурные текстуры) |
+| `tools/` | Проверки: `qa_scene.py`, `qa_sections.py`, `qa_routes.py`; рендеры `render_views.py`; сравнения с фото `compare_photos.py` |
+| `qa/` | Отчёты, сечения, маршруты, рендеры `renders/`, сравнения с фото `compare/` |
+| `build.sh` | Сборка сцены и проверки одной командой (Linux, macOS) |
+| `build_windows.cmd`, `build_windows.ps1` | Экспорт, компиляция мода и архив средствами ReSkate Studio (Windows) |
+| `QA.md`, `REFERENCES.md`, `QUESTIONS.md`, `CHANGELOG.md` | Проверки, ведомость фигур и источники, вопросы к Codex, журнал |
+
+## Сборка сцены из чистого клона
+
+Нужен Python 3.13, потому что колесо `bpy` 5.3.1 собрано под 3.13. Blender ставить не нужно.
+
+```bash
+bash map/build.sh
+```
+
+Скрипт создаёт `map/build/venv`, ставит `map/requirements.txt`, строит обе сцены за 2 минуты и
+прогоняет все проверки. Журнал пишется в `map/build/build.log`. Скрипт падает, если в отчёте сцены есть ошибки.
+С флагом `--renders` дополнительно перерисовываются `qa/renders/`.
+
+```bash
+bash map/build.sh --renders
+```
+
+Чтобы изменить размер, поправь значение в `map/parameters.json` и снова запусти `map/build.sh`.
+Повторная сборка с теми же данными даёт ту же геометрию.
+
+## Экспорт и мод (Windows, ПК с игрой)
+
+Нужны skate., ReSkate Studio (`reskate_cli.exe`) и Blender для Studio. Ранее на исходном ПК
+использовались Blender 5.3.1 и аддон reskate_studio 3.0.0 — версии нужно подтвердить. Сначала
+проверь цепочку на мини-сцене:
+
+```bash
+map\build_windows.cmd -Studio "C:\путь\к\ReSkate Studio" -Game "D:\Steam\steamapps\common\skate" -Mini
+```
+
+Затем полная карта:
+
+```bash
+map\build_windows.cmd -Studio "C:\путь\к\ReSkate Studio" -Game "D:\Steam\steamapps\common\skate"
+```
+
+Каждый запуск пишет в отдельный каталог `map\build\win-<дата-время>\`:
+`log.txt`, `stage\` (результат `compile-map`: map.json, meshes, collision, conversion-report.json),
+`project\` (проект Studio), `out\` (собранный мод), `<Title>.zip` с SHA-256 и `summary.json`.
+Скрипт останавливается на первой ошибке. Он читает `conversion-report.json` и проверяет, что
+все файлы, указанные в `map.json`, существуют. Без ключа `-Install` в игру ничего не ставится.
+
+Шаги скрипта вручную:
+
+```bash
+reskate_cli compile-map "<skate.>" map\Mytishchi.blend map\build\stage
+```
+
+```bash
+reskate_cli new-project map\build\project "Mytishchi CPKiO Skatepark" --author "Mytishchi skatepark map project" --version 1.0.0
+```
+
+```bash
+reskate_cli import map\build\project "<skate.>" map map\Mytishchi.blend --name "Mytishchi CPKiO" --id mytishchi_cpkio
+```
+
+```bash
+reskate_cli check map\build\project
+```
+
+```bash
+reskate_cli build map\build\project "<skate.>" map\build\work --package map\build\Mytishchi_CPKiO_Skatepark.zip --blender "<blender.exe>"
+```
+
+```bash
+reskate_cli verify-mod "<папка собранного мода>" "<skate.>"
+```
+
+GLB и ZIP не переименовываются в формат мода, мод собирает только Studio.
+
+## Установка, выбор карты, откат
+
+1. Закрой skate.
+2. Запусти скрипт с флагом `-Install`. Он вызывает `reskate_cli build … --install`. Studio кладёт
+   мод в `<skate.>\Mods\<папка по названию проекта>` и не трогает папки, которые ставила не она.
+3. В игре: меню ReSkate → MAP → CUSTOM MAPS → «Mytishchi CPKiO» (тестовая — «Mytishchi Mini Test»).
+4. Откат последней установки:
+
+```bash
+reskate_cli undo-install "<skate.>"
+```
+
+Сохранения и другие моды скрипт не меняет. Ранее установленную карту он не заменяет, пока ты сам
+не запустишь `-Install` с тем же названием.
+
+## Как устроена сцена
+
+- Оси: метры, X вправо, Y вверх по плану, Z вверх. Начало координат F1. Габарит P0 49 × 44,5 м.
+  Преобразование в игровые оси делает конвертер Studio, в сцене оно не применяется.
+- Уровни: нижний стрит 0, флэт чаши +0,45, гребень Q3/Q4 у F1 +1,65, верх A +1,55, дека Q1 +1,35,
+  северо-восточная дека +1,05. Значения и их основания — в `parameters.json`.
+- Рельеф собран из одного согласованного треугольного полотна, разбитого по зонам
+  (`U_Bowl_Ground`, `W_Deck_Ground`, `L_Deck_Ground`, `NE_Deck_Ground`, `E4_Niche_Ground`, `C1_Platform_Ground`,
+  `P2_Bank_Ground`, `H_Street_Ground`, `Out_Ground`). Внутренних трещин нет, швы сварены по позиции.
+- Свойства экспорта (по исходникам конвертера `studio_map_import` 2.12.0 и аддона `sk8_map_export` 2.20.0):
+  - пустышка `spawn` — старт на деке над A (3,20; 20,40), лицом к карману и спайну;
+  - `TravelPoint.001–004` — нижний стрит, корт, северная дорожка, еврогэп;
+  - `sk8_object.collision_mode`: `triangle_mesh` у рельефа и фигур, `convex_parts` у опор, `none` у декора;
+  - `sk8_object.round_rail` у 14 труб и перил (гладкий гринд);
+  - `sk8_material.collision_material` — бетон, асфальт, металл, металлическая перила, трава, дерево;
+  - `sk8_material.invisible` у панелей коллизии оград;
+  - `sk8_guide` у направляющих: осей сечений, подошв, контуров.
+- Карту паузы Studio рисует сама, своё изображение карты не подкладывается.
+
+## Версии
+
+| Инструмент | Версия | Где проверено |
+|---|---|---|
+| Python | 3.13 | облачный Linux |
+| bpy (Blender как модуль) | 5.3.1 | `bpy.app.version_string` |
+| numpy, scipy, shapely, triangle, pillow, matplotlib, opencv | из `requirements.txt` | облачный Linux |
+| ReSkate Studio, конвертер `studio_map_import` | 2.12.0 (исходник) | только статическое чтение, запуск не выполнялся |
+| Аддон `sk8_map_export` | 2.20.0 (исходник) | только статическое чтение |
+| reskate_studio 3.0.0, Blender 5.3.1 на ПК с игрой | не подтверждено | вопрос Q-002 |
+
+Текстуры процедурные и сгенерированы `generator/textures.py`. Граффити — абстрактные пятна,
+а не копия чужих работ. Фото парка в мод не входят.

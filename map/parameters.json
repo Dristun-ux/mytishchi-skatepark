@@ -81,7 +81,7 @@
     "M2": {"h": 0.30, "basis": "author", "src": "sheet 09/22 manual pad"},
     "M3M4": {"h": 0.45, "basis": "author", "src": "markup 1: level with R2"},
     "M5": {"h": 0.45, "basis": "assumed", "src": "sheet 09 ledges ~0.45"},
-    "E1E2": {"h": 0.45, "basis": "assumed", "src": "sheet 09 ledges ~0.45"},
+    "E1E2": {"h": 0.45, "h_low_end": 0.60, "basis": "assumed+visual", "src": "sheet 09 ledges ~0.45 on the flat E2; card 29: E1 descends along the bank, lower end to be checked; frame 020: lower end face about 0.6 m"},
     "M6": {"h": 0.45, "basis": "author", "src": "markup 15 normal height"},
     "M7": {"h": 0.30, "basis": "author", "src": "markup 16 lower than all others"},
     "G":  {"h": 0.55, "rim": 0.25, "soil_drop": 0.05, "basis": "author+assumed", "src": "markup 15: planter higher than M6"},

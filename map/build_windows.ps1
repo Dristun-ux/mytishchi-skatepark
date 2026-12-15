@@ -9,7 +9,7 @@
      stage\                map built alone by "reskate_cli compile-map" (map.json, meshes, collision, report)
      project\              the Studio project (mod source) made by "new-project" + "import map"
      out\                  the built mod folder ("reskate_cli build")
-     Mytishchi_CPKiO.zip   Thunderstore package of the build (--package)
+     <Title>.zip           package of the build (--package), e.g. Mytishchi_CPKiO_Skatepark.zip
      summary.json          versions, steps, checksums and conversion-report findings
   Nothing is installed into the game unless -Install is given. An install is undone with
      reskate_cli undo-install "<game folder>"
