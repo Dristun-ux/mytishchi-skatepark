@@ -1,0 +1,357 @@
+{
+ "routes": {
+  "A_rollin_pocket_spine": {
+   "note": "разгонка A с деки, карман, переезд через спайн по сечению E",
+   "length_m": 16.59,
+   "z_min": 0.45,
+   "z_max": 2.05,
+   "max_step_m": 0.305,
+   "unexpected_steps": [],
+   "lane_obstacles": [],
+   "max_slope_deg_5cm": 80.7,
+   "vertical_steps_allowed": [],
+   "expected_lane_objects": [],
+   "expected_lane_hits": [],
+   "ok": true
+  },
+  "funbox_B_table_Q2": {
+   "note": "фанбокс: пологая сторона B, стол, крутая сторона Q2 (труба, сход в карман)",
+   "length_m": 8.63,
+   "z_min": 0.45,
+   "z_max": 1.352,
+   "max_step_m": 0.108,
+   "unexpected_steps": [],
+   "lane_obstacles": [],
+   "max_slope_deg_5cm": 65.3,
+   "vertical_steps_allowed": [
+    [
+     14.54,
+     12.96,
+     0.5
+    ]
+   ],
+   "expected_lane_objects": [],
+   "expected_lane_hits": [],
+   "ok": true
+  },
+  "volcano_over": {
+   "note": "вулкан по сечению V",
+   "length_m": 7.1,
+   "z_min": 0.45,
+   "z_max": 1.15,
+   "max_step_m": 0.063,
+   "unexpected_steps": [],
+   "lane_obstacles": [],
+   "max_slope_deg_5cm": 51.6,
+   "vertical_steps_allowed": [],
+   "expected_lane_objects": [],
+   "expected_lane_hits": [],
+   "ok": true
+  },
+  "volcano_around": {
+   "note": "объезд вулкана по кругу r 3.1 м",
+   "length_m": 19.47,
+   "z_min": 0.45,
+   "z_max": 0.45,
+   "max_step_m": 0.0,
+   "unexpected_steps": [],
+   "lane_obstacles": [],
+   "max_slope_deg_5cm": 0.0,
+   "vertical_steps_allowed": [],
+   "expected_lane_objects": [],
+   "expected_lane_hits": [],
+   "ok": true
+  },
+  "L_wall_top_drop": {
+   "note": "верх Г-стенки: понижение и дроп в конце",
+   "length_m": 6.9,
+   "z_min": 0.45,
+   "z_max": 1.55,
+   "max_step_m": 0.34,
+   "unexpected_steps": [],
+   "lane_obstacles": [],
+   "max_slope_deg_5cm": 81.6,
+   "vertical_steps_allowed": [
+    [
+     30.65,
+     9.1,
+     0.1
+    ]
+   ],
+   "expected_lane_objects": [],
+   "expected_lane_hits": [],
+   "ok": true
+  },
+  "L_radius": {
+   "note": "поперёк радиуса L1 с площадки на дно",
+   "length_m": 10.96,
+   "z_min": 0.45,
+   "z_max": 1.55,
+   "max_step_m": 0.154,
+   "unexpected_steps": [],
+   "lane_obstacles": [],
+   "max_slope_deg_5cm": 72.0,
+   "vertical_steps_allowed": [],
+   "expected_lane_objects": [],
+   "expected_lane_hits": [],
+   "ok": true
+  },
+  "eurogap_centre": {
+   "note": "центральный вылет еврогэпа (сечение C)",
+   "length_m": 5.8,
+   "z_min": 0.45,
+   "z_max": 1.22,
+   "max_step_m": 0.301,
+   "unexpected_steps": [],
+   "lane_obstacles": [],
+   "max_slope_deg_5cm": 80.6,
+   "vertical_steps_allowed": [
+    [
+     33.9,
+     11.7,
+     0.1
+    ]
+   ],
+   "expected_lane_objects": [],
+   "expected_lane_hits": [],
+   "ok": true
+  },
+  "eurogap_left": {
+   "note": "левый объезд гэпа",
+   "length_m": 5.8,
+   "z_min": 0.45,
+   "z_max": 1.05,
+   "max_step_m": 0.014,
+   "unexpected_steps": [],
+   "lane_obstacles": [],
+   "max_slope_deg_5cm": 15.9,
+   "vertical_steps_allowed": [],
+   "expected_lane_objects": [],
+   "expected_lane_hits": [],
+   "ok": true
+  },
+  "eurogap_right": {
+   "note": "правый объезд гэпа",
+   "length_m": 5.8,
+   "z_min": 0.45,
+   "z_max": 1.05,
+   "max_step_m": 0.014,
+   "unexpected_steps": [],
+   "lane_obstacles": [],
+   "max_slope_deg_5cm": 15.9,
+   "vertical_steps_allowed": [],
+   "expected_lane_objects": [],
+   "expected_lane_hits": [],
+   "ok": true
+  },
+  "N_bank_up": {
+   "note": "бэнк N1-N2 на площадку L1",
+   "length_m": 6.5,
+   "z_min": 0.45,
+   "z_max": 1.55,
+   "max_step_m": 0.026,
+   "unexpected_steps": [],
+   "lane_obstacles": [],
+   "max_slope_deg_5cm": 27.1,
+   "vertical_steps_allowed": [],
+   "expected_lane_objects": [],
+   "expected_lane_hits": [],
+   "ok": true
+  },
+  "ridge_Q3_Q4": {
+   "note": "Q3, гребень у F1, Q4 (сечение D)",
+   "length_m": 8.2,
+   "z_min": -0.0,
+   "z_max": 1.65,
+   "max_step_m": 0.272,
+   "unexpected_steps": [],
+   "lane_obstacles": [],
+   "max_slope_deg_5cm": 79.6,
+   "vertical_steps_allowed": [
+    [
+     27.0,
+     -0.55,
+     0.3
+    ]
+   ],
+   "expected_lane_objects": [
+    {
+     "xy": [
+      27.0,
+      2.6
+     ],
+     "what": "труба коупинга Q3 над радиусом"
+    },
+    {
+     "xy": [
+      27.0,
+      0.0
+     ],
+     "what": "ограда F1 на гребне: проезд закрыт"
+    }
+   ],
+   "expected_lane_hits": [
+    [
+     27.0,
+     2.6,
+     0.14
+    ],
+    [
+     27.0,
+     0.0,
+     1.35
+    ]
+   ],
+   "ok": true
+  },
+  "lower_bank_N3": {
+   "note": "нижний бэнк N3 на восточный выступ",
+   "length_m": 5.3,
+   "z_min": -0.0,
+   "z_max": 1.65,
+   "max_step_m": 0.038,
+   "unexpected_steps": [],
+   "lane_obstacles": [],
+   "max_slope_deg_5cm": 37.5,
+   "vertical_steps_allowed": [],
+   "expected_lane_objects": [],
+   "expected_lane_hits": [],
+   "ok": true
+  },
+  "N4_wallride": {
+   "note": "волрайд N4: верх почти вертикальный (крутая боковина, разметка 155)",
+   "length_m": 5.0,
+   "z_min": -0.0,
+   "z_max": 1.65,
+   "max_step_m": 0.321,
+   "unexpected_steps": [],
+   "lane_obstacles": [],
+   "max_slope_deg_5cm": 81.1,
+   "vertical_steps_allowed": [
+    [
+     36.2,
+     -8.31,
+     0.06
+    ]
+   ],
+   "expected_lane_objects": [],
+   "expected_lane_hits": [],
+   "ok": true
+  },
+  "street_R4_R5": {
+   "note": "полоса между R4 и R5",
+   "length_m": 9.0,
+   "z_min": -0.0,
+   "z_max": 0.0,
+   "max_step_m": 0.0,
+   "unexpected_steps": [],
+   "lane_obstacles": [],
+   "max_slope_deg_5cm": 0.0,
+   "vertical_steps_allowed": [],
+   "expected_lane_objects": [],
+   "expected_lane_hits": [],
+   "ok": true
+  },
+  "court_K": {
+   "note": "корт между фигурами K",
+   "length_m": 17.92,
+   "z_min": -0.0,
+   "z_max": 0.0,
+   "max_step_m": 0.0,
+   "unexpected_steps": [],
+   "lane_obstacles": [],
+   "max_slope_deg_5cm": 0.0,
+   "vertical_steps_allowed": [],
+   "expected_lane_objects": [],
+   "expected_lane_hits": [],
+   "ok": true
+  },
+  "north_strip": {
+   "note": "северная полоса: M2 и R1 рядом",
+   "length_m": 11.7,
+   "z_min": 0.45,
+   "z_max": 0.45,
+   "max_step_m": 0.0,
+   "unexpected_steps": [],
+   "lane_obstacles": [],
+   "max_slope_deg_5cm": 0.0,
+   "vertical_steps_allowed": [],
+   "expected_lane_objects": [],
+   "expected_lane_hits": [],
+   "ok": true
+  }
+ },
+ "rails": {
+  "R1_Grind": {
+   "design_height": 0.42,
+   "measured_min": 0.42,
+   "measured_max": 0.42
+  },
+  "R2_Grind": {
+   "design_height": 0.45,
+   "measured_min": 0.45,
+   "measured_max": 0.453
+  },
+  "R3_Grind": {
+   "design_height": 0.38,
+   "measured_min": 0.14,
+   "measured_max": 0.38
+  },
+  "R4_Grind": {
+   "design_height": 0.35,
+   "measured_min": 0.35,
+   "measured_max": 0.35
+  },
+  "R5_Grind": {
+   "design_height": 0.28,
+   "measured_min": 0.28,
+   "measured_max": 0.28
+  }
+ },
+ "ledges": {
+  "M1_Ledge": {
+   "design_height": 0.5,
+   "measured_at_centre": 0.5
+  },
+  "M2_Ledge": {
+   "design_height": 0.3,
+   "measured_at_centre": 0.3
+  },
+  "M3M4_Ledge": {
+   "design_height": 0.45,
+   "measured_at_centre": 0.45
+  },
+  "M5_Ledge": {
+   "design_height": 0.45,
+   "measured_at_centre": 0.45
+  },
+  "E1E2_Ledge": {
+   "design_height": 0.45,
+   "measured_at_centre": 0.44
+  },
+  "M6_Ledge": {
+   "design_height": 0.45,
+   "measured_at_centre": 0.45
+  },
+  "M7_Ledge": {
+   "design_height": 0.3,
+   "measured_at_centre": 0.3
+  },
+  "K1_Slab": {
+   "design_height": 0.32,
+   "measured_at_centre": 0.32
+  },
+  "K2_Slab": {
+   "design_height": 0.37,
+   "measured_at_centre": 0.187
+  },
+  "K3_Slab": {
+   "design_height": 0.35,
+   "measured_at_centre": 0.233
+  },
+  "K4_Slab": {
+   "design_height": 0.56,
+   "measured_at_centre": 0.336
+  }
+ }
+}
