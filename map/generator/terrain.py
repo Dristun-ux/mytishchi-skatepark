@@ -92,6 +92,31 @@ def smooth_along(v, s, sigma):
     return out
 
 
+def smooth_odd(v, t, sigma):
+    """Gaussian smoothing along parameter t with odd reflection at both ends: end values and end
+    slopes are kept, so a smoothed toe still meets its neighbours exactly at the chain ends."""
+    v = np.asarray(v, float)
+    t = np.asarray(t, float)
+    if sigma <= 0 or len(v) < 3:
+        return v.copy()
+    span = 3 * sigma
+    l = t <= t[0] + span
+    r = t >= t[-1] - span
+    tl = 2 * t[0] - t[l][::-1]
+    vl = 2 * v[0] - v[l][::-1]
+    tr_ = 2 * t[-1] - t[r][::-1]
+    vr = 2 * v[-1] - v[r][::-1]
+    T = np.concatenate([tl[:-1], t, tr_[1:]])
+    Vv = np.concatenate([vl[:-1], v, vr[1:]])
+    out = np.empty_like(v)
+    for i, ti in enumerate(t):
+        m = np.abs(T - ti) < span
+        w = np.exp(-0.5 * ((T[m] - ti) / sigma) ** 2)
+        out[i] = np.sum(w * Vv[m]) / np.sum(w)
+    out[0], out[-1] = v[0], v[-1]
+    return out
+
+
 def seg_nearest(P, V):
     """Nearest point on polyline V for points P. Returns (dist, seg index, t in [0,1])."""
     a = V[:-1]
@@ -192,37 +217,126 @@ class Chain:
             Ws[m, a_shape] = 1 - t
             Ws[m, b_shape] = t
         self.W = Ws
-        # transition depth D (horizontal distance from top line to toe)
-        D = np.zeros(len(V))
-        toe_line = LineString(self.toe) if self.toe is not None else None
-        for i, (q, n, ds) in enumerate(zip(V, vn, dspec)):
-            if ds == "toe":
-                ray = LineString([q + n * 0.02, q + n * 8.0])
-                hit = ray.intersection(toe_line)
-                if hit.is_empty:
-                    D[i] = np.nan
-                else:
-                    pts_hit = np.array([c for g in getattr(hit, "geoms", [hit]) for c in g.coords])
-                    D[i] = float(np.min(np.linalg.norm(pts_hit - q, axis=1)))
-            else:
-                D[i] = float(ds)
-        bad = np.isnan(D)
-        if bad.all():
-            raise ValueError(f"{self.name}: toe not reached")
-        if bad.any():
-            D[bad] = np.interp(self.s[bad], self.s[~bad], D[~bad])
-        D = np.clip(D, *self.d_minmax)
-        fixed = np.array([ds != "toe" for ds in dspec])
-        Dsm = smooth_along(D, self.s, self.d_sigma)
-        Dsm[fixed] = D[fixed]
-        self.D = Dsm
-        self.Dmax = float(D.max())
-        lo = V.min(axis=0) - self.Dmax - 0.1
-        hi = V.max(axis=0) + self.Dmax + 0.1
-        self.bbox = (lo, hi)
-        # convex vertices (gap between the slabs of two segments on the down side)
+        # convex vertices (turn away from the down side)
         cr = e[:-1, 0] * e[1:, 1] - e[:-1, 1] * e[1:, 0]
         self.convex = (cr < -1e-9) if self.side == "L" else (cr > 1e-9)
+        # ---- loft: every top vertex gets one toe point (fans at sharp convex corners) ----
+        # The surface is the bilinear strip between the top line and the toe points, so neighbouring
+        # cross-sections never cross and the height is single valued (no max over overlapping slabs).
+        self._loft(dspec)
+
+    # ------------------------------------------------------------------------------------------
+    def _loft(self, dspec):
+        V, s, n = self.V, self.s, self.n
+        N = len(V)
+        vn = self.vn
+        # direction field: vertex normals smoothed along the line over about half the depth
+        toe_line = LineString(self.toe) if self.toe is not None else None
+        fixed = np.array([ds != "toe" for ds in dspec])
+        Dfix = np.array([float(ds) if ds != "toe" else np.nan for ds in dspec])
+        # sharp convex corners -> fan rays from the same top point
+        A, dirs, src, Wv, zt, sv = [], [], [], [], [], []
+        for i in range(N):
+            if 0 < i < N - 1 and self.convex[i - 1]:
+                a0 = math.atan2(n[i - 1][1], n[i - 1][0])
+                a1 = math.atan2(n[i][1], n[i][0])
+                da = (a1 - a0 + math.pi) % (2 * math.pi) - math.pi
+                if abs(da) > math.radians(12):
+                    k = int(math.ceil(abs(da) / math.radians(3)))
+                    for j in range(k + 1):
+                        a = a0 + da * j / k
+                        A.append(V[i]); dirs.append((math.cos(a), math.sin(a))); src.append(i)
+                    continue
+            A.append(V[i]); dirs.append(vn[i]); src.append(i)
+        A = np.array(A, float)
+        dirs = np.array(dirs, float)
+        src = np.array(src)
+        corner = np.zeros(len(A), bool)
+        corner[1:] |= src[1:] == src[:-1]
+        corner[:-1] |= src[1:] == src[:-1]
+        # smoothing parameter: arc length of the top line, fans count with their arc at the typical depth
+        Dtyp = float(np.nanmedian(np.where(fixed, Dfix, 2.0)))
+        dA = np.linalg.norm(np.diff(A, axis=0), axis=1)
+        dang = np.abs(np.arctan2(dirs[:-1, 0] * dirs[1:, 1] - dirs[:-1, 1] * dirs[1:, 0],
+                                 np.einsum("ij,ij->i", dirs[:-1], dirs[1:])))
+        sa = np.concatenate([[0.0], np.cumsum(np.maximum(dA, dang * Dtyp * 0.5) + 1e-6)])
+        self.Lt = sa
+        # smooth directions (not at fans) so that rays on concave bends spread instead of crossing
+        sig = max(0.15, 0.35 * Dtyp)
+        ds_ = dirs.copy()
+        for c in range(2):
+            sm = smooth_odd(dirs[:, c], sa, sig)
+            ds_[:, c] = np.where(corner, dirs[:, c], sm)
+        dirs = ds_ / np.maximum(np.linalg.norm(ds_, axis=1, keepdims=True), 1e-12)
+        # toe points
+        B = np.full_like(A, np.nan)
+        fx = fixed[src]
+        if toe_line is not None and (~fx).any():
+            sig_toe = np.full(len(A), np.nan)
+            for j in np.nonzero(~fx)[0]:
+                ray = LineString([A[j] + dirs[j] * 0.02, A[j] + dirs[j] * 8.0])
+                hit = ray.intersection(toe_line)
+                if hit.is_empty:
+                    continue
+                pts_hit = np.array([c for g in getattr(hit, "geoms", [hit]) for c in g.coords])
+                q = pts_hit[np.argmin(np.linalg.norm(pts_hit - A[j], axis=1))]
+                sig_toe[j] = toe_line.project(Point(q))
+            ok = ~np.isnan(sig_toe)
+            if ok.sum() >= 2:
+                idx = np.nonzero(~fx)[0]
+                st = sig_toe[idx]
+                good = ~np.isnan(st)
+                st = np.interp(np.arange(len(idx)), np.nonzero(good)[0], st[good])
+                # monotone along the line (same order as the top line), then smoothed
+                sgn = 1.0 if st[-1] >= st[0] else -1.0
+                up = np.maximum.accumulate(sgn * st)
+                dn = np.minimum.accumulate((sgn * st)[::-1])[::-1]
+                st = sgn * 0.5 * (up + dn)
+                st = smooth_odd(st, sa[idx], self.d_sigma)
+                for j, v in zip(idx, st):
+                    p = toe_line.interpolate(float(v))
+                    B[j] = (p.x, p.y)
+        # fixed depth (or toe not reached): offset along the smoothed direction
+        D0 = np.where(fx, Dfix[src], np.nan)
+        miss = np.isnan(B[:, 0])
+        if miss.any():
+            Dm = D0.copy()
+            have = ~np.isnan(B[:, 0])
+            if have.any():
+                Dh = np.linalg.norm(B[have] - A[have], axis=1)
+                Dm[miss & np.isnan(Dm)] = np.interp(np.nonzero(miss & np.isnan(Dm))[0], np.nonzero(have)[0], Dh)
+            Dm[np.isnan(Dm)] = 1.5
+            B[miss] = A[miss] + dirs[miss] * Dm[miss, None]
+        # depth limits, smoothing of depth across fixed/toe junctions
+        Dv = np.linalg.norm(B - A, axis=1)
+        dvec = (B - A) / np.maximum(Dv[:, None], 1e-12)
+        Dc = np.clip(Dv, *self.d_minmax)
+        Dc = np.where(fx, D0, Dc)
+        if fx.any() and (~fx).any():
+            Ds = smooth_odd(Dc, sa, self.d_sigma)
+            Dc = np.where(fx & (np.abs(Ds - Dc) < 1e-9), Dc, Ds)
+        B = A + dvec * Dc[:, None]
+        self.LA, self.LB, self.Lsrc = A, B, src
+        self.Lzt = self.ztop[src]
+        self.LW = self.W[src]
+        # strip quads and spatial index
+        quads = [Polygon([A[i], A[i + 1], B[i + 1], B[i]]) for i in range(len(A) - 1)]
+        self.Lquads = quads
+        self.Ltree = shapely.STRtree(quads)
+        self.crossings = int(sum(1 for i in range(len(A) - 1)
+                                 if LineString([A[i], B[i]]).crosses(LineString([A[i + 1], B[i + 1]]))))
+        # compatibility fields (per top vertex)
+        Dt = np.zeros(N)
+        vnt = np.zeros((N, 2))
+        for j, i in enumerate(src):
+            Dt[i] = Dc[j]
+            vnt[i] = dvec[j]
+        self.D = Dt
+        self.vn = vnt
+        self.Dmax = float(Dc.max())
+        lo = np.minimum(A.min(axis=0), B.min(axis=0)) - 0.1
+        hi = np.maximum(A.max(axis=0), B.max(axis=0)) + 0.1
+        self.bbox = (lo, hi)
 
     # profile value with blended shapes
     def _v(self, u, Wm):
@@ -233,57 +347,85 @@ class Chain:
                 v += wk * shape_value(name, u)
         return v
 
+    def locate(self, P):
+        """Strip coordinates of points: (point index, quad index, f along, w across: 0 top, 1 toe)."""
+        P = np.asarray(P, float)
+        pi, qi = self.Ltree.query(shapely.points(P), predicate="dwithin", distance=2e-3)
+        if len(pi) == 0:
+            return pi, qi, np.zeros(0), np.zeros(0)
+        A0, A1 = self.LA[qi], self.LA[qi + 1]
+        B0, B1 = self.LB[qi], self.LB[qi + 1]
+        X = P[pi]
+        # Newton on X = A0 + f (A1-A0) + w (B0-A0) + f w (A0-A1-B0+B1)
+        e1, e2, e3 = A1 - A0, B0 - A0, A0 - A1 - B0 + B1
+        f = np.full(len(pi), 0.5)
+        w = np.full(len(pi), 0.5)
+        for _ in range(12):
+            R = A0 + f[:, None] * e1 + w[:, None] * e2 + (f * w)[:, None] * e3 - X
+            J00 = e1[:, 0] + w * e3[:, 0]
+            J10 = e1[:, 1] + w * e3[:, 1]
+            J01 = e2[:, 0] + f * e3[:, 0]
+            J11 = e2[:, 1] + f * e3[:, 1]
+            det = J00 * J11 - J01 * J10
+            det = np.where(np.abs(det) < 1e-14, 1e-14, det)
+            df = (J11 * R[:, 0] - J01 * R[:, 1]) / det
+            dw = (-J10 * R[:, 0] + J00 * R[:, 1]) / det
+            f -= df
+            w -= dw
+        R = A0 + f[:, None] * e1 + w[:, None] * e2 + (f * w)[:, None] * e3 - X
+        # strict along the strip (neighbouring quads share the ray, end rays are cuts with walls),
+        # lenient only on the top-line side
+        good = (np.hypot(R[:, 0], R[:, 1]) < 1e-6) & (f > -1e-9) & (f < 1 + 1e-9) & \
+            (w > -2e-3 / np.maximum(self.D.max(), 1e-3)) & (w < 1 + 1e-4)
+        return pi[good], qi[good], np.clip(f[good], 0, 1), np.clip(w[good], 0, 1)
+
     def eval(self, P):
-        """Height of the transition at P (np.-inf where the transition is not defined)."""
+        """Height of the transition at P (-inf where the strip does not cover P)."""
         P = np.asarray(P, float)
         Z = np.full(len(P), -np.inf)
+        if len(P) == 0:
+            return Z
         lo, hi = self.bbox
-        inb = np.all((P >= lo) & (P <= hi), axis=1)
-        idx = np.nonzero(inb)[0]
+        idx = np.nonzero(np.all((P >= lo) & (P <= hi), axis=1))[0]
         if len(idx) == 0:
             return Z
-        a = self.V[:-1]
-        e = self.e
-        n = self.n
-        L = np.diff(self.s)
-        CH = max(1, 3_000_000 // max(1, len(a)))
-        eps = 1e-9
-        for k in range(0, len(idx), CH):
-            ii = idx[k:k + CH]
-            p = P[ii]
-            rel = p[:, None, :] - a[None, :, :]
-            t = np.einsum("mnj,nj->mn", rel, e)
-            h = np.einsum("mnj,nj->mn", rel, n)
-            f = t / L[None, :]
-            Dl = self.D[:-1][None, :] * (1 - f) + self.D[1:][None, :] * f
-            ok = (t >= -eps) & (t <= L[None, :] + eps) & (h >= -2e-3) & (h <= Dl)
-            best = np.full(len(ii), -np.inf)
-            if np.any(ok):
-                mi, ni = np.nonzero(ok)
-                ff = np.clip(f[mi, ni], 0, 1)
-                zt = self.ztop[ni] * (1 - ff) + self.ztop[ni + 1] * ff
-                Wm = self.W[ni] * (1 - ff[:, None]) + self.W[ni + 1] * ff[:, None]
-                u = 1 - np.maximum(h[mi, ni], 0) / Dl[mi, ni]
-                z = self.zbot + (zt - self.zbot) * self._v(u, Wm)
-                np.maximum.at(best, mi, z)
-            # fans at convex vertices
-            cv = np.nonzero(self.convex)[0] + 1
-            if len(cv):
-                relv = p[:, None, :] - self.V[cv][None, :, :]
-                t0 = np.einsum("mnj,nj->mn", relv, e[cv - 1])
-                t1 = np.einsum("mnj,nj->mn", relv, e[cv])
-                h0 = np.einsum("mnj,nj->mn", relv, n[cv - 1])
-                h1 = np.einsum("mnj,nj->mn", relv, n[cv])
-                d = np.hypot(relv[..., 0], relv[..., 1])
-                okv = (t0 > 0) & (t1 < 0) & ((h0 > 0) | (h1 > 0)) & (d <= self.D[cv][None, :])
-                if np.any(okv):
-                    mi, ni = np.nonzero(okv)
-                    vi = cv[ni]
-                    u = 1 - d[mi, ni] / self.D[vi]
-                    z = self.zbot + (self.ztop[vi] - self.zbot) * self._v(u, self.W[vi])
-                    np.maximum.at(best, mi, z)
-            Z[ii] = best
+        pi, qi, f, w = self.locate(P[idx])
+        if len(pi) == 0:
+            return Z
+        zt = self.Lzt[qi] * (1 - f) + self.Lzt[qi + 1] * f
+        Wm = self.LW[qi] * (1 - f[:, None]) + self.LW[qi + 1] * f[:, None]
+        z = self.zbot + (zt - self.zbot) * self._v(1 - w, Wm)
+        best = np.full(len(idx), -np.inf)
+        np.maximum.at(best, pi, z)
+        Z[idx] = best
         return Z
+
+    def strip_uv(self, P):
+        """(s along the top line, arc length down the profile from the top) in metres, nan outside."""
+        P = np.asarray(P, float)
+        out = np.full((len(P), 2), np.nan)
+        pi, qi, f, w = self.locate(P)
+        if len(pi) == 0:
+            return out
+        s_top = self.s[self.Lsrc]
+        s_q = s_top[qi] * (1 - f) + s_top[qi + 1] * f
+        # arc length of the profile from the top (u = 1) down to u = 1 - w
+        D = np.linalg.norm((self.LB[qi] - self.LA[qi]) * (1 - f[:, None]) + (self.LB[qi + 1] - self.LA[qi + 1]) * f[:, None], axis=1)
+        zt = self.Lzt[qi] * (1 - f) + self.Lzt[qi + 1] * f
+        Wm = self.LW[qi] * (1 - f[:, None]) + self.LW[qi + 1] * f[:, None]
+        H = zt - self.zbot
+        ts = np.linspace(0, 1, 33)
+        arc = np.zeros(len(pi))
+        for a, b in zip(ts[:-1], ts[1:]):
+            wa, wb = w * a, w * b
+            za = self._v(1 - wa, Wm) * H
+            zb_ = self._v(1 - wb, Wm) * H
+            arc += np.hypot((wb - wa) * D, zb_ - za)
+        res = np.column_stack([s_q, arc])
+        # one value per point (first hit)
+        first = np.unique(pi, return_index=True)[1]
+        out[pi[first]] = res[first]
+        return out
 
     def nearest_ztop(self, P):
         d, i, t = seg_nearest(P, self.V)
@@ -292,9 +434,9 @@ class Chain:
     def end_cuts(self):
         out = []
         if self.cut_start:
-            out.append((self.V[0], self.V[0] + self.vn[0] * (self.D[0] + 0.05)))
+            out.append((self.LA[0], self.LB[0] + (self.LB[0] - self.LA[0]) * 0.05 / max(self.D[0], 1e-3)))
         if self.cut_end:
-            out.append((self.V[-1], self.V[-1] + self.vn[-1] * (self.D[-1] + 0.05)))
+            out.append((self.LA[-1], self.LB[-1] + (self.LB[-1] - self.LA[-1]) * 0.05 / max(self.D[-1], 1e-3)))
         return out
 
 
@@ -681,27 +823,35 @@ def profile_u_levels(shapes, H, D, step):
     return np.array(keep)
 
 
-def chain_points(ch: Chain, step):
+def chain_points(ch: Chain, step, along=0.15):
+    """Mesh points on the loft rays (cross-sections) of a chain; extra rays where they spread."""
     used = [SHAPE_NAMES[k] for k in range(len(SHAPE_NAMES)) if ch.W[:, k].max() > 0]
     H = float(np.max(ch.ztop - ch.zbot))
     us = profile_u_levels(used, max(H, 0.05), float(np.median(ch.D)), step)
-    pts = []
-    for q, n, D in zip(ch.V, ch.vn, ch.D):
-        for u in us[:-1]:          # the top row is the constraint line itself
-            pts.append(q + n * (1 - u) * D)
-    # fans at convex vertices
-    for k in np.nonzero(ch.convex)[0] + 1:
-        n0, n1 = ch.n[k - 1], ch.n[k]
-        a0 = math.atan2(n0[1], n0[0])
-        a1 = math.atan2(n1[1], n1[0])
-        da = (a1 - a0 + math.pi) % (2 * math.pi) - math.pi
-        D = ch.D[k]
-        nst = int(abs(da) * D / 0.12)
-        for j in range(1, nst + 1):
-            a = a0 + da * j / (nst + 1)
-            for u in us[:-1]:
-                pts.append(ch.V[k] + np.array([math.cos(a), math.sin(a)]) * (1 - u) * D)
-    return np.array(pts)
+    w = 1 - us[:-1]                    # the top row is the constraint line itself
+    A, B = ch.LA, ch.LB
+    rays = [(A[0], B[0])]
+    for i in range(len(A) - 1):
+        gap = max(np.linalg.norm(B[i + 1] - B[i]), np.linalg.norm(A[i + 1] - A[i]))
+        k = max(1, int(math.ceil(gap / along)))
+        for j in range(1, k + 1):
+            f = j / k
+            rays.append((A[i] * (1 - f) + A[i + 1] * f, B[i] * (1 - f) + B[i + 1] * f))
+    pts = np.array([a + (b - a) * wi for a, b in rays for wi in w])
+    return thin_points(pts, 0.04)
+
+
+def thin_points(pts, r):
+    """Drop points closer than r to an earlier kept point (rays crowd together at fan apexes)."""
+    from scipy.spatial import cKDTree
+    if len(pts) < 2:
+        return pts
+    tree = cKDTree(pts)
+    keep = np.ones(len(pts), bool)
+    for i, j in sorted(tree.query_pairs(r)):
+        if keep[i] and keep[j]:
+            keep[j] = False
+    return pts[keep]
 
 
 def radial_points(r: Radial, step):

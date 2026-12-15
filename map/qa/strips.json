@@ -1,0 +1,98 @@
+{
+ "W": {
+  "cuts": 201,
+  "mesh_vs_model_max_m": 0.0032,
+  "mesh_vs_model_p95_m": 0.0024,
+  "profile_reversals": 0,
+  "slope_change_between_cuts_max_deg": 12.21,
+  "slope_change_between_cuts_p95_deg": 5.33,
+  "worst_dev_over_3cm": [],
+  "reversals_at": []
+ },
+ "E": {
+  "cuts": 280,
+  "mesh_vs_model_max_m": 0.0113,
+  "mesh_vs_model_p95_m": 0.005,
+  "profile_reversals": 0,
+  "slope_change_between_cuts_max_deg": 16.44,
+  "slope_change_between_cuts_p95_deg": 2.59,
+  "worst_dev_over_3cm": [],
+  "reversals_at": []
+ },
+ "Lw": {
+  "cuts": 152,
+  "mesh_vs_model_max_m": 0.0092,
+  "mesh_vs_model_p95_m": 0.0056,
+  "profile_reversals": 0,
+  "slope_change_between_cuts_max_deg": 5.1,
+  "slope_change_between_cuts_p95_deg": 2.3,
+  "worst_dev_over_3cm": [],
+  "reversals_at": []
+ },
+ "Ebank": {
+  "cuts": 42,
+  "mesh_vs_model_max_m": 0.0313,
+  "mesh_vs_model_p95_m": 0.0022,
+  "profile_reversals": 0,
+  "slope_change_between_cuts_max_deg": 0.0,
+  "slope_change_between_cuts_p95_deg": 0.0,
+  "worst_dev_over_3cm": [
+   [
+    0.031,
+    37.12,
+    9.41
+   ]
+  ],
+  "reversals_at": []
+ },
+ "kicker": {
+  "cuts": 11,
+  "mesh_vs_model_max_m": 0.0012,
+  "mesh_vs_model_p95_m": 0.0006,
+  "profile_reversals": 0,
+  "slope_change_between_cuts_max_deg": 0.0,
+  "slope_change_between_cuts_p95_deg": 0.0,
+  "worst_dev_over_3cm": [],
+  "reversals_at": []
+ },
+ "back": {
+  "cuts": 79,
+  "mesh_vs_model_max_m": 0.0127,
+  "mesh_vs_model_p95_m": 0.0041,
+  "profile_reversals": 0,
+  "slope_change_between_cuts_max_deg": 0.0,
+  "slope_change_between_cuts_p95_deg": 0.0,
+  "worst_dev_over_3cm": [],
+  "reversals_at": []
+ },
+ "C1": {
+  "cuts": 43,
+  "mesh_vs_model_max_m": 0.0109,
+  "mesh_vs_model_p95_m": 0.0018,
+  "profile_reversals": 0,
+  "slope_change_between_cuts_max_deg": 0.64,
+  "slope_change_between_cuts_p95_deg": 0.44,
+  "worst_dev_over_3cm": [],
+  "reversals_at": []
+ },
+ "Q4": {
+  "cuts": 200,
+  "mesh_vs_model_max_m": 0.0202,
+  "mesh_vs_model_p95_m": 0.0042,
+  "profile_reversals": 0,
+  "slope_change_between_cuts_max_deg": 6.16,
+  "slope_change_between_cuts_p95_deg": 2.78,
+  "worst_dev_over_3cm": [],
+  "reversals_at": []
+ },
+ "N4": {
+  "cuts": 23,
+  "mesh_vs_model_max_m": 0.0142,
+  "mesh_vs_model_p95_m": 0.0137,
+  "profile_reversals": 0,
+  "slope_change_between_cuts_max_deg": 18.83,
+  "slope_change_between_cuts_p95_deg": 13.61,
+  "worst_dev_over_3cm": [],
+  "reversals_at": []
+ }
+}

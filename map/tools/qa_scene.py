@@ -69,6 +69,28 @@ def main(blend):
         deg = int(np.sum(area < 1e-9))
         if deg:
             rep["warnings"].append(f"{ob.name}: {deg} degenerate triangles (area < 1e-9 m2)")
+        # corner normals facing through their own triangle (the Studio converter repairs and warns:
+        # opposed_corner_normals_repaired) - twisted or non-planar polygons
+        me = ob.data
+        me.calc_loop_triangles()
+        cn = np.zeros(len(me.loops) * 3)
+        me.corner_normals.foreach_get("vector", cn)
+        cn = cn.reshape(-1, 3)
+        lt_loops = np.zeros(len(me.loop_triangles) * 3, dtype=np.int64)
+        me.loop_triangles.foreach_get("loops", lt_loops)
+        lt_verts = np.zeros(len(me.loop_triangles) * 3, dtype=np.int64)
+        me.loop_triangles.foreach_get("vertices", lt_verts)
+        lco = np.zeros(len(me.vertices) * 3)
+        me.vertices.foreach_get("co", lco)
+        lco = lco.reshape(-1, 3)[lt_verts.reshape(-1, 3)]
+        tn = np.cross(lco[:, 1] - lco[:, 0], lco[:, 2] - lco[:, 0])
+        tl = np.linalg.norm(tn, axis=1)
+        okt = tl > 1e-14
+        tn = tn / np.maximum(tl, 1e-14)[:, None]
+        dots = np.einsum("tkj,tj->tk", cn[lt_loops.reshape(-1, 3)], tn)
+        opposed = int(np.sum((dots < 0) & okt[:, None]))
+        if opposed:
+            rep["errors"].append(f"{ob.name}: {opposed} corner normals face through their own triangle")
         per_obj[ob.name] = {"triangles": n, "collision": mode,
                             "round_rail": bool((ob.get("sk8_object") or {}).get("round_rail", 0)),
                             "materials": [m.name for m in ob.data.materials if m]}

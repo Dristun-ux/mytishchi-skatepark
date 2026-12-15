@@ -5,11 +5,11 @@
  "warnings": [],
  "objects_total": 309,
  "mesh_objects_exported": 202,
- "triangles_total": 261357,
- "collision_triangles": 236869,
+ "triangles_total": 220705,
+ "collision_triangles": 196281,
  "objects": {
   "U_Bowl_Ground": {
-   "triangles": 120674,
+   "triangles": 77749,
    "collision": "triangle_mesh",
    "round_rail": false,
    "materials": [
@@ -20,7 +20,7 @@
    ]
   },
   "W_Deck_Ground": {
-   "triangles": 3244,
+   "triangles": 3234,
    "collision": "triangle_mesh",
    "round_rail": false,
    "materials": [
@@ -41,7 +41,7 @@
    ]
   },
   "NE_Deck_Ground": {
-   "triangles": 6946,
+   "triangles": 9416,
    "collision": "triangle_mesh",
    "round_rail": false,
    "materials": [
@@ -51,7 +51,7 @@
    ]
   },
   "E4_Niche_Ground": {
-   "triangles": 146,
+   "triangles": 254,
    "collision": "triangle_mesh",
    "round_rail": false,
    "materials": [
@@ -68,7 +68,7 @@
    ]
   },
   "P2_Bank_Ground": {
-   "triangles": 465,
+   "triangles": 516,
    "collision": "triangle_mesh",
    "round_rail": false,
    "materials": [
@@ -77,7 +77,7 @@
    ]
   },
   "H_Street_Ground": {
-   "triangles": 29623,
+   "triangles": 29341,
    "collision": "triangle_mesh",
    "round_rail": false,
    "materials": [
@@ -450,7 +450,7 @@
    ]
   },
   "K1_Edge_Steel": {
-   "triangles": 2160,
+   "triangles": 2144,
    "collision": "none",
    "round_rail": false,
    "materials": [
@@ -476,7 +476,7 @@
    ]
   },
   "K2_Edge_Steel": {
-   "triangles": 1632,
+   "triangles": 1616,
    "collision": "none",
    "round_rail": false,
    "materials": [
@@ -494,7 +494,7 @@
    ]
   },
   "K3_Edge_Steel": {
-   "triangles": 2520,
+   "triangles": 2504,
    "collision": "none",
    "round_rail": false,
    "materials": [
@@ -520,7 +520,7 @@
    ]
   },
   "K4_Edge_Steel": {
-   "triangles": 3384,
+   "triangles": 3368,
    "collision": "none",
    "round_rail": false,
    "materials": [
@@ -1656,7 +1656,7 @@
    ]
   }
  },
- "ground_vertices_welded": 85468,
+ "ground_vertices_welded": 65174,
  "ground_open_edges_inside": 0,
  "ground_edges_shared_by_more_than_two": 0,
  "spawn": [

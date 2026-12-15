@@ -5,11 +5,11 @@
  "warnings": [],
  "objects_total": 5,
  "mesh_objects_exported": 4,
- "triangles_total": 30393,
- "collision_triangles": 30393,
+ "triangles_total": 30818,
+ "collision_triangles": 30818,
  "objects": {
   "MINI_Street_Ground": {
-   "triangles": 19129,
+   "triangles": 19554,
    "collision": "triangle_mesh",
    "round_rail": false,
    "materials": [
@@ -45,7 +45,7 @@
    ]
   }
  },
- "ground_vertices_welded": 9668,
+ "ground_vertices_welded": 9869,
  "ground_open_edges_inside": 0,
  "ground_edges_shared_by_more_than_two": 0,
  "spawn": [

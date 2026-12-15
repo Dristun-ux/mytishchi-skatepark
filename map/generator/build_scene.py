@@ -674,6 +674,72 @@ def loop_branches(loop):
     return fn(top), fn(bot)
 
 
+def angle_edging(ring, ring_bot, top_pts, w=0.04, h=0.04, t=0.004):
+    """Closed steel angle (L 40x40x4) along the top outline of a slab (frames 026, 096).
+
+    ring: closed outline (n, 3) without the repeated first point; ring_bot: slab bottom z under each
+    ring point; top_pts: (m, 3) points of the top surface for the height of the inner leg.
+    Mitred corners, one leg on the top surface, one on the vertical side; the side leg is shortened
+    where the slab is thinner than h. Returns a closed manifold (verts, quads).
+    """
+    from scipy.interpolate import LinearNDInterpolator
+    keep = np.linalg.norm(ring - np.roll(ring, -1, axis=0), axis=1) > 1e-4
+    ring, ring_bot = ring[keep], ring_bot[keep]
+    n = len(ring)
+    xy = ring[:, :2]
+    area = 0.5 * np.sum(xy[:, 0] * np.roll(xy[:, 1], -1) - np.roll(xy[:, 0], -1) * xy[:, 1])
+    d = np.roll(xy, -1, axis=0) - xy
+    d /= np.linalg.norm(d, axis=1, keepdims=True)
+    nout = np.column_stack([d[:, 1], -d[:, 0]]) * (1.0 if area > 0 else -1.0)   # outward of each segment
+    n_prev = np.roll(nout, 1, axis=0)
+    na = n_prev + nout
+    na /= np.maximum(np.linalg.norm(na, axis=1, keepdims=True), 1e-9)
+    miter = 1.0 / np.clip(np.einsum("ij,ij->i", na, nout), 0.35, 1.0)
+    poly = Polygon(xy).buffer(0)
+    inner = poly.buffer(-0.002)
+    ztop = LinearNDInterpolator(top_pts[:, :2], top_pts[:, 2])
+    up = np.array([0.0, 0.0, 1.0])
+    # inner edge of the top leg: mitred inward offset, shortened on thin parts
+    Qs = np.zeros((n, 2))
+    for k in range(n):
+        o2 = na[k] * miter[k]
+        wk = w
+        while wk > 0.006 and not inner.contains(Point(*(xy[k] - o2 * wk))):
+            wk *= 0.7
+        Qs[k] = xy[k] - o2 * wk
+    # where the offset of a short edge turns over (shorter than the leg), merge its ends
+    for _ in range(n):
+        dq = np.roll(Qs, -1, axis=0) - Qs
+        bad = np.nonzero(np.einsum("ij,ij->i", dq, d) <= 1e-6)[0]
+        if len(bad) == 0:
+            break
+        for k in bad:
+            k1 = (k + 1) % n
+            mid = (Qs[k] + Qs[k1]) / 2
+            Qs[k] = Qs[k1] = mid
+    prof = []
+    for k in range(n):
+        R = ring[k]
+        o = np.array([na[k, 0], na[k, 1], 0.0]) * miter[k]
+        Qxy = Qs[k]
+        zq = ztop(Qxy[0], Qxy[1])
+        zq = float(zq) if np.isfinite(zq) else R[2]
+        Q = np.array([Qxy[0], Qxy[1], zq])
+        hk = float(np.clip(R[2] - ring_bot[k] - 0.002, 0.004, h))
+        e = 0.0015                              # clearance over the concrete (no z-fighting)
+        prof.append([Q + up * e, Q + up * (e + t), R + o * (e + t) + up * (e + t),
+                     R + o * (e + t) - up * hk, R + o * e - up * hk, R + o * e + up * e])
+    verts = np.array(prof).reshape(-1, 3)
+    m = 6
+    faces = []
+    for k in range(n):
+        k1 = (k + 1) % n
+        for j in range(m):
+            j1 = (j + 1) % m
+            faces.append((k * m + j, k1 * m + j, k1 * m + j1, k * m + j1))
+    return verts, faces
+
+
 def court_figure(name, poly, kind, P, ground, c):
     """K1-K4 from the separate views of Details.csv (sheets 11-14): plan outline, side profile (view 1) or
     cross profile (K2, view 2), supports from the DETAIL rectangles. Heights are scaled to parameters.json."""
@@ -823,10 +889,17 @@ def court_figure(name, poly, kind, P, ground, c):
     ring_ij = [(i, 0) for i in range(nu)] + [(nu - 1, j) for j in range(1, nv)] + \
               [(i, nv - 1) for i in range(nu - 2, -1, -1)] + [(0, j) for j in range(nv - 2, 0, -1)]
     ring = np.array([[V[idx(i, j), 0], V[idx(i, j), 1], V[idx(i, j), 2]] for i, j in ring_ij])
-    keep = np.concatenate([[True], np.linalg.norm(np.diff(ring, axis=0), axis=1) > 1e-4])
-    ring = ring[keep]
-    tv, tf = tube(np.vstack([ring, ring[:1]]), 0.02, 6, cap=False)
-    out.append(make_mesh(f"{name}_Edge_Steel", tv, tf, ["steel_yellow"], collection=c, mode="none"))
+    ring_bot = np.array([V[idx(i, j) + N, 2] for i, j in ring_ij])
+    tv, tf = angle_edging(ring, ring_bot, np.column_stack([V[:N, :2], V[:N, 2]]))
+    eo = make_mesh(f"{name}_Edge_Steel", tv, tf, ["steel_yellow"], collection=c, mode="none")
+    bm = bmesh.new()
+    bm.from_mesh(eo.data)
+    bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=1e-6)       # merged ends of turned-over leg segments
+    bmesh.ops.dissolve_degenerate(bm, dist=1e-7, edges=bm.edges)
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    bm.to_mesh(eo.data)
+    bm.free()
+    out.append(eo)
     ob["k_frame_deg"] = round(math.degrees(ang), 1)
     return out
 
