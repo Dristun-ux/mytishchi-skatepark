@@ -200,7 +200,7 @@ def build_all(outdir: Path, hoop_uv):
     concrete(outdir / "concrete_dark.png", base=(0.20, 0.20, 0.20), seed=8, contrast=0.25, stains=False)
     asphalt(outdir / "asphalt.png")
     wall(outdir / "wall.png")
-    graffiti_wall(outdir / "wall_graffiti.png")
+    # random graffiti removed (QA-02): murals are projected from the photos by map/tools/bake_graffiti.py
     tiles(outdir / "tiles.png")
     grass(outdir / "grass.png")
     wood(outdir / "wood.png")

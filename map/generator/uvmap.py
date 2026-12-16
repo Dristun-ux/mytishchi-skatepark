@@ -110,13 +110,15 @@ def island_uv(V, F, iters=10):
     return uv, S[good], flips
 
 
-def continuous_uv(V, F, fmat, crease_deg=30.0, iters=10, skip=()):
+def continuous_uv(V, F, fmat, crease_deg=30.0, iters=10, skip=(), family=None):
     """Per-corner UVs (T,3,2) in metres for a whole mesh, islands as above. Faces whose material id is in
-    `skip` get NaN (the caller maps them otherwise). Returns uv, report dict."""
+    `skip` get NaN (the caller maps them otherwise). `family` (per face) replaces the material ids when
+    splitting islands, so a decal material can share one continuous map with the concrete around it.
+    Returns uv, report dict."""
     V = np.asarray(V, float)
     F = np.asarray(F, np.int64)
     fmat = np.asarray(fmat)
-    lab = islands(V, F, fmat, crease_deg)
+    lab = islands(V, F, fmat if family is None else np.asarray(family), crease_deg)
     out = np.full((len(F), 3, 2), np.nan)
     sig, flips, n_isl = [], 0, 0
     for k in np.unique(lab):

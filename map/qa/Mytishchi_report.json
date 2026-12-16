@@ -14,9 +14,10 @@
    "round_rail": false,
    "materials": [
     "concrete",
+    "graffiti_L1",
+    "graffiti_S2",
     "ledge_black",
-    "wall",
-    "wall_graffiti"
+    "wall"
    ]
   },
   "W_Deck_Ground": {
@@ -25,9 +26,9 @@
    "round_rail": false,
    "materials": [
     "concrete",
+    "graffiti_F1",
     "ledge_black",
-    "wall",
-    "wall_graffiti"
+    "wall"
    ]
   },
   "L_Deck_Ground": {
@@ -1733,6 +1734,36 @@
    ],
    "bytes": 1070624
   },
+  "graffiti_F1.png": {
+   "path": "//textures/graffiti_F1.png",
+   "relative": true,
+   "exists": true,
+   "size": [
+    2379,
+    130
+   ],
+   "bytes": 93637
+  },
+  "graffiti_L1.png": {
+   "path": "//textures/graffiti_L1.png",
+   "relative": true,
+   "exists": true,
+   "size": [
+    408,
+    612
+   ],
+   "bytes": 173412
+  },
+  "graffiti_S2.png": {
+   "path": "//textures/graffiti_S2.png",
+   "relative": true,
+   "exists": true,
+   "size": [
+    198,
+    370
+   ],
+   "bytes": 87138
+  },
   "grass.png": {
    "path": "//textures/grass.png",
    "relative": true,
@@ -1833,16 +1864,6 @@
    ],
    "bytes": 541866
   },
-  "wall_graffiti.png": {
-   "path": "//textures/wall_graffiti.png",
-   "relative": true,
-   "exists": true,
-   "size": [
-    1024,
-    1024
-   ],
-   "bytes": 589496
-  },
   "white.png": {
    "path": "//textures/white.png",
    "relative": true,
@@ -1864,8 +1885,8 @@
    "bytes": 532760
   }
  },
- "texture_bytes": 6939153,
- "materials": 25,
+ "texture_bytes": 6703844,
+ "materials": 27,
  "round_rails": [
   "L_Coping_Grind",
   "Q1_Coping_Grind",

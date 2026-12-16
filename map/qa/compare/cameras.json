@@ -211,42 +211,48 @@
     23.4,
     0.87,
     493,
-    141
+    141,
+    "R1 west end top"
    ],
    [
     14.2,
     23.4,
     0.45,
     495,
-    158
+    158,
+    "R1 west end post foot"
    ],
    [
     18.45,
     23.4,
     0.87,
     692,
-    223
+    223,
+    "R1 east end top"
    ],
    [
     14.4,
     24.85,
     0.75,
     543,
-    115
+    115,
+    "M2 SW top"
    ],
    [
     17.65,
     24.85,
     0.75,
     688,
-    181
+    181,
+    "M2 SE top"
    ],
    [
     16.08,
     19.45,
     2.05,
     419,
-    245
+    245,
+    "spine north end S1-S2 top"
    ]
   ],
   "_note": "R1 ends, M2 south corners, north end of the spine (S1-S2); drone frame"
@@ -300,6 +306,137 @@
    ],
    "fov_h": 80
   },
-  "_note": "drone frame over the upper bowl looking east at the L wall and its drop; set by eye"
+  "_note": "drone frame over the upper bowl looking east at the L wall and its drop; set by eye",
+  "points": [
+   [
+    23.55,
+    12.35,
+    1.15,
+    210,
+    430,
+    "V2 top centre"
+   ],
+   [
+    30.9,
+    9.1,
+    0.792,
+    790,
+    360,
+    "L3 south end"
+   ],
+   [
+    30.4,
+    9.1,
+    0.79,
+    770,
+    375,
+    "L2 south end"
+   ],
+   [
+    34.079,
+    15.7,
+    1.03,
+    592,
+    102,
+    "R3 south end"
+   ],
+   [
+    34.121,
+    18.9,
+    1.409,
+    497,
+    37,
+    "R3 north end"
+   ]
+  ]
+ },
+ "089": {
+  "file": "foto_parka/foto_druga/v2_144.jpg",
+  "guess": {
+   "loc": [
+    3.0,
+    5.0,
+    6.5
+   ],
+   "look": [
+    14.0,
+    8.0,
+    0.0
+   ],
+   "fov_h": 80
+  },
+  "_note": "F1 retaining wall with the mural along the court, from above the court north-west of the hoop"
+ },
+ "062": {
+  "file": "foto_parka/foto_druga/v1_184.jpg",
+  "_note": "reverse view of the L1 radius mural (drone, overcast)",
+  "points": [
+   [
+    22.64,
+    23.5,
+    0.922,
+    185,
+    325,
+    "R2 low end"
+   ],
+   [
+    34.12,
+    18.9,
+    1.41,
+    690,
+    164,
+    "R3 north end"
+   ],
+   [
+    34.08,
+    15.7,
+    1.03,
+    840,
+    194,
+    "R3 south end"
+   ],
+   [
+    36.6,
+    18.4,
+    1.5,
+    725,
+    146,
+    "M5 NW top"
+   ],
+   [
+    36.6,
+    16.0,
+    1.5,
+    832,
+    157,
+    "M5 SW top"
+   ],
+   [
+    22.65,
+    26.25,
+    0.9,
+    62.5,
+    277.5,
+    "M3 west end top"
+   ]
+  ],
+  "check_points": [
+   [
+    24.8,
+    23.5,
+    2.0,
+    250,
+    272.5,
+    "R2 kink X 24.80"
+   ],
+   [
+    26.9,
+    23.52,
+    2.0,
+    366,
+    211,
+    "R2 high end"
+   ]
+  ]
  }
 }

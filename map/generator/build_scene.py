@@ -355,7 +355,7 @@ def build_terrain(res, P):
     f1 = LineString([(0, 26.5), (0, 20.4), (20.4, 0)])
     d_f1 = shapely.distance(shapely.points(C[:, :2]), f1)
     mat = mat.copy()
-    mat[is_wall & (d_f1 < 0.6) & (label == "W_deck")] = "wall_graffiti"
+    mat[is_wall & (d_f1 < 0.6) & (label == "W_deck")] = "graffiti_F1"
     # black painted vertical faces (frame 020, cards 27-28): back face of the L2 wall along L3 and its end,
     # lip and cheeks of the eurogap niche E4
     l3 = LineString([(30.9, 14.9), (30.9, 9.1), (30.4, 9.1)])
@@ -366,9 +366,9 @@ def build_terrain(res, P):
     # spine (frames 037, 063): black end face S3 at Y 19.45, graffiti on the east transition (S2 side)
     mat[is_wall & (np.abs(C[:, 1] - 19.45) < 0.05) & (C[:, 0] > 14.0) & (C[:, 0] < 17.6)] = "ledge_black"
     zfl = res["model"].levels["zb"]
-    east = (label == "U_floor") & ~is_wall & (C[:, 0] > 16.16) & (C[:, 0] < 17.5) & (C[:, 1] > 16.2) & \
-        (C[:, 1] < 19.45) & (C[:, 2] > zfl + 0.08)
-    mat[east] = "wall_graffiti"
+    east = (label == "U_floor") & ~is_wall & (C[:, 0] > 16.16) & (C[:, 0] < 18.2) & (C[:, 1] > 14.2) & \
+        (C[:, 1] < 19.45) & (C[:, 2] > zfl + 0.03)
+    mat[east] = "graffiti_S2"
     # L1 radius (frame 036, later than the FK-Ramps/drone photos): graffiti from the west straight to mid-arc
     l1 = LineString(load_xy()["L1"]["pts"])
     s0, s1 = P["decor.L1_graffiti_s"]
@@ -376,9 +376,10 @@ def build_terrain(res, P):
     s_l1 = shapely.line_locate_point(l1, pts)
     near = shapely.distance(pts, l1) < 2.7
     l1_side = (C[:, 1] < 20.8) & (C[:, 0] > 24.75) & (C[:, 0] < 30.4)   # bowl side of the radius, not N2
-    graf_l1 = (label == "U_floor") & ~is_wall & near & l1_side & (s_l1 > s0) & (s_l1 < s1) & \
-        (C[:, 2] > zfl + P["decor.L1_graffiti_zmin"])
-    mat[graf_l1] = "wall_graffiti"
+    # the whole bowl side of the radius is one decal region; the mural itself comes from the photos
+    # (map/tools/bake_graffiti.py), unseen parts stay plain concrete
+    graf_l1 = (label == "U_floor") & ~is_wall & near & l1_side & (C[:, 2] > zfl + 0.03)
+    mat[graf_l1] = "graffiti_L1"
     court = res["model"].court
     A = np.array(court.exterior.coords[0])
     Dd = np.array(court.exterior.coords[3])
@@ -404,8 +405,20 @@ def build_terrain(res, P):
         sc = np.array([MATS[x][1] or 1.0 for x in lm])
         fm_arr = np.asarray(fm)
         skip = {mats.index("court")} if "court" in mats else set()
-        cuv, rep = uvmap.continuous_uv(V, F, fm_arr, crease_deg=30.0, iters=10, skip=skip)
+        fam = np.array([mats.index(GRAFFITI_BASE[x][0]) if x in GRAFFITI_BASE and GRAFFITI_BASE[x][0] in mats
+                        else mats.index(x) for x in mat[sel]])
+        cuv, rep = uvmap.continuous_uv(V, F, fm_arr, crease_deg=30.0, iters=10, skip=skip, family=fam)
         uv = cuv.reshape(-1, 2) / sc[:, None]
+        regions = {}
+        for gname in [x for x in mats if x in GRAFFITI_BASE]:
+            gf = np.nonzero(np.asarray(mat[sel]) == gname)[0]
+            q = cuv[gf].reshape(-1, 2)
+            o = q.min(axis=0) - 0.05
+            size = q.max(axis=0) + 0.05 - o
+            corner = np.repeat(np.asarray(mat[sel]) == gname, 3)
+            uv[corner] = (cuv[gf].reshape(-1, 2) - o) / size
+            regions[gname] = {"origin": [round(float(v), 4) for v in o], "size": [round(float(v), 4) for v in size]}
+            graffiti_texture(gname, o, size)
         res.setdefault("uv_report", {})[oname] = rep
         print(f"  uv {oname}: {rep['islands']} islands, stretch p95 {rep['stretch_p95']:.3f}, flipped {rep['flipped']}")
         isc = lm == "court"
@@ -415,8 +428,47 @@ def build_terrain(res, P):
             uv[isc, 1] = rel @ ev / LV
         c = coll(zone_coll[lab])
         ob = make_mesh(oname, V, F, mats, fm, c, uv=uv, mode="triangle_mesh")
+        if regions:
+            import json as _json
+            ob["mt_graffiti_regions"] = _json.dumps(regions)
         objs.append(ob)
     return objs
+
+
+# photo decals: material -> (base material for unseen parts, texel size m). Region UVs are the continuous metric
+# map of the surface, normalised to the region's box, so map/tools/bake_graffiti.py can project the photos.
+GRAFFITI_BASE = {"graffiti_F1": ("wall", 0.015), "graffiti_S2": ("concrete", 0.015),
+                 "graffiti_L1": ("concrete", 0.015)}
+for _g in GRAFFITI_BASE:
+    MATS[_g] = (_g + ".png", None, 0.85, 0.0, "concrete", False)
+
+
+def graffiti_texture(gname, origin, size):
+    """Make sure map/textures/<gname>.png exists. A baked texture (map/tools/bake_graffiti.py) is kept when its
+    sidecar .json matches the region; otherwise the base material is tiled over the region as a placeholder."""
+    import json as _json
+    from PIL import Image as _Image
+    png = TEX_DIR / f"{gname}.png"
+    meta = TEX_DIR / f"{gname}.json"
+    if png.exists() and meta.exists():
+        m = _json.loads(meta.read_text(encoding="utf-8"))
+        d = max(abs(a - b) for a, b in zip(list(m["origin"]) + list(m["size"]), list(origin) + list(size)))
+        if d > 0.05:
+            print(f"  WARNING {gname}: region moved by {d:.2f} m since the bake, run map/tools/bake_graffiti.py")
+        return
+    base, texel = GRAFFITI_BASE[gname]
+    tex, tile = MATS[base][0], MATS[base][1]
+    src = np.asarray(_Image.open(TEX_DIR / tex).convert("RGB"), np.float32)
+    W = int(min(4096, max(64, round(size[0] / texel))))
+    H = int(min(4096, max(64, round(size[1] / texel))))
+    u = origin[0] + (np.arange(W) + 0.5) / W * size[0]
+    v = origin[1] + (1 - (np.arange(H) + 0.5) / H) * size[1]          # image row 0 = top = v 1
+    N = src.shape[0]
+    iu = (np.mod(u / tile, 1.0) * src.shape[1]).astype(int) % src.shape[1]
+    iv = ((1 - np.mod(v / tile, 1.0)) * N).astype(int) % N
+    out = src[iv[:, None], iu[None, :]]
+    _Image.fromarray(out.astype(np.uint8)).save(png, optimize=True)
+    print(f"  {gname}: placeholder {W}x{H} from {tex} (not baked yet)")
 
 
 def build_copings(m, P, c):
@@ -1372,7 +1424,7 @@ def board_mesh():
     L, W, T, tail, kick = 0.80, 0.205, 0.012, 0.15, 0.055
     zd = 0.053 + 0.045                       # wheel diameter + truck height: deck bottom
     xs = np.linspace(-L / 2, L / 2, 33)
-    z = np.where(np.abs(xs) > L / 2 - tail, kick * ((np.abs(xs) - (L / 2 - tail)) / tail) ** 1.4, 0.0)
+    z = np.where(np.abs(xs) > L / 2 - tail, kick * (np.clip(np.abs(xs) - (L / 2 - tail), 0, None) / tail) ** 1.4, 0.0)
     halfw = np.where(np.abs(xs) > L / 2 - 0.10, W / 2 * np.sqrt(np.clip(1 - ((np.abs(xs) - (L / 2 - 0.10)) / 0.10) ** 2, 0.05, 1)), W / 2)
     rows = []
     for x, zz, hw_ in zip(xs, z, halfw):

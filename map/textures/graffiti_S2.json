@@ -1,0 +1,29 @@
+{
+ "origin": [
+  15.2581,
+  14.1401
+ ],
+ "size": [
+  2.9704,
+  5.5475
+ ],
+ "texel_m": 0.015,
+ "texture_px": [
+  198,
+  370
+ ],
+ "sources": [
+  {
+   "frame": "037",
+   "visible_texels": 26971,
+   "median_px_per_m": 71.41001201799304
+  }
+ ],
+ "border_gain": [
+  1.354,
+  1.346,
+  1.306
+ ],
+ "photo_share": 0.469,
+ "note": "photo projection with depth visibility (map/tools/bake_graffiti.py); unseen parts = base material"
+}
