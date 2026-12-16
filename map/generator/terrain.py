@@ -1132,6 +1132,8 @@ def build_mesh(m: Model | None = None, verbose=True):
                is_wall=np.concatenate([np.zeros(len(faces_out), bool), np.ones(len(wall_tris), bool)]))
     if verbose:
         print(f"mesh: {len(out_xyz)} vertices, {len(faces_out)} ground + {len(wall_tris)} wall triangles")
+    from bridge_fair import correct_deck
+    correct_deck(res)
     res["model"] = m
     res["polys"] = polys
     res["rules"] = rules
