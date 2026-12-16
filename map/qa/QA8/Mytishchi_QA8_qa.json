@@ -1,0 +1,3583 @@
+{
+ "meshes": {
+  "Bounds_Collision": {
+   "verts": 32,
+   "faces": 32,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "C1_Platform_Ground": {
+   "verts": 145,
+   "faces": 155,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0,
+   "excess_faces": 0,
+   "flipped_pairs": 0,
+   "loose": 0,
+   "down": 0,
+   "severe": []
+  },
+  "D1_Bench_Base": {
+   "verts": 8,
+   "faces": 8,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "D1_Bench_Wood": {
+   "verts": 40,
+   "faces": 40,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "E1E2_Edge_Steel": {
+   "verts": 216,
+   "faces": 200,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "E1E2_Ledge": {
+   "verts": 64,
+   "faces": 62,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "E4_Niche_Ground": {
+   "verts": 140,
+   "faces": 254,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0,
+   "excess_faces": 0,
+   "flipped_pairs": 0,
+   "loose": 0,
+   "down": 0,
+   "severe": []
+  },
+  "ENV_Far_Grass": {
+   "verts": 8,
+   "faces": 4,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_00_Crown": {
+   "verts": 480,
+   "faces": 120,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_00_Trunk": {
+   "verts": 42,
+   "faces": 35,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_01_Crown": {
+   "verts": 480,
+   "faces": 120,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_01_Trunk": {
+   "verts": 42,
+   "faces": 35,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_02_Crown": {
+   "verts": 579,
+   "faces": 201,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_02_Trunk": {
+   "verts": 80,
+   "faces": 72,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_03_Crown": {
+   "verts": 480,
+   "faces": 120,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_03_Trunk": {
+   "verts": 42,
+   "faces": 35,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_04_Crown": {
+   "verts": 579,
+   "faces": 201,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_04_Trunk": {
+   "verts": 80,
+   "faces": 72,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_05_Crown": {
+   "verts": 480,
+   "faces": 120,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_05_Trunk": {
+   "verts": 42,
+   "faces": 35,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_06_Crown": {
+   "verts": 579,
+   "faces": 201,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_06_Trunk": {
+   "verts": 80,
+   "faces": 72,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_07_Crown": {
+   "verts": 579,
+   "faces": 201,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_07_Trunk": {
+   "verts": 80,
+   "faces": 72,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_08_Crown": {
+   "verts": 579,
+   "faces": 201,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_08_Trunk": {
+   "verts": 80,
+   "faces": 72,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_09_Crown": {
+   "verts": 480,
+   "faces": 120,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_09_Trunk": {
+   "verts": 42,
+   "faces": 35,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_100_Crown": {
+   "verts": 579,
+   "faces": 201,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_100_Trunk": {
+   "verts": 80,
+   "faces": 72,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_101_Crown": {
+   "verts": 480,
+   "faces": 120,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_101_Trunk": {
+   "verts": 42,
+   "faces": 35,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_102_Crown": {
+   "verts": 579,
+   "faces": 201,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_102_Trunk": {
+   "verts": 80,
+   "faces": 72,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_103_Crown": {
+   "verts": 579,
+   "faces": 201,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_103_Trunk": {
+   "verts": 80,
+   "faces": 72,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_104_Crown": {
+   "verts": 579,
+   "faces": 201,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_104_Trunk": {
+   "verts": 80,
+   "faces": 72,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_105_Crown": {
+   "verts": 480,
+   "faces": 120,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_105_Trunk": {
+   "verts": 42,
+   "faces": 35,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_106_Crown": {
+   "verts": 579,
+   "faces": 201,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_106_Trunk": {
+   "verts": 80,
+   "faces": 72,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_107_Crown": {
+   "verts": 579,
+   "faces": 201,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_107_Trunk": {
+   "verts": 80,
+   "faces": 72,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_108_Crown": {
+   "verts": 579,
+   "faces": 201,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_108_Trunk": {
+   "verts": 80,
+   "faces": 72,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_109_Crown": {
+   "verts": 480,
+   "faces": 120,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_109_Trunk": {
+   "verts": 42,
+   "faces": 35,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_10_Crown": {
+   "verts": 579,
+   "faces": 201,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_10_Trunk": {
+   "verts": 80,
+   "faces": 72,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_110_Crown": {
+   "verts": 579,
+   "faces": 201,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_110_Trunk": {
+   "verts": 80,
+   "faces": 72,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_111_Crown": {
+   "verts": 579,
+   "faces": 201,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_111_Trunk": {
+   "verts": 80,
+   "faces": 72,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_112_Crown": {
+   "verts": 579,
+   "faces": 201,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_112_Trunk": {
+   "verts": 80,
+   "faces": 72,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_113_Crown": {
+   "verts": 579,
+   "faces": 201,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_113_Trunk": {
+   "verts": 80,
+   "faces": 72,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_114_Crown": {
+   "verts": 579,
+   "faces": 201,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_114_Trunk": {
+   "verts": 80,
+   "faces": 72,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_115_Crown": {
+   "verts": 579,
+   "faces": 201,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_115_Trunk": {
+   "verts": 80,
+   "faces": 72,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_116_Crown": {
+   "verts": 579,
+   "faces": 201,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_116_Trunk": {
+   "verts": 80,
+   "faces": 72,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_117_Crown": {
+   "verts": 480,
+   "faces": 120,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_117_Trunk": {
+   "verts": 42,
+   "faces": 35,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_118_Crown": {
+   "verts": 579,
+   "faces": 201,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_118_Trunk": {
+   "verts": 80,
+   "faces": 72,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_119_Crown": {
+   "verts": 579,
+   "faces": 201,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_119_Trunk": {
+   "verts": 80,
+   "faces": 72,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_11_Crown": {
+   "verts": 579,
+   "faces": 201,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_11_Trunk": {
+   "verts": 80,
+   "faces": 72,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_120_Crown": {
+   "verts": 579,
+   "faces": 201,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_120_Trunk": {
+   "verts": 80,
+   "faces": 72,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_121_Crown": {
+   "verts": 480,
+   "faces": 120,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_121_Trunk": {
+   "verts": 42,
+   "faces": 35,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_122_Crown": {
+   "verts": 579,
+   "faces": 201,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_122_Trunk": {
+   "verts": 80,
+   "faces": 72,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_123_Crown": {
+   "verts": 579,
+   "faces": 201,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_123_Trunk": {
+   "verts": 80,
+   "faces": 72,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_124_Crown": {
+   "verts": 579,
+   "faces": 201,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_124_Trunk": {
+   "verts": 80,
+   "faces": 72,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_125_Crown": {
+   "verts": 579,
+   "faces": 201,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_125_Trunk": {
+   "verts": 80,
+   "faces": 72,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_126_Crown": {
+   "verts": 579,
+   "faces": 201,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_126_Trunk": {
+   "verts": 80,
+   "faces": 72,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_127_Crown": {
+   "verts": 480,
+   "faces": 120,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_127_Trunk": {
+   "verts": 42,
+   "faces": 35,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_128_Crown": {
+   "verts": 480,
+   "faces": 120,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_128_Trunk": {
+   "verts": 42,
+   "faces": 35,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_129_Crown": {
+   "verts": 480,
+   "faces": 120,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_129_Trunk": {
+   "verts": 42,
+   "faces": 35,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_12_Crown": {
+   "verts": 579,
+   "faces": 201,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_12_Trunk": {
+   "verts": 80,
+   "faces": 72,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_13_Crown": {
+   "verts": 579,
+   "faces": 201,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_13_Trunk": {
+   "verts": 80,
+   "faces": 72,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_14_Crown": {
+   "verts": 579,
+   "faces": 201,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_14_Trunk": {
+   "verts": 80,
+   "faces": 72,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_15_Crown": {
+   "verts": 579,
+   "faces": 201,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_15_Trunk": {
+   "verts": 80,
+   "faces": 72,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_16_Crown": {
+   "verts": 480,
+   "faces": 120,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_16_Trunk": {
+   "verts": 42,
+   "faces": 35,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_17_Crown": {
+   "verts": 480,
+   "faces": 120,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_17_Trunk": {
+   "verts": 42,
+   "faces": 35,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_18_Crown": {
+   "verts": 579,
+   "faces": 201,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_18_Trunk": {
+   "verts": 80,
+   "faces": 72,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_19_Crown": {
+   "verts": 579,
+   "faces": 201,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_19_Trunk": {
+   "verts": 80,
+   "faces": 72,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_20_Crown": {
+   "verts": 579,
+   "faces": 201,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_20_Trunk": {
+   "verts": 80,
+   "faces": 72,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_21_Crown": {
+   "verts": 579,
+   "faces": 201,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_21_Trunk": {
+   "verts": 80,
+   "faces": 72,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_22_Crown": {
+   "verts": 579,
+   "faces": 201,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_22_Trunk": {
+   "verts": 80,
+   "faces": 72,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_23_Crown": {
+   "verts": 579,
+   "faces": 201,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_23_Trunk": {
+   "verts": 80,
+   "faces": 72,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_24_Crown": {
+   "verts": 579,
+   "faces": 201,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_24_Trunk": {
+   "verts": 80,
+   "faces": 72,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_25_Crown": {
+   "verts": 480,
+   "faces": 120,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_25_Trunk": {
+   "verts": 42,
+   "faces": 35,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_26_Crown": {
+   "verts": 579,
+   "faces": 201,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_26_Trunk": {
+   "verts": 80,
+   "faces": 72,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_27_Crown": {
+   "verts": 579,
+   "faces": 201,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_27_Trunk": {
+   "verts": 80,
+   "faces": 72,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_28_Crown": {
+   "verts": 579,
+   "faces": 201,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_28_Trunk": {
+   "verts": 80,
+   "faces": 72,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_29_Crown": {
+   "verts": 480,
+   "faces": 120,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_29_Trunk": {
+   "verts": 42,
+   "faces": 35,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_30_Crown": {
+   "verts": 579,
+   "faces": 201,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_30_Trunk": {
+   "verts": 80,
+   "faces": 72,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_31_Crown": {
+   "verts": 579,
+   "faces": 201,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_31_Trunk": {
+   "verts": 80,
+   "faces": 72,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_32_Crown": {
+   "verts": 480,
+   "faces": 120,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_32_Trunk": {
+   "verts": 42,
+   "faces": 35,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_33_Crown": {
+   "verts": 579,
+   "faces": 201,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_33_Trunk": {
+   "verts": 80,
+   "faces": 72,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_34_Crown": {
+   "verts": 480,
+   "faces": 120,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_34_Trunk": {
+   "verts": 42,
+   "faces": 35,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_35_Crown": {
+   "verts": 579,
+   "faces": 201,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_35_Trunk": {
+   "verts": 80,
+   "faces": 72,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_36_Crown": {
+   "verts": 579,
+   "faces": 201,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_36_Trunk": {
+   "verts": 80,
+   "faces": 72,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_37_Crown": {
+   "verts": 480,
+   "faces": 120,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_37_Trunk": {
+   "verts": 42,
+   "faces": 35,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_38_Crown": {
+   "verts": 579,
+   "faces": 201,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_38_Trunk": {
+   "verts": 80,
+   "faces": 72,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_39_Crown": {
+   "verts": 480,
+   "faces": 120,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_39_Trunk": {
+   "verts": 42,
+   "faces": 35,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_40_Crown": {
+   "verts": 579,
+   "faces": 201,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_40_Trunk": {
+   "verts": 80,
+   "faces": 72,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_41_Crown": {
+   "verts": 480,
+   "faces": 120,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_41_Trunk": {
+   "verts": 42,
+   "faces": 35,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_42_Crown": {
+   "verts": 579,
+   "faces": 201,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_42_Trunk": {
+   "verts": 80,
+   "faces": 72,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_43_Crown": {
+   "verts": 579,
+   "faces": 201,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_43_Trunk": {
+   "verts": 80,
+   "faces": 72,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_44_Crown": {
+   "verts": 480,
+   "faces": 120,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_44_Trunk": {
+   "verts": 42,
+   "faces": 35,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_45_Crown": {
+   "verts": 480,
+   "faces": 120,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_45_Trunk": {
+   "verts": 42,
+   "faces": 35,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_46_Crown": {
+   "verts": 480,
+   "faces": 120,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_46_Trunk": {
+   "verts": 42,
+   "faces": 35,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_47_Crown": {
+   "verts": 579,
+   "faces": 201,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_47_Trunk": {
+   "verts": 80,
+   "faces": 72,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_48_Crown": {
+   "verts": 579,
+   "faces": 201,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_48_Trunk": {
+   "verts": 80,
+   "faces": 72,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_49_Crown": {
+   "verts": 579,
+   "faces": 201,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_49_Trunk": {
+   "verts": 80,
+   "faces": 72,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_50_Crown": {
+   "verts": 579,
+   "faces": 201,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_50_Trunk": {
+   "verts": 80,
+   "faces": 72,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_51_Crown": {
+   "verts": 579,
+   "faces": 201,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_51_Trunk": {
+   "verts": 80,
+   "faces": 72,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_52_Crown": {
+   "verts": 579,
+   "faces": 201,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_52_Trunk": {
+   "verts": 80,
+   "faces": 72,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_53_Crown": {
+   "verts": 579,
+   "faces": 201,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_53_Trunk": {
+   "verts": 80,
+   "faces": 72,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_54_Crown": {
+   "verts": 579,
+   "faces": 201,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_54_Trunk": {
+   "verts": 80,
+   "faces": 72,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_55_Crown": {
+   "verts": 579,
+   "faces": 201,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_55_Trunk": {
+   "verts": 80,
+   "faces": 72,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_56_Crown": {
+   "verts": 579,
+   "faces": 201,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_56_Trunk": {
+   "verts": 80,
+   "faces": 72,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_57_Crown": {
+   "verts": 579,
+   "faces": 201,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_57_Trunk": {
+   "verts": 80,
+   "faces": 72,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_58_Crown": {
+   "verts": 579,
+   "faces": 201,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_58_Trunk": {
+   "verts": 80,
+   "faces": 72,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_59_Crown": {
+   "verts": 579,
+   "faces": 201,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_59_Trunk": {
+   "verts": 80,
+   "faces": 72,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_60_Crown": {
+   "verts": 579,
+   "faces": 201,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_60_Trunk": {
+   "verts": 80,
+   "faces": 72,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_61_Crown": {
+   "verts": 579,
+   "faces": 201,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_61_Trunk": {
+   "verts": 80,
+   "faces": 72,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_62_Crown": {
+   "verts": 480,
+   "faces": 120,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_62_Trunk": {
+   "verts": 42,
+   "faces": 35,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_63_Crown": {
+   "verts": 579,
+   "faces": 201,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_63_Trunk": {
+   "verts": 80,
+   "faces": 72,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_64_Crown": {
+   "verts": 579,
+   "faces": 201,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_64_Trunk": {
+   "verts": 80,
+   "faces": 72,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_65_Crown": {
+   "verts": 579,
+   "faces": 201,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_65_Trunk": {
+   "verts": 80,
+   "faces": 72,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_66_Crown": {
+   "verts": 579,
+   "faces": 201,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_66_Trunk": {
+   "verts": 80,
+   "faces": 72,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_67_Crown": {
+   "verts": 579,
+   "faces": 201,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_67_Trunk": {
+   "verts": 80,
+   "faces": 72,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_68_Crown": {
+   "verts": 579,
+   "faces": 201,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_68_Trunk": {
+   "verts": 80,
+   "faces": 72,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_69_Crown": {
+   "verts": 579,
+   "faces": 201,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_69_Trunk": {
+   "verts": 80,
+   "faces": 72,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_70_Crown": {
+   "verts": 480,
+   "faces": 120,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_70_Trunk": {
+   "verts": 42,
+   "faces": 35,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_71_Crown": {
+   "verts": 480,
+   "faces": 120,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_71_Trunk": {
+   "verts": 42,
+   "faces": 35,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_72_Crown": {
+   "verts": 579,
+   "faces": 201,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_72_Trunk": {
+   "verts": 80,
+   "faces": 72,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_73_Crown": {
+   "verts": 579,
+   "faces": 201,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_73_Trunk": {
+   "verts": 80,
+   "faces": 72,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_74_Crown": {
+   "verts": 579,
+   "faces": 201,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_74_Trunk": {
+   "verts": 80,
+   "faces": 72,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_75_Crown": {
+   "verts": 579,
+   "faces": 201,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_75_Trunk": {
+   "verts": 80,
+   "faces": 72,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_76_Crown": {
+   "verts": 579,
+   "faces": 201,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_76_Trunk": {
+   "verts": 80,
+   "faces": 72,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_77_Crown": {
+   "verts": 480,
+   "faces": 120,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_77_Trunk": {
+   "verts": 42,
+   "faces": 35,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_78_Crown": {
+   "verts": 579,
+   "faces": 201,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_78_Trunk": {
+   "verts": 80,
+   "faces": 72,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_79_Crown": {
+   "verts": 579,
+   "faces": 201,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_79_Trunk": {
+   "verts": 80,
+   "faces": 72,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_80_Crown": {
+   "verts": 579,
+   "faces": 201,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_80_Trunk": {
+   "verts": 80,
+   "faces": 72,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_81_Crown": {
+   "verts": 579,
+   "faces": 201,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_81_Trunk": {
+   "verts": 80,
+   "faces": 72,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_82_Crown": {
+   "verts": 579,
+   "faces": 201,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_82_Trunk": {
+   "verts": 80,
+   "faces": 72,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_83_Crown": {
+   "verts": 579,
+   "faces": 201,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_83_Trunk": {
+   "verts": 80,
+   "faces": 72,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_84_Crown": {
+   "verts": 579,
+   "faces": 201,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_84_Trunk": {
+   "verts": 80,
+   "faces": 72,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_85_Crown": {
+   "verts": 579,
+   "faces": 201,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_85_Trunk": {
+   "verts": 80,
+   "faces": 72,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_86_Crown": {
+   "verts": 579,
+   "faces": 201,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_86_Trunk": {
+   "verts": 80,
+   "faces": 72,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_87_Crown": {
+   "verts": 579,
+   "faces": 201,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_87_Trunk": {
+   "verts": 80,
+   "faces": 72,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_88_Crown": {
+   "verts": 480,
+   "faces": 120,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_88_Trunk": {
+   "verts": 42,
+   "faces": 35,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_89_Crown": {
+   "verts": 480,
+   "faces": 120,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_89_Trunk": {
+   "verts": 42,
+   "faces": 35,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_90_Crown": {
+   "verts": 579,
+   "faces": 201,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_90_Trunk": {
+   "verts": 80,
+   "faces": 72,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_91_Crown": {
+   "verts": 579,
+   "faces": 201,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_91_Trunk": {
+   "verts": 80,
+   "faces": 72,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_92_Crown": {
+   "verts": 480,
+   "faces": 120,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_92_Trunk": {
+   "verts": 42,
+   "faces": 35,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_93_Crown": {
+   "verts": 480,
+   "faces": 120,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_93_Trunk": {
+   "verts": 42,
+   "faces": 35,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_94_Crown": {
+   "verts": 579,
+   "faces": 201,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_94_Trunk": {
+   "verts": 80,
+   "faces": 72,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_95_Crown": {
+   "verts": 579,
+   "faces": 201,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_95_Trunk": {
+   "verts": 80,
+   "faces": 72,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_96_Crown": {
+   "verts": 579,
+   "faces": 201,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_96_Trunk": {
+   "verts": 80,
+   "faces": 72,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_97_Crown": {
+   "verts": 579,
+   "faces": 201,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_97_Trunk": {
+   "verts": 80,
+   "faces": 72,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_98_Crown": {
+   "verts": 579,
+   "faces": 201,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_98_Trunk": {
+   "verts": 80,
+   "faces": 72,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_99_Crown": {
+   "verts": 579,
+   "faces": 201,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_FarTree_99_Trunk": {
+   "verts": 80,
+   "faces": 72,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_Tree_03_Crown": {
+   "verts": 579,
+   "faces": 201,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_Tree_03_Trunk": {
+   "verts": 80,
+   "faces": 72,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_Tree_04_Crown": {
+   "verts": 579,
+   "faces": 201,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_Tree_04_Trunk": {
+   "verts": 80,
+   "faces": 72,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_Tree_06_Crown": {
+   "verts": 579,
+   "faces": 201,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_Tree_06_Trunk": {
+   "verts": 80,
+   "faces": 72,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_Tree_08_Crown": {
+   "verts": 579,
+   "faces": 201,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_Tree_08_Trunk": {
+   "verts": 80,
+   "faces": 72,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_Tree_10_Crown": {
+   "verts": 579,
+   "faces": 201,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_Tree_10_Trunk": {
+   "verts": 80,
+   "faces": 72,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_Tree_11_Crown": {
+   "verts": 579,
+   "faces": 201,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_Tree_11_Trunk": {
+   "verts": 80,
+   "faces": 72,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_Tree_12_Crown": {
+   "verts": 579,
+   "faces": 201,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_Tree_12_Trunk": {
+   "verts": 80,
+   "faces": 72,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_Tree_13_Crown": {
+   "verts": 579,
+   "faces": 201,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_Tree_13_Trunk": {
+   "verts": 80,
+   "faces": 72,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_Tree_14_Crown": {
+   "verts": 579,
+   "faces": 201,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_Tree_14_Trunk": {
+   "verts": 80,
+   "faces": 72,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_Tree_15_Crown": {
+   "verts": 579,
+   "faces": 201,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_Tree_15_Trunk": {
+   "verts": 80,
+   "faces": 72,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_Tree_16_Crown": {
+   "verts": 579,
+   "faces": 201,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_Tree_16_Trunk": {
+   "verts": 80,
+   "faces": 72,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_Tree_17_Crown": {
+   "verts": 579,
+   "faces": 201,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_Tree_17_Trunk": {
+   "verts": 80,
+   "faces": 72,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_Tree_18_Crown": {
+   "verts": 579,
+   "faces": 201,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_Tree_18_Trunk": {
+   "verts": 80,
+   "faces": 72,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_Tree_19_Crown": {
+   "verts": 579,
+   "faces": 201,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_Tree_19_Trunk": {
+   "verts": 80,
+   "faces": 72,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_Tree_20_Crown": {
+   "verts": 579,
+   "faces": 201,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_Tree_20_Trunk": {
+   "verts": 80,
+   "faces": 72,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_Tree_21_Crown": {
+   "verts": 579,
+   "faces": 201,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_Tree_21_Trunk": {
+   "verts": 80,
+   "faces": 72,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_Tree_25_Crown": {
+   "verts": 579,
+   "faces": 201,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_Tree_25_Trunk": {
+   "verts": 80,
+   "faces": 72,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_Tree_26_Crown": {
+   "verts": 579,
+   "faces": 201,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_Tree_26_Trunk": {
+   "verts": 80,
+   "faces": 72,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_Tree_27_Crown": {
+   "verts": 579,
+   "faces": 201,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_Tree_27_Trunk": {
+   "verts": 80,
+   "faces": 72,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_Tree_28_Crown": {
+   "verts": 579,
+   "faces": 201,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_Tree_28_Trunk": {
+   "verts": 80,
+   "faces": 72,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_Tree_29_Crown": {
+   "verts": 480,
+   "faces": 120,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_Tree_29_Trunk": {
+   "verts": 42,
+   "faces": 35,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_Tree_30_Crown": {
+   "verts": 480,
+   "faces": 120,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_Tree_30_Trunk": {
+   "verts": 42,
+   "faces": 35,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_Tree_31_Crown": {
+   "verts": 480,
+   "faces": 120,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_Tree_31_Trunk": {
+   "verts": 42,
+   "faces": 35,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_Tree_32_Crown": {
+   "verts": 480,
+   "faces": 120,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_Tree_32_Trunk": {
+   "verts": 42,
+   "faces": 35,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_Tree_33_Crown": {
+   "verts": 480,
+   "faces": 120,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_Tree_33_Trunk": {
+   "verts": 42,
+   "faces": 35,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_Tree_34_Crown": {
+   "verts": 480,
+   "faces": 120,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_Tree_34_Trunk": {
+   "verts": 42,
+   "faces": 35,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_Tree_35_Crown": {
+   "verts": 480,
+   "faces": 120,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_Tree_35_Trunk": {
+   "verts": 42,
+   "faces": 35,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_Tree_36_Crown": {
+   "verts": 480,
+   "faces": 120,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_Tree_36_Trunk": {
+   "verts": 42,
+   "faces": 35,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_Tree_37_Crown": {
+   "verts": 480,
+   "faces": 120,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_Tree_37_Trunk": {
+   "verts": 42,
+   "faces": 35,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_Tree_38_Crown": {
+   "verts": 480,
+   "faces": 120,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_Tree_38_Trunk": {
+   "verts": 42,
+   "faces": 35,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_Tree_39_Crown": {
+   "verts": 480,
+   "faces": 120,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_Tree_39_Trunk": {
+   "verts": 42,
+   "faces": 35,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_Tree_40_Crown": {
+   "verts": 480,
+   "faces": 120,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_Tree_40_Trunk": {
+   "verts": 42,
+   "faces": 35,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_Tree_41_Crown": {
+   "verts": 579,
+   "faces": 201,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_Tree_41_Trunk": {
+   "verts": 80,
+   "faces": 72,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_Tree_42_Crown": {
+   "verts": 579,
+   "faces": 201,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_Tree_42_Trunk": {
+   "verts": 80,
+   "faces": 72,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_Tree_43_Crown": {
+   "verts": 579,
+   "faces": 201,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_Tree_43_Trunk": {
+   "verts": 80,
+   "faces": 72,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_Tree_44_Crown": {
+   "verts": 579,
+   "faces": 201,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_Tree_44_Trunk": {
+   "verts": 80,
+   "faces": 72,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_Tree_45_Crown": {
+   "verts": 579,
+   "faces": 201,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_Tree_45_Trunk": {
+   "verts": 80,
+   "faces": 72,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_Tree_46_Crown": {
+   "verts": 579,
+   "faces": 201,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_Tree_46_Trunk": {
+   "verts": 80,
+   "faces": 72,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_Tree_47_Crown": {
+   "verts": 579,
+   "faces": 201,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_Tree_47_Trunk": {
+   "verts": 80,
+   "faces": 72,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_Tree_48_Crown": {
+   "verts": 579,
+   "faces": 201,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_Tree_48_Trunk": {
+   "verts": 80,
+   "faces": 72,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_Tree_49_Crown": {
+   "verts": 579,
+   "faces": 201,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_Tree_49_Trunk": {
+   "verts": 80,
+   "faces": 72,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_Tree_50_Crown": {
+   "verts": 480,
+   "faces": 120,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "ENV_Tree_50_Trunk": {
+   "verts": 42,
+   "faces": 35,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "F1_Fence_Collision": {
+   "verts": 264,
+   "faces": 264,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "F1_Fence_Render": {
+   "verts": 6304,
+   "faces": 6304,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "F2_Fence_Collision": {
+   "verts": 48,
+   "faces": 48,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "F2_Fence_Render": {
+   "verts": 1104,
+   "faces": 1104,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "F3_Fence_Collision": {
+   "verts": 256,
+   "faces": 256,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "F3_Fence_Render": {
+   "verts": 1160,
+   "faces": 1740,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "G1_Planter": {
+   "verts": 133,
+   "faces": 70,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "G2_Edge_Steel": {
+   "verts": 162,
+   "faces": 158,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "G4_Tree_Crown": {
+   "verts": 579,
+   "faces": 201,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "G4_Tree_Trunk": {
+   "verts": 80,
+   "faces": 72,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "H2_Basket_Post": {
+   "verts": 74,
+   "faces": 98,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "H3_Backboard": {
+   "verts": 8,
+   "faces": 8,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "H3_Backboard_Marks": {
+   "verts": 64,
+   "faces": 64,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "H4_Ring": {
+   "verts": 254,
+   "faces": 200,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "H5_Canopy_Posts": {
+   "verts": 32,
+   "faces": 32,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "H5_Canopy_Roof": {
+   "verts": 8,
+   "faces": 8,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "H_Street_Ground": {
+   "verts": 15032,
+   "faces": 29343,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0,
+   "excess_faces": 0,
+   "flipped_pairs": 0,
+   "loose": 0,
+   "down": 0,
+   "severe": [
+    [
+     51.1,
+     33.839,
+     -8.3,
+     0.214
+    ]
+   ]
+  },
+  "K1_Edge_Steel": {
+   "verts": 1072,
+   "faces": 1076,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "K1_Slab": {
+   "verts": 534,
+   "faces": 1064,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "K1_Supports": {
+   "verts": 16,
+   "faces": 16,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "K2_Edge_Steel": {
+   "verts": 808,
+   "faces": 812,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "K2_Slab": {
+   "verts": 1132,
+   "faces": 2260,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "K2_Supports": {
+   "verts": 16,
+   "faces": 16,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "K3_Edge_Steel": {
+   "verts": 1252,
+   "faces": 1256,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "K3_Slab": {
+   "verts": 624,
+   "faces": 1244,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "K4_Edge_Steel": {
+   "verts": 1684,
+   "faces": 1688,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "K4_Slab": {
+   "verts": 840,
+   "faces": 1676,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "K4_Supports": {
+   "verts": 16,
+   "faces": 16,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "L3_Edge_Steel": {
+   "verts": 186,
+   "faces": 182,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "L_Coping_Grind": {
+   "verts": 2866,
+   "faces": 2880,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "L_Deck_Ground": {
+   "verts": 2521,
+   "faces": 4783,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0,
+   "excess_faces": 0,
+   "flipped_pairs": 0,
+   "loose": 0,
+   "down": 0,
+   "severe": []
+  },
+  "M1_Edge_Steel": {
+   "verts": 126,
+   "faces": 122,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "M1_Ledge": {
+   "verts": 84,
+   "faces": 82,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "M2_Edge_Steel": {
+   "verts": 168,
+   "faces": 160,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "M2_Ledge": {
+   "verts": 56,
+   "faces": 54,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "M3M4_Edge_Steel": {
+   "verts": 102,
+   "faces": 98,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "M3M4_Ledge": {
+   "verts": 68,
+   "faces": 66,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "M5_Edge_Steel": {
+   "verts": 132,
+   "faces": 124,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "M5_Ledge": {
+   "verts": 44,
+   "faces": 42,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "M6_Edge_Steel": {
+   "verts": 324,
+   "faces": 316,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "M6_Ledge": {
+   "verts": 108,
+   "faces": 106,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "M7_Edge_Steel": {
+   "verts": 252,
+   "faces": 244,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "M7_Ledge": {
+   "verts": 84,
+   "faces": 82,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "NE_Deck_Ground": {
+   "verts": 4828,
+   "faces": 9389,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0,
+   "excess_faces": 0,
+   "flipped_pairs": 0,
+   "loose": 0,
+   "down": 0,
+   "severe": [
+    [
+     41.9,
+     31.779,
+     26.065,
+     1.083
+    ]
+   ]
+  },
+  "Out_Ground": {
+   "verts": 4935,
+   "faces": 7699,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0,
+   "excess_faces": 0,
+   "flipped_pairs": 0,
+   "loose": 0,
+   "down": 0,
+   "severe": []
+  },
+  "P2_Bank_Ground": {
+   "verts": 421,
+   "faces": 512,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0,
+   "excess_faces": 0,
+   "flipped_pairs": 0,
+   "loose": 0,
+   "down": 0,
+   "severe": []
+  },
+  "Q1_Coping_Grind": {
+   "verts": 498,
+   "faces": 512,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "Q2_Coping_Grind": {
+   "verts": 2994,
+   "faces": 3008,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "Q3_Coping_Grind": {
+   "verts": 4706,
+   "faces": 4720,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "Q4_Coping_Grind": {
+   "verts": 3970,
+   "faces": 3984,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "R1_Grind": {
+   "verts": 1378,
+   "faces": 1392,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "R1_Lower_Grind": {
+   "verts": 1378,
+   "faces": 1392,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "R1_Posts": {
+   "verts": 54,
+   "faces": 72,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "R2_Grind": {
+   "verts": 1394,
+   "faces": 1408,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "R2_Lower_Grind": {
+   "verts": 1394,
+   "faces": 1408,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "R2_Posts": {
+   "verts": 72,
+   "faces": 96,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "R3_Grind": {
+   "verts": 1042,
+   "faces": 1056,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "R3_Posts": {
+   "verts": 36,
+   "faces": 48,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "R4_Grind": {
+   "verts": 1586,
+   "faces": 1600,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "R4_Posts": {
+   "verts": 90,
+   "faces": 120,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "R5_Grind": {
+   "verts": 1586,
+   "faces": 1600,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "R5_Posts": {
+   "verts": 72,
+   "faces": 96,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "S1_Coping_Grind": {
+   "verts": 1250,
+   "faces": 1264,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "S2_Coping_Grind": {
+   "verts": 1250,
+   "faces": 1264,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "SCALE_Bench_D1_F1_Board": {
+   "verts": 324,
+   "faces": 242,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "SCALE_Bench_D1_F1_Person_1.70": {
+   "verts": 518,
+   "faces": 492,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "SCALE_Bench_D1_F1_Person_1.80": {
+   "verts": 518,
+   "faces": 492,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "SCALE_Bench_D1_F1_Person_1.90": {
+   "verts": 518,
+   "faces": 492,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "SCALE_Bowl_Q2_Board": {
+   "verts": 324,
+   "faces": 242,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "SCALE_Bowl_Q2_Person_1.70": {
+   "verts": 518,
+   "faces": 492,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "SCALE_Bowl_Q2_Person_1.80": {
+   "verts": 518,
+   "faces": 492,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "SCALE_Bowl_Q2_Person_1.90": {
+   "verts": 518,
+   "faces": 492,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "SCALE_Hoop_H4_Board": {
+   "verts": 324,
+   "faces": 242,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "SCALE_Hoop_H4_Person_1.70": {
+   "verts": 518,
+   "faces": 492,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "SCALE_Hoop_H4_Person_1.80": {
+   "verts": 518,
+   "faces": 492,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "SCALE_Hoop_H4_Person_1.90": {
+   "verts": 518,
+   "faces": 492,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "SCALE_R1_Board": {
+   "verts": 324,
+   "faces": 242,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "SCALE_R1_Person_1.70": {
+   "verts": 518,
+   "faces": 492,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "SCALE_R1_Person_1.80": {
+   "verts": 518,
+   "faces": 492,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "SCALE_R1_Person_1.90": {
+   "verts": 518,
+   "faces": 492,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "SCALE_R4_R5_Board": {
+   "verts": 324,
+   "faces": 242,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "SCALE_R4_R5_Person_1.70": {
+   "verts": 518,
+   "faces": 492,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "SCALE_R4_R5_Person_1.80": {
+   "verts": 518,
+   "faces": 492,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "SCALE_R4_R5_Person_1.90": {
+   "verts": 518,
+   "faces": 492,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "SCALE_Spawn_Board": {
+   "verts": 324,
+   "faces": 242,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "SCALE_Spawn_Person_1.80": {
+   "verts": 518,
+   "faces": 492,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "U19_Lamp": {
+   "verts": 30,
+   "faces": 38,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "U20_Lamp": {
+   "verts": 30,
+   "faces": 38,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "U21_Lamp": {
+   "verts": 30,
+   "faces": 38,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "U22_Lamp": {
+   "verts": 30,
+   "faces": 38,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "U23_Lamp": {
+   "verts": 30,
+   "faces": 38,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "U24_Lamp": {
+   "verts": 30,
+   "faces": 38,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "U25_Lamp": {
+   "verts": 30,
+   "faces": 38,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "U26_Bench_Legs": {
+   "verts": 16,
+   "faces": 16,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "U26_Bench_Seat": {
+   "verts": 24,
+   "faces": 24,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "U27_Bench_Legs": {
+   "verts": 16,
+   "faces": 16,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "U27_Bench_Seat": {
+   "verts": 24,
+   "faces": 24,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "U28_Bench_Legs": {
+   "verts": 16,
+   "faces": 16,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "U28_Bench_Seat": {
+   "verts": 24,
+   "faces": 24,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "U29_Bench_Legs": {
+   "verts": 16,
+   "faces": 16,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "U29_Bench_Seat": {
+   "verts": 24,
+   "faces": 24,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "U30_Bench_Legs": {
+   "verts": 16,
+   "faces": 16,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "U30_Bench_Seat": {
+   "verts": 24,
+   "faces": 24,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "U31_Bench_Legs": {
+   "verts": 16,
+   "faces": 16,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "U31_Bench_Seat": {
+   "verts": 24,
+   "faces": 24,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "U32_Bench_Legs": {
+   "verts": 16,
+   "faces": 16,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "U32_Bench_Seat": {
+   "verts": 24,
+   "faces": 24,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "U33_Bench_Legs": {
+   "verts": 16,
+   "faces": 16,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "U33_Bench_Seat": {
+   "verts": 24,
+   "faces": 24,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "U34_Bin": {
+   "verts": 26,
+   "faces": 36,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "U35_Bin": {
+   "verts": 26,
+   "faces": 36,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "U36_Bin": {
+   "verts": 26,
+   "faces": 36,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "U37_Bin": {
+   "verts": 26,
+   "faces": 36,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "U38_BikeRack": {
+   "verts": 280,
+   "faces": 300,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "U39_Bench_Legs": {
+   "verts": 16,
+   "faces": 16,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "U39_Bench_Seat": {
+   "verts": 24,
+   "faces": 24,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "U40_BikeRack": {
+   "verts": 280,
+   "faces": 300,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "U42_Stand_Board": {
+   "verts": 8,
+   "faces": 8,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "U42_Stand_Posts": {
+   "verts": 16,
+   "faces": 16,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "U43_Stand_Board": {
+   "verts": 8,
+   "faces": 8,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "U43_Stand_Posts": {
+   "verts": 16,
+   "faces": 16,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "U_Bowl_Ground": {
+   "verts": 39361,
+   "faces": 77749,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0,
+   "excess_faces": 0,
+   "flipped_pairs": 0,
+   "loose": 0,
+   "down": 0,
+   "severe": [
+    [
+     51.1,
+     22.978,
+     12.53,
+     1.15
+    ],
+    [
+     51.6,
+     23.4,
+     11.769,
+     1.15
+    ],
+    [
+     51.5,
+     23.025,
+     12.059,
+     1.15
+    ],
+    [
+     51.0,
+     23.867,
+     11.841,
+     1.15
+    ],
+    [
+     51.4,
+     24.101,
+     12.587,
+     1.15
+    ],
+    [
+     52.3,
+     23.286,
+     12.889,
+     1.15
+    ],
+    [
+     51.1,
+     23.758,
+     12.913,
+     1.15
+    ],
+    [
+     51.0,
+     22.953,
+     12.411,
+     1.15
+    ],
+    [
+     51.3,
+     23.52,
+     11.751,
+     1.15
+    ],
+    [
+     51.8,
+     23.095,
+     11.959,
+     1.15
+    ],
+    [
+     51.1,
+     23.963,
+     11.915,
+     1.15
+    ],
+    [
+     51.8,
+     23.183,
+     12.824,
+     1.15
+    ],
+    [
+     51.3,
+     23.641,
+     12.943,
+     1.15
+    ],
+    [
+     51.1,
+     24.042,
+     12.693,
+     1.15
+    ],
+    [
+     51.1,
+     22.953,
+     12.289,
+     1.15
+    ],
+    [
+     51.1,
+     23.641,
+     11.757,
+     1.15
+    ],
+    [
+     52.3,
+     23.183,
+     11.876,
+     1.15
+    ],
+    [
+     51.4,
+     24.042,
+     12.007,
+     1.15
+    ],
+    [
+     52.2,
+     24.15,
+     12.35,
+     1.15
+    ],
+    [
+     52.2,
+     24.15,
+     12.35,
+     1.15
+    ],
+    [
+     51.5,
+     23.095,
+     12.741,
+     1.15
+    ],
+    [
+     51.6,
+     23.52,
+     12.949,
+     1.15
+    ],
+    [
+     51.0,
+     23.963,
+     12.785,
+     1.15
+    ],
+    [
+     52.0,
+     23.286,
+     11.811,
+     1.15
+    ],
+    [
+     51.2,
+     22.978,
+     12.17,
+     1.15
+    ],
+    [
+     51.0,
+     23.758,
+     11.787,
+     1.15
+    ],
+    [
+     51.2,
+     23.025,
+     12.641,
+     1.15
+    ],
+    [
+     51.7,
+     24.101,
+     12.113,
+     1.15
+    ],
+    [
+     51.7,
+     24.138,
+     12.471,
+     1.15
+    ],
+    [
+     52.0,
+     23.4,
+     12.931,
+     1.15
+    ],
+    [
+     51.0,
+     23.867,
+     12.859,
+     1.15
+    ]
+   ]
+  },
+  "W1_Wall": {
+   "verts": 8,
+   "faces": 8,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0
+  },
+  "W_Deck_Ground": {
+   "verts": 2464,
+   "faces": 3900,
+   "bad_area": 0,
+   "nonfinite": 0,
+   "bad_uv": 0,
+   "excess_faces": 0,
+   "flipped_pairs": 0,
+   "loose": 0,
+   "down": 0,
+   "severe": []
+  }
+ },
+ "open_edges": []
+}
