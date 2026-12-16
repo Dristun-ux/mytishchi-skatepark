@@ -3,7 +3,7 @@
 ## ⬇ Скачать карту для Blender
 
 **[Mytishchi_Blender.blend — последняя версия](https://github.com/Dristun-ux/mytishchi-skatepark/raw/main/download/Mytishchi_Blender.blend)**
-(около 12 МБ, Blender 5.3 или новее, все текстуры внутри файла) · [дата и состав сборки](download/VERSION.txt) ·
+(около 24 МБ, Blender 5.3 или новее, все текстуры внутри файла) · [дата и состав сборки](download/VERSION.txt) ·
 [просмотр без Blender (GLB)](https://github.com/Dristun-ux/mytishchi-skatepark/raw/main/map/preview/Mytishchi_preview.glb)
 
 Файл пересобирается вместе с картой командой `bash map/build.sh`, поэтому по ссылке всегда лежит последняя версия ветки `main`.
