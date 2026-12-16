@@ -2,7 +2,7 @@
 # One command from a clean clone: environment, scene, checks, previews.
 #   map/build.sh            -> map/Mytishchi.blend, map/MytishchiMini.blend, map/qa/*, map/preview/*.glb,
 #                              download/Mytishchi_Blender.blend (manual edits from map/manual/*.blend included)
-#   map/build.sh --renders  -> also Cycles check renders in map/qa/renders
+#   map/build.sh --renders  -> also Cycles check renders in map/qa/renders and the mod icon map/icon.png
 # Needs Python 3.13 (bpy 5.3.1 wheel). The Studio export and the mod are built on Windows:
 #   map\build_windows.cmd -Studio "<ReSkate Studio>" -Game "<skate. folder>" [-Mini] [-Install]
 set -euo pipefail
@@ -25,6 +25,8 @@ echo "== checks (clean process)"
 "$VENV/bin/python" map/tools/qa_scene.py map/MytishchiMini.blend
 "$VENV/bin/python" map/tools/qa_sections.py
 "$VENV/bin/python" map/tools/qa_routes.py
+"$VENV/bin/python" map/tools/check_resources.py map/Mytishchi.blend map/qa/Mytishchi_resources.json
+"$VENV/bin/python" map/tools/check_resources.py map/MytishchiMini.blend map/qa/MytishchiMini_resources.json
 echo "== portable preview (glTF viewers only, not a mod)"
 "$VENV/bin/python" map/tools/export_preview.py 2>&1 | { grep -v -E "\| INFO:|Draco is not available|MeshOptimizer is not available" || true; }
 echo "== download/Mytishchi_Blender.blend (textures packed, link on the main page)"
@@ -33,6 +35,7 @@ if [ "${1:-}" = "--renders" ]; then
   echo "== renders"
   "$VENV/bin/python" map/tools/render_views.py
   "$VENV/bin/python" map/tools/render_scale.py
+  "$VENV/bin/python" map/tools/make_icon.py
 fi
 python3 - <<'PY'
 import json, sys

@@ -69,10 +69,23 @@ map\build_windows.cmd -Studio "C:\путь\к\ReSkate Studio" -Game "D:\Steam\st
 ```
 
 Каждый запуск пишет в отдельный каталог `map\build\win-<дата-время>\`:
-`log.txt`, `stage\` (результат `compile-map`: map.json, meshes, collision, conversion-report.json),
-`project\` (проект Studio), `out\` (собранный мод), `<Title>.zip` с SHA-256 и `summary.json`.
-Скрипт останавливается на первой ошибке. Он читает `conversion-report.json` и проверяет, что
-все файлы, указанные в `map.json`, существуют. Без ключа `-Install` в игру ничего не ставится.
+`log.txt`, `resources.json`, `stage\` (результат `compile-map`: map.json, meshes, collision,
+conversion-report.json), `project\` (проект Studio), `out\` (собранный мод), `<Title>.zip` с SHA-256
+и `summary.json`. Без ключа `-Install` в игру ничего не ставится.
+
+Скрипт останавливается на первой ошибке и проверяет:
+
+- до сборки: все текстуры сцены лежат в `map\textures` и подключены относительными путями,
+  `scale_length = 1` (`tools\check_resources.py`, запускается в Blender);
+- каждый `conversion-report.json`, даже при коде выхода 0: `status` не `ok`, ошибки и предупреждения
+  о пропавших или неконвертированных ресурсах (`image_conversion_failed` и т. п.) останавливают
+  сборку, остальные предупреждения выводятся в журнал и в `summary.json`;
+- все файлы из `map.json` существуют, есть точка старта;
+- иконка `map\icon.png` 256 × 256 (делает `tools/make_icon.py`) передаётся через `--icon`, если CLI
+  знает этот ключ, иначе кладётся в корень проекта как `icon.png`.
+
+Полная карта собирается как отдельный мод «Mytishchi CPKiO Skatepark v2» (id карты
+`mytishchi_cpkio_v2`), поэтому ранее установленная сборка `mytishchi_cpkio` не заменяется.
 
 Шаги скрипта вручную:
 
@@ -81,11 +94,11 @@ reskate_cli compile-map "<skate.>" map\Mytishchi.blend map\build\stage
 ```
 
 ```bash
-reskate_cli new-project map\build\project "Mytishchi CPKiO Skatepark" --author "Mytishchi skatepark map project" --version 1.0.0
+reskate_cli new-project map\build\project "Mytishchi CPKiO Skatepark v2" --author "Mytishchi skatepark map project" --version 2.0.0
 ```
 
 ```bash
-reskate_cli import map\build\project "<skate.>" map map\Mytishchi.blend --name "Mytishchi CPKiO" --id mytishchi_cpkio
+reskate_cli import map\build\project "<skate.>" map map\Mytishchi.blend --name "Mytishchi CPKiO v2" --id mytishchi_cpkio_v2
 ```
 
 ```bash
@@ -93,7 +106,7 @@ reskate_cli check map\build\project
 ```
 
 ```bash
-reskate_cli build map\build\project "<skate.>" map\build\work --package map\build\Mytishchi_CPKiO_Skatepark.zip --blender "<blender.exe>"
+reskate_cli build map\build\project "<skate.>" map\build\work --package map\build\Mytishchi_CPKiO_Skatepark_v2.zip --blender "<blender.exe>"
 ```
 
 ```bash
@@ -107,7 +120,7 @@ GLB и ZIP не переименовываются в формат мода, м�
 1. Закрой skate.
 2. Запусти скрипт с флагом `-Install`. Он вызывает `reskate_cli build … --install`. Studio кладёт
    мод в `<skate.>\Mods\<папка по названию проекта>` и не трогает папки, которые ставила не она.
-3. В игре: меню ReSkate → MAP → CUSTOM MAPS → «Mytishchi CPKiO» (тестовая — «Mytishchi Mini Test»).
+3. В игре: меню ReSkate → MAP → CUSTOM MAPS → «Mytishchi CPKiO v2» (тестовая — «Mytishchi Mini Test»).
 4. Откат последней установки:
 
 ```bash

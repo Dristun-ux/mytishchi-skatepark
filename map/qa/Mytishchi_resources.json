@@ -1,0 +1,409 @@
+{
+ "scene": "Mytishchi.blend",
+ "images": [
+  {
+   "image": "bark.png",
+   "path": "//textures/bark.png",
+   "packed": false,
+   "bytes": 42433,
+   "size": [
+    256,
+    256
+   ]
+  },
+  {
+   "image": "bark_birch.png",
+   "path": "//textures/bark_birch.png",
+   "packed": false,
+   "bytes": 151374,
+   "size": [
+    512,
+    512
+   ]
+  },
+  {
+   "image": "board_blue.png",
+   "path": "//textures/board_blue.png",
+   "packed": false,
+   "bytes": 29532,
+   "size": [
+    256,
+    256
+   ]
+  },
+  {
+   "image": "concrete.png",
+   "path": "//textures/concrete.png",
+   "packed": false,
+   "bytes": 907656,
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "image": "concrete_dark.png",
+   "path": "//textures/concrete_dark.png",
+   "packed": false,
+   "bytes": 337862,
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "image": "concrete_n.png",
+   "path": "//textures/concrete_n.png",
+   "packed": false,
+   "bytes": 2424886,
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "image": "concrete_r.png",
+   "path": "//textures/concrete_r.png",
+   "packed": false,
+   "bytes": 446260,
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "image": "concrete_street.png",
+   "path": "//textures/concrete_street.png",
+   "packed": false,
+   "bytes": 713018,
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "image": "concrete_street_n.png",
+   "path": "//textures/concrete_street_n.png",
+   "packed": false,
+   "bytes": 2427017,
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "image": "concrete_street_r.png",
+   "path": "//textures/concrete_street_r.png",
+   "packed": false,
+   "bytes": 447656,
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "image": "court.png",
+   "path": "//textures/court.png",
+   "packed": false,
+   "bytes": 1070624,
+   "size": [
+    1540,
+    1228
+   ]
+  },
+  {
+   "image": "graffiti_F1.png",
+   "path": "//textures/graffiti_F1.png",
+   "packed": false,
+   "bytes": 93637,
+   "size": [
+    2379,
+    130
+   ]
+  },
+  {
+   "image": "graffiti_L1.png",
+   "path": "//textures/graffiti_L1.png",
+   "packed": false,
+   "bytes": 176676,
+   "size": [
+    408,
+    612
+   ]
+  },
+  {
+   "image": "graffiti_Q3E.png",
+   "path": "//textures/graffiti_Q3E.png",
+   "packed": false,
+   "bytes": 127826,
+   "size": [
+    685,
+    162
+   ]
+  },
+  {
+   "image": "graffiti_Q3W.png",
+   "path": "//textures/graffiti_Q3W.png",
+   "packed": false,
+   "bytes": 173673,
+   "size": [
+    530,
+    555
+   ]
+  },
+  {
+   "image": "graffiti_S2.png",
+   "path": "//textures/graffiti_S2.png",
+   "packed": false,
+   "bytes": 87138,
+   "size": [
+    198,
+    370
+   ]
+  },
+  {
+   "image": "grass.png",
+   "path": "//textures/grass.png",
+   "packed": false,
+   "bytes": 1445125,
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "image": "leaves_birch.png",
+   "path": "//textures/leaves_birch.png",
+   "packed": false,
+   "bytes": 80426,
+   "size": [
+    512,
+    512
+   ]
+  },
+  {
+   "image": "metal_coping.png",
+   "path": "//textures/metal_coping.png",
+   "packed": false,
+   "bytes": 40579,
+   "size": [
+    1024,
+    256
+   ]
+  },
+  {
+   "image": "metal_coping_n.png",
+   "path": "//textures/metal_coping_n.png",
+   "packed": false,
+   "bytes": 45911,
+   "size": [
+    1024,
+    256
+   ]
+  },
+  {
+   "image": "metal_coping_r.png",
+   "path": "//textures/metal_coping_r.png",
+   "packed": false,
+   "bytes": 28913,
+   "size": [
+    1024,
+    256
+   ]
+  },
+  {
+   "image": "metal_dark.png",
+   "path": "//textures/metal_dark.png",
+   "packed": false,
+   "bytes": 21585,
+   "size": [
+    256,
+    256
+   ]
+  },
+  {
+   "image": "metal_galv.png",
+   "path": "//textures/metal_galv.png",
+   "packed": false,
+   "bytes": 35540,
+   "size": [
+    256,
+    256
+   ]
+  },
+  {
+   "image": "metal_rail.png",
+   "path": "//textures/metal_rail.png",
+   "packed": false,
+   "bytes": 66182,
+   "size": [
+    1024,
+    256
+   ]
+  },
+  {
+   "image": "metal_rail_n.png",
+   "path": "//textures/metal_rail_n.png",
+   "packed": false,
+   "bytes": 45781,
+   "size": [
+    1024,
+    256
+   ]
+  },
+  {
+   "image": "metal_rail_r.png",
+   "path": "//textures/metal_rail_r.png",
+   "packed": false,
+   "bytes": 27273,
+   "size": [
+    1024,
+    256
+   ]
+  },
+  {
+   "image": "metal_yellow.png",
+   "path": "//textures/metal_yellow.png",
+   "packed": false,
+   "bytes": 37482,
+   "size": [
+    256,
+    256
+   ]
+  },
+  {
+   "image": "paint_black.png",
+   "path": "//textures/paint_black.png",
+   "packed": false,
+   "bytes": 7421,
+   "size": [
+    256,
+    256
+   ]
+  },
+  {
+   "image": "soil.png",
+   "path": "//textures/soil.png",
+   "packed": false,
+   "bytes": 40266,
+   "size": [
+    256,
+    256
+   ]
+  },
+  {
+   "image": "spruce_branch.png",
+   "path": "//textures/spruce_branch.png",
+   "packed": false,
+   "bytes": 58407,
+   "size": [
+    512,
+    256
+   ]
+  },
+  {
+   "image": "tiles.png",
+   "path": "//textures/tiles.png",
+   "packed": false,
+   "bytes": 455744,
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "image": "tiles_n.png",
+   "path": "//textures/tiles_n.png",
+   "packed": false,
+   "bytes": 1939230,
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "image": "tiles_r.png",
+   "path": "//textures/tiles_r.png",
+   "packed": false,
+   "bytes": 130125,
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "image": "wall.png",
+   "path": "//textures/wall.png",
+   "packed": false,
+   "bytes": 541866,
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "image": "wall_n.png",
+   "path": "//textures/wall_n.png",
+   "packed": false,
+   "bytes": 1112092,
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "image": "wall_r.png",
+   "path": "//textures/wall_r.png",
+   "packed": false,
+   "bytes": 188336,
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "image": "white.png",
+   "path": "//textures/white.png",
+   "packed": false,
+   "bytes": 22021,
+   "size": [
+    256,
+    256
+   ]
+  },
+  {
+   "image": "wood.png",
+   "path": "//textures/wood.png",
+   "packed": false,
+   "bytes": 532760,
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "image": "wood_n.png",
+   "path": "//textures/wood_n.png",
+   "packed": false,
+   "bytes": 1900633,
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "image": "wood_r.png",
+   "path": "//textures/wood_r.png",
+   "packed": false,
+   "bytes": 230832,
+   "size": [
+    1024,
+    1024
+   ]
+  }
+ ],
+ "problems": [],
+ "ok": true,
+ "images_used": 40,
+ "bytes_total": 18691798
+}

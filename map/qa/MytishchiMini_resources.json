@@ -1,0 +1,199 @@
+{
+ "scene": "MytishchiMini.blend",
+ "images": [
+  {
+   "image": "concrete.png",
+   "path": "//textures/concrete.png",
+   "packed": false,
+   "bytes": 907656,
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "image": "concrete_n.png",
+   "path": "//textures/concrete_n.png",
+   "packed": false,
+   "bytes": 2424886,
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "image": "concrete_r.png",
+   "path": "//textures/concrete_r.png",
+   "packed": false,
+   "bytes": 446260,
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "image": "concrete_street.png",
+   "path": "//textures/concrete_street.png",
+   "packed": false,
+   "bytes": 713018,
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "image": "concrete_street_n.png",
+   "path": "//textures/concrete_street_n.png",
+   "packed": false,
+   "bytes": 2427017,
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "image": "concrete_street_r.png",
+   "path": "//textures/concrete_street_r.png",
+   "packed": false,
+   "bytes": 447656,
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "image": "grass.png",
+   "path": "//textures/grass.png",
+   "packed": false,
+   "bytes": 1445125,
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "image": "metal_coping.png",
+   "path": "//textures/metal_coping.png",
+   "packed": false,
+   "bytes": 40579,
+   "size": [
+    1024,
+    256
+   ]
+  },
+  {
+   "image": "metal_coping_n.png",
+   "path": "//textures/metal_coping_n.png",
+   "packed": false,
+   "bytes": 45911,
+   "size": [
+    1024,
+    256
+   ]
+  },
+  {
+   "image": "metal_coping_r.png",
+   "path": "//textures/metal_coping_r.png",
+   "packed": false,
+   "bytes": 28913,
+   "size": [
+    1024,
+    256
+   ]
+  },
+  {
+   "image": "metal_rail.png",
+   "path": "//textures/metal_rail.png",
+   "packed": false,
+   "bytes": 66182,
+   "size": [
+    1024,
+    256
+   ]
+  },
+  {
+   "image": "metal_rail_n.png",
+   "path": "//textures/metal_rail_n.png",
+   "packed": false,
+   "bytes": 45781,
+   "size": [
+    1024,
+    256
+   ]
+  },
+  {
+   "image": "metal_rail_r.png",
+   "path": "//textures/metal_rail_r.png",
+   "packed": false,
+   "bytes": 27273,
+   "size": [
+    1024,
+    256
+   ]
+  },
+  {
+   "image": "tiles.png",
+   "path": "//textures/tiles.png",
+   "packed": false,
+   "bytes": 455744,
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "image": "tiles_n.png",
+   "path": "//textures/tiles_n.png",
+   "packed": false,
+   "bytes": 1939230,
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "image": "tiles_r.png",
+   "path": "//textures/tiles_r.png",
+   "packed": false,
+   "bytes": 130125,
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "image": "wall.png",
+   "path": "//textures/wall.png",
+   "packed": false,
+   "bytes": 541866,
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "image": "wall_n.png",
+   "path": "//textures/wall_n.png",
+   "packed": false,
+   "bytes": 1112092,
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "image": "wall_r.png",
+   "path": "//textures/wall_r.png",
+   "packed": false,
+   "bytes": 188336,
+   "size": [
+    1024,
+    1024
+   ]
+  }
+ ],
+ "problems": [],
+ "ok": true,
+ "images_used": 19,
+ "bytes_total": 13433650
+}

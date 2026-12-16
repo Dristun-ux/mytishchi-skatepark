@@ -41,7 +41,7 @@
    "collision": "triangle_mesh",
    "round_rail": true,
    "materials": [
-    "coping_orange"
+    "coping_steel"
    ]
   }
  },
@@ -65,7 +65,27 @@
     1024,
     1024
    ],
-   "bytes": 930988
+   "bytes": 907656
+  },
+  "concrete_n.png": {
+   "path": "//textures/concrete_n.png",
+   "relative": true,
+   "exists": true,
+   "size": [
+    1024,
+    1024
+   ],
+   "bytes": 2424886
+  },
+  "concrete_r.png": {
+   "path": "//textures/concrete_r.png",
+   "relative": true,
+   "exists": true,
+   "size": [
+    1024,
+    1024
+   ],
+   "bytes": 446260
   },
   "concrete_street.png": {
    "path": "//textures/concrete_street.png",
@@ -75,7 +95,27 @@
     1024,
     1024
    ],
-   "bytes": 719070
+   "bytes": 713018
+  },
+  "concrete_street_n.png": {
+   "path": "//textures/concrete_street_n.png",
+   "relative": true,
+   "exists": true,
+   "size": [
+    1024,
+    1024
+   ],
+   "bytes": 2427017
+  },
+  "concrete_street_r.png": {
+   "path": "//textures/concrete_street_r.png",
+   "relative": true,
+   "exists": true,
+   "size": [
+    1024,
+    1024
+   ],
+   "bytes": 447656
   },
   "grass.png": {
    "path": "//textures/grass.png",
@@ -87,15 +127,65 @@
    ],
    "bytes": 1445125
   },
-  "metal_orange.png": {
-   "path": "//textures/metal_orange.png",
+  "metal_coping.png": {
+   "path": "//textures/metal_coping.png",
    "relative": true,
    "exists": true,
    "size": [
-    256,
+    1024,
     256
    ],
-   "bytes": 32059
+   "bytes": 40579
+  },
+  "metal_coping_n.png": {
+   "path": "//textures/metal_coping_n.png",
+   "relative": true,
+   "exists": true,
+   "size": [
+    1024,
+    256
+   ],
+   "bytes": 45911
+  },
+  "metal_coping_r.png": {
+   "path": "//textures/metal_coping_r.png",
+   "relative": true,
+   "exists": true,
+   "size": [
+    1024,
+    256
+   ],
+   "bytes": 28913
+  },
+  "metal_rail.png": {
+   "path": "//textures/metal_rail.png",
+   "relative": true,
+   "exists": true,
+   "size": [
+    1024,
+    256
+   ],
+   "bytes": 66182
+  },
+  "metal_rail_n.png": {
+   "path": "//textures/metal_rail_n.png",
+   "relative": true,
+   "exists": true,
+   "size": [
+    1024,
+    256
+   ],
+   "bytes": 45781
+  },
+  "metal_rail_r.png": {
+   "path": "//textures/metal_rail_r.png",
+   "relative": true,
+   "exists": true,
+   "size": [
+    1024,
+    256
+   ],
+   "bytes": 27273
   },
   "tiles.png": {
    "path": "//textures/tiles.png",
@@ -107,6 +197,26 @@
    ],
    "bytes": 455744
   },
+  "tiles_n.png": {
+   "path": "//textures/tiles_n.png",
+   "relative": true,
+   "exists": true,
+   "size": [
+    1024,
+    1024
+   ],
+   "bytes": 1939230
+  },
+  "tiles_r.png": {
+   "path": "//textures/tiles_r.png",
+   "relative": true,
+   "exists": true,
+   "size": [
+    1024,
+    1024
+   ],
+   "bytes": 130125
+  },
   "wall.png": {
    "path": "//textures/wall.png",
    "relative": true,
@@ -116,9 +226,29 @@
     1024
    ],
    "bytes": 541866
+  },
+  "wall_n.png": {
+   "path": "//textures/wall_n.png",
+   "relative": true,
+   "exists": true,
+   "size": [
+    1024,
+    1024
+   ],
+   "bytes": 1112092
+  },
+  "wall_r.png": {
+   "path": "//textures/wall_r.png",
+   "relative": true,
+   "exists": true,
+   "size": [
+    1024,
+    1024
+   ],
+   "bytes": 188336
   }
  },
- "texture_bytes": 4124852,
+ "texture_bytes": 13433650,
  "materials": 7,
  "round_rails": [
   "Q4_Coping_Grind",
