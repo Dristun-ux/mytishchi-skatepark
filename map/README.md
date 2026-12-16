@@ -23,7 +23,7 @@
 | `versions/` | Сохранённые прошлые версии: `v1-technical` (коммит 43b6eb5, мод собран Codex) |
 | `parameters.json` | Все неподтверждённые высоты, диаметры, ширины, направления. У каждого значения есть `basis` (`measure`, `author`, `calc`, `visual`, `assumed`) и источник |
 | `generator/` | `plan.py` (чтение CSV), `terrain.py` (рельеф и переходы), `build_scene.py` (сцена), `build_mini.py`, `textures.py` (свои процедурные текстуры) |
-| `tools/` | Проверки: `qa_scene.py`, `qa_sections.py`, `qa_routes.py`; рендеры `render_views.py`; сравнения с фото `compare_photos.py`; превью `export_preview.py`; файл для скачивания `make_download.py`; правки из копии карты `extract_manual.py`; аудит поверхности `audit_surface.py`, `run_audit.py`, `qa_strips.py` |
+| `tools/` | Проверки: `qa_scene.py`, `qa_sections.py`, `qa_routes.py`; рендеры `render_views.py`; сравнения с фото `compare_photos.py`; превью `export_preview.py`; файл для скачивания `make_download.py`; правки из копии карты `extract_manual.py`; аудит поверхности `audit_surface.py`, `run_audit.py`, `qa_strips.py`; калибровка камер по фото `camcal.py`, `camtransfer.py`, `grid_crop.py`; перенос муралов `bake_graffiti.py`; приёмка `acceptance.py`; крупные планы и виды райдера `render_closeup.py`; ресурсы `check_resources.py`; иконка `make_icon.py` |
 | `qa/` | Отчёты, сечения, маршруты, рендеры `renders/`, сравнения с фото `compare/` |
 | `build.sh` | Сборка сцены и проверки одной командой (Linux, macOS) |
 | `build_windows.cmd`, `build_windows.ps1` | Экспорт, компиляция мода и архив средствами ReSkate Studio (Windows) |

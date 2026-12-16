@@ -11,3 +11,9 @@
 | `04_court_K.jpg` | (4,5; 4,0; 1,55) → (−6; 13; 0,3): корт и грани K |
 
 `rider_views.jpg` — все четыре на одном листе.
+
+Повторить один вид (PNG, затем можно сжать в JPG):
+
+```bash
+python map/tools/render_closeup.py map/build/01_start_A.png "3.2,20.4,3.1" "16,14,0.8" 24 1280 720
+```
