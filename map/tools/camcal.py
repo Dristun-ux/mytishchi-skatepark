@@ -279,6 +279,9 @@ def render_lines(cam, W, H, path):
                 for s in ob.material_slots:
                     s.link = "OBJECT"
                     s.material = hold
+    for o in bpy.data.objects:                 # tree crowns and the far belt would bury the park's edges
+        if "mt_tree" in o and (o.name.endswith("_Crown") or o.get("mt_source") == "assumed_far"):
+            o.hide_render = True
     cam_d = bpy.data.cameras.new("CAL")
     cam_d.sensor_fit = "HORIZONTAL"
     cam_d.sensor_width = 36.0

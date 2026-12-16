@@ -255,7 +255,7 @@
    "collision": "triangle_mesh",
    "round_rail": false,
    "materials": [
-    "ledge_black",
+    "concrete",
     "concrete"
    ]
   },
@@ -264,7 +264,7 @@
    "collision": "none",
    "round_rail": false,
    "materials": [
-    "steel_yellow"
+    "coping_steel"
    ]
   },
   "M2_Ledge": {
@@ -272,7 +272,7 @@
    "collision": "triangle_mesh",
    "round_rail": false,
    "materials": [
-    "ledge_black",
+    "concrete",
     "concrete"
    ]
   },
@@ -281,7 +281,7 @@
    "collision": "none",
    "round_rail": false,
    "materials": [
-    "steel_yellow"
+    "coping_steel"
    ]
   },
   "M3M4_Ledge": {
@@ -4017,20 +4017,20 @@
    "relative": true,
    "exists": true,
    "size": [
-    685,
-    162
+    841,
+    281
    ],
-   "bytes": 127826
+   "bytes": 176492
   },
   "graffiti_Q3W.png": {
    "path": "//textures/graffiti_Q3W.png",
    "relative": true,
    "exists": true,
    "size": [
-    530,
+    631,
     555
    ],
-   "bytes": 173673
+   "bytes": 190620
   },
   "graffiti_S2.png": {
    "path": "//textures/graffiti_S2.png",
@@ -4283,7 +4283,7 @@
    "bytes": 230832
   }
  },
- "texture_bytes": 18691798,
+ "texture_bytes": 18757411,
  "materials": 31,
  "round_rails": [
   "L_Coping_Grind",

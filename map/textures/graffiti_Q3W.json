@@ -4,59 +4,59 @@
   2.0794
  ],
  "size": [
-  7.9475,
+  9.4678,
   8.3303
  ],
  "texel_m": 0.015,
  "texture_px": [
-  530,
+  631,
   555
  ],
  "sources": [
   {
    "frame": "032",
-   "visible_texels": 44180,
-   "median_px_per_m": 65.39273835890123
+   "visible_texels": 62451,
+   "median_px_per_m": 67.43440801085146
   },
   {
    "frame": "072",
-   "visible_texels": 48031,
-   "median_px_per_m": 107.96095172210505,
+   "visible_texels": 47991,
+   "median_px_per_m": 107.96213410501686,
    "gain": [
     0.91,
-    0.922,
+    0.92,
     0.885
    ],
    "ncc_vs_primary": 0.697
   },
   {
    "frame": "058",
-   "visible_texels": 43140,
-   "median_px_per_m": 57.343987717000665,
+   "visible_texels": 61518,
+   "median_px_per_m": 58.2077535483883,
    "gain": [
-    0.972,
-    0.944,
-    0.963
+    0.997,
+    1.001,
+    0.996
    ],
-   "ncc_vs_primary": 0.534
+   "ncc_vs_primary": 0.611
   },
   {
    "frame": "061",
-   "visible_texels": 98971,
-   "median_px_per_m": 33.58812186747103,
+   "visible_texels": 116690,
+   "median_px_per_m": 33.79461923841551,
    "gain": [
-    0.818,
-    0.805,
-    0.798
+    0.888,
+    0.895,
+    0.875
    ],
-   "ncc_vs_primary": 0.928
+   "ncc_vs_primary": 0.932
   }
  ],
  "border_gain": [
-  1.064,
-  1.12,
-  1.082
+  0.99,
+  1.0,
+  0.974
  ],
- "photo_share": 0.831,
+ "photo_share": 0.837,
  "note": "photo projection with depth visibility (map/tools/bake_graffiti.py); unseen parts = base material"
 }

@@ -55,7 +55,8 @@
     352,
     295
    ]
-  ]
+  ],
+  "_note": "camcal fit uses only the court corners and the backboard: the foreground bowl and fence do not match, not a full calibration"
  },
  "020": {
   "file": "foto_parka/fk_ramps_sajt/fk_sajt_23.jpg",
@@ -278,18 +279,18 @@
   "file": "foto_parka/fk_ramps_sajt/fk_sajt_17.jpg",
   "manual": {
    "loc": [
-    27.0,
-    5.0,
-    2.0
+    11.5,
+    9.0,
+    2.9
    ],
    "look": [
-    21.0,
+    26.0,
     15.0,
-    1.2
+    0.8
    ],
-   "fov_h": 100
+   "fov_h": 90
   },
-  "_note": "camera on the floor near Q3 looking north-west over the volcano to the north strip; set by eye"
+  "_note": "camera on the B deck west of the volcano looking east: Q2 lip left foreground, table and gentle B, volcano, L1 behind (QA-02); set by eye, not calibrated"
  },
  "036": {
   "file": "foto_parka/foto_druga/v1_022.jpg",
@@ -3308,5 +3309,22 @@
     "auto<062"
    ]
   ]
+ },
+ "073": {
+  "file": "foto_parka/foto_druga/v2_000.jpg",
+  "guess": {
+   "loc": [
+    8.0,
+    4.0,
+    1.8
+   ],
+   "look": [
+    24.0,
+    5.0,
+    1.2
+   ],
+   "fov_h": 70
+  },
+  "_note": "F1 wall with the mural seen from the court, the bowl and the Q3 mural behind the fence; camera set by eye, not calibrated"
  }
 }

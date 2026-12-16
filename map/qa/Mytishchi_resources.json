@@ -135,19 +135,19 @@
    "image": "graffiti_Q3E.png",
    "path": "//textures/graffiti_Q3E.png",
    "packed": false,
-   "bytes": 127826,
+   "bytes": 176492,
    "size": [
-    685,
-    162
+    841,
+    281
    ]
   },
   {
    "image": "graffiti_Q3W.png",
    "path": "//textures/graffiti_Q3W.png",
    "packed": false,
-   "bytes": 173673,
+   "bytes": 190620,
    "size": [
-    530,
+    631,
     555
    ]
   },
@@ -405,5 +405,5 @@
  "problems": [],
  "ok": true,
  "images_used": 40,
- "bytes_total": 18691798
+ "bytes_total": 18757411
 }

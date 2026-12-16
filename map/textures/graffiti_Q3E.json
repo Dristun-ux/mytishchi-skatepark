@@ -1,52 +1,51 @@
 {
  "origin": [
-  26.9108,
+  24.5846,
   1.0666
  ],
  "size": [
-  10.2816,
-  2.427
+  12.6078,
+  4.2182
  ],
  "texel_m": 0.015,
  "texture_px": [
-  685,
-  162
+  841,
+  281
  ],
  "sources": [
   {
    "frame": "058",
-   "visible_texels": 38911,
-   "median_px_per_m": 50.71462109857211
+   "visible_texels": 63894,
+   "median_px_per_m": 52.45827600640811
   },
   {
    "frame": "032",
-   "visible_texels": 2546,
-   "median_px_per_m": 61.424512115145674,
+   "visible_texels": 25430,
+   "median_px_per_m": 72.81187040504881,
    "gain": [
-    1.23,
-    1.252,
-    1.256
+    1.289,
+    1.306,
+    1.246
    ],
-   "ncc_vs_primary": 0.29,
-   "dropped": true
+   "ncc_vs_primary": 0.537
   },
   {
    "frame": "061",
-   "visible_texels": 8927,
-   "median_px_per_m": 36.443056620468596,
+   "visible_texels": 34055,
+   "median_px_per_m": 37.59010715355891,
    "gain": [
-    1.011,
-    0.994,
-    0.993
+    1.013,
+    1.01,
+    1.005
    ],
-   "ncc_vs_primary": 0.42
+   "ncc_vs_primary": 0.581
   }
  ],
  "border_gain": [
-  0.904,
-  0.901,
-  0.817
+  0.948,
+  0.918,
+  0.816
  ],
- "photo_share": 0.368,
+ "photo_share": 0.474,
  "note": "photo projection with depth visibility (map/tools/bake_graffiti.py); unseen parts = base material"
 }

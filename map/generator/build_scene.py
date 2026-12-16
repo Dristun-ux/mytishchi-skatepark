@@ -428,13 +428,14 @@ def build_terrain(res, P):
     # (map/tools/bake_graffiti.py), unseen parts stay plain concrete
     graf_l1 = (label == "U_floor") & ~is_wall & near & l1_side & (C[:, 2] > zfl + 0.03)
     mat[graf_l1] = "graffiti_L1"
-    # Q3 murals (frames 058 = v1_134 and 006 = v1_006, drone, looking south): one on each side of the nose of
-    # the coping; the nose itself (21.08..27.40) is plain concrete
+    # Q3 murals (frames 058 = v1_134 and 032 = v1_006, drone, looking south): one on each side of the nose of
+    # the coping; in 058 the west mural runs down the west flank of the nose, so both regions take their flank
+    # (the bake leaves unpainted parts as photographed concrete); the flat top 22.68..24.90 is plain concrete
     q3 = LineString(load_xy()["Q3"]["pts"])
     s_q3 = shapely.line_locate_point(q3, pts)
     near_q3 = (shapely.distance(pts, q3) < 3.2) & (label == "U_floor") & ~is_wall & (C[:, 2] > zfl + 0.03)
-    sW = q3.project(Point(21.08, 2.94)) + 0.25
-    sE = q3.project(Point(27.40, 2.20)) - 0.25
+    sW = q3.project(Point(22.68, 4.45))
+    sE = q3.project(Point(24.90, 4.45))
     mat[near_q3 & (s_q3 < sW) & (mat == "concrete")] = "graffiti_Q3W"
     mat[near_q3 & (s_q3 > sE) & (mat == "concrete")] = "graffiti_Q3E"
     court = res["model"].court
@@ -615,7 +616,7 @@ def rail(name, axis_pts, ground, P, spec, c, kink_end=None, brace=False):
 
 
 def ledge(name, rect, h, ground, c, chamfer=0.0, edges=(), top_follow=True, mat_side="ledge_black",
-          mat_top="concrete", h_fn=None):
+          mat_top="concrete", h_fn=None, mat_edge="steel_yellow"):
     """Concrete ledge with black sides; edges = list of side names ('S','N','E','W') with steel angle.
 
     rect = (x0, y0, x1, y1). Top follows ground + h (for ledges on a bank).
@@ -677,7 +678,7 @@ def ledge(name, rect, h, ground, c, chamfer=0.0, edges=(), top_follow=True, mat_
         parts.append((v, f, 0))
     if parts:
         V2, F2, M2 = merge(parts)
-        out.append(make_mesh(f"{name}_Edge_Steel", V2, F2, ["steel_yellow"], M2, c, mode="none"))
+        out.append(make_mesh(f"{name}_Edge_Steel", V2, F2, [mat_edge], M2, c, mode="none"))
     return out
 
 
@@ -1194,8 +1195,12 @@ def build(out_path: Path):
     c_l = coll("40_Ledges")
     lg = P.raw("ledges")
     b = lambda k: tuple(np.r_[L(k).min(axis=0), L(k).max(axis=0)])
-    ledge("M1", b("M1"), lg["M1"]["h"], ground, c_l, chamfer=lg["M1"]["chamfer"], edges=("a",), top_follow=False)
-    ledge("M2", b("M2"), lg["M2"]["h"], ground, c_l, edges=("a", "b"), top_follow=False)
+    # M1, M2: bare grey concrete with plain steel angles in the recent frames 037 (v1_026) and v1_092;
+    # the painted dark ledges with the FK-RAMPS lettering are others (v1_092, v1_184)
+    ledge("M1", b("M1"), lg["M1"]["h"], ground, c_l, chamfer=lg["M1"]["chamfer"], edges=("a",), top_follow=False,
+          mat_side="concrete", mat_edge="coping_steel")
+    ledge("M2", b("M2"), lg["M2"]["h"], ground, c_l, edges=("a", "b"), top_follow=False,
+          mat_side="concrete", mat_edge="coping_steel")
     m34 = (b("M3")[0], b("M3")[1], b("M4")[2], b("M4")[3])
     ledge("M3M4", m34, lg["M3M4"]["h"], ground, c_l, edges=("a",), top_follow=True)
     ledge("M5", b("M5"), lg["M5"]["h"], ground, c_l, edges=("a", "b"), top_follow=False)
