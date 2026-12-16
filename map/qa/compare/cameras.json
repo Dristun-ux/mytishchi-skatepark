@@ -355,15 +355,15 @@
   "guess": {
    "loc": [
     3.0,
-    5.0,
-    6.5
+    12.0,
+    5.0
    ],
    "look": [
-    14.0,
-    8.0,
+    16.0,
+    2.0,
     0.0
    ],
-   "fov_h": 80
+   "fov_h": 75
   },
   "_note": "F1 retaining wall with the mural along the court, from above the court north-west of the hoop"
  },

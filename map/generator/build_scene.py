@@ -53,20 +53,28 @@ MATS = {
     "grass":           ("grass.png", 4.0, 1.0, 0.0, "grass", False),
     "soil":            ("soil.png", 2.0, 1.0, 0.0, "earth", False),
     "wood":            ("wood.png", 1.0, 0.7, 0.0, "wood", False),
-    "coping_orange":   ("metal_orange.png", 1.0, 0.35, 0.6, "metal_rail", False),
-    "rail_orange":     ("metal_orange.png", 1.0, 0.35, 0.6, "metal_rail", False),
+    # copings: dark steel, polished bare on top by grinds (friend's photos 037, 058, 063, 072); rails: orange-red
+    # paint worn to bare steel on top (photos 092, 114); the FK-Ramps opening photos had orange copings
+    "coping_steel":    ("metal_coping.png", 1.0, 0.45, 0.9, "metal_rail", False),
+    "rail_orange":     ("metal_rail.png", 1.0, 0.5, 0.4, "metal_rail", False),
     "steel_yellow":    ("metal_yellow.png", 1.0, 0.45, 0.5, "metal", False),
     "ledge_black":     ("paint_black.png", 1.0, 0.6, 0.0, "concrete", False),
     "metal_dark":      ("metal_dark.png", 1.0, 0.5, 0.7, "metal", False),
     "metal_galv":      ("metal_galv.png", 1.0, 0.4, 0.8, "metal", False),
     "bark":            ("bark.png", 1.0, 1.0, 0.0, "wood", False),
     "leaves":          ("leaves.png", 2.0, 1.0, 0.0, "default", False),
+    "leaves_birch":    ("leaves_birch.png", 1.0, 0.8, 0.0, "default", False),
+    "spruce_branch":   ("spruce_branch.png", 1.0, 0.85, 0.0, "default", False),
+    "bark_birch":      ("bark_birch.png", 1.0, 0.8, 0.0, "wood", False),
     "board_blue":      ("board_blue.png", 1.0, 0.5, 0.0, "metal", False),
     "white":           ("white.png", 1.0, 0.5, 0.0, "metal", False),
     "invisible":       ("white.png", 1.0, 1.0, 0.0, "concrete", True),
 }
 
 TEX_DIR = ROOT / "map" / "textures"
+FOLIAGE = {"leaves_birch", "spruce_branch"}        # alpha-tested cards, Studio foliage shader
+NORMAL_STRENGTH = {"concrete": 0.6, "concrete_street": 0.8, "wall": 1.0, "asphalt": 1.0, "path": 1.0,
+                   "wood": 1.0, "coping_steel": 0.5, "rail_orange": 0.5, "court": 0.5}
 
 
 # ------------------------------------------------------------------------------------------------
@@ -112,7 +120,36 @@ def material(name):
     nt.links.new(node.outputs["Color"], bsdf.inputs["Base Color"])
     bsdf.inputs["Roughness"].default_value = rough
     bsdf.inputs["Metallic"].default_value = metal
+    # micro relief and roughness (textures.py writes <stem>_n.png, <stem>_r.png); same UV as the colour,
+    # no mapping node, so the Studio converter takes them as they are
+    stem = tex[:-4]
+    for suffix, sock in (("_r", "Roughness"), ("_n", "Normal")):
+        fp = TEX_DIR / f"{stem}{suffix}.png"
+        if not fp.exists():
+            continue
+        im = bpy.data.images.get(fp.name) or bpy.data.images.load(str(fp), check_existing=True)
+        im.filepath = "//textures/" + fp.name
+        im.colorspace_settings.name = "Non-Color"
+        tn = nt.nodes.new("ShaderNodeTexImage")
+        tn.image = im
+        tn.location = (-400, -150 if suffix == "_r" else -450)
+        if suffix == "_r":
+            nt.links.new(tn.outputs["Color"], bsdf.inputs["Roughness"])
+        else:
+            nm = nt.nodes.new("ShaderNodeNormalMap")
+            nm.location = (-150, -450)
+            nm.inputs["Strength"].default_value = NORMAL_STRENGTH.get(name, 1.0)
+            nt.links.new(tn.outputs["Color"], nm.inputs["Color"])
+            nt.links.new(nm.outputs["Normal"], bsdf.inputs["Normal"])
     m["sk8_material"] = {"collision_material": COLL[surf], "invisible": 1 if invisible else 0}
+    if name in FOLIAGE:
+        nt.links.new(node.outputs["Alpha"], bsdf.inputs["Alpha"])
+        # domain 2 = foliage, alpha 2 = cutout (mask), as in the exporter's enums
+        m["sk8_material"] = {"collision_material": COLL[surf], "invisible": 0, "domain": 2, "alpha": 2,
+                             "alpha_cutoff": 0.5, "double_sided": 1, "cast_shadows": 1}
+        if hasattr(m, "surface_render_method"):
+            m.surface_render_method = "DITHERED"
+        m.use_backface_culling = False
     m["mt_tile_m"] = scale if scale else 0.0
     if invisible:
         m.diffuse_color = (1, 0, 1, 0.2)
@@ -198,8 +235,9 @@ def empty(name, loc, rot_z=0.0, collection=None, size=0.5):
 
 # ------------------------------------------------------------------------------------------------
 # primitive generators (numpy) ------------------------------------------------------------------
-def tube(path, radius, sides=16, cap=True):
-    """Tube along a 3D polyline (parallel transport frames). Returns verts, faces, uv per loop."""
+def tube(path, radius, sides=16, cap=True, return_uv=False, tile=1.0):
+    """Tube along a 3D polyline (parallel transport frames). Returns verts, faces (and with return_uv the
+    per-loop UVs: u = length along the path / tile, v = angle / 2 pi; v = 0.25 is the top of a level tube)."""
     P = np.asarray(path, float)
     keep = np.concatenate([[True], np.linalg.norm(np.diff(P, axis=0), axis=1) > 1e-6])
     P = P[keep]
@@ -239,7 +277,18 @@ def tube(path, radius, sides=16, cap=True):
         for k in range(sides):
             faces.append((c0, (k + 1) % sides, k))
             faces.append((c1, (n - 1) * sides + k, (n - 1) * sides + (k + 1) % sides))
-    return np.array(verts), faces
+    if not return_uv:
+        return np.array(verts), faces
+    s = np.concatenate([[0.0], np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))]) / tile
+    uv = []
+    for i in range(n - 1):
+        for k in range(sides):
+            v0, v1 = k / sides, (k + 1) / sides
+            uv += [(s[i], v0), (s[i], v1), (s[i + 1], v1), (s[i + 1], v0)]
+    if cap:
+        for k in range(2 * sides):
+            uv += [(0.0, 0.75), (0.0, 0.75), (0.0, 0.75)]     # end caps: the side (unworn) colour
+    return np.array(verts), faces, np.array(uv)
 
 
 def prism(poly_xy, z0, z1):
@@ -492,17 +541,17 @@ def build_copings(m, P, c):
         path = densify(pts, 0.10)
         _, zt = ch.nearest_ztop(path)
         p3 = np.column_stack([path, zt + dia * (0.5 - emb)])
-        v, f = tube(p3, dia / 2, 16)
-        out.append(make_mesh(name + "_Grind", v, f, ["coping_orange"], collection=c, round_rail=True,
-                             smooth_angle=50))
+        v, f, uv = tube(p3, dia / 2, 16, return_uv=True)
+        out.append(make_mesh(name + "_Grind", v, f, ["coping_steel"], collection=c, round_rail=True,
+                             smooth_angle=50, uv=uv))
     # spine: two separate pipes, centres 0.10 apart (gap 0.05 + half diameters)
     for name, pts, ch in (("S1_Coping", L("S1"), m.W), ("S2_Coping", L("S2"), m.E)):
         path = densify(pts, 0.08)
         _, zt = ch.nearest_ztop(path)
         p3 = np.column_stack([path, zt + sp * (0.5 - emb)])
-        v, f = tube(p3, sp / 2, 16)
-        out.append(make_mesh(name + "_Grind", v, f, ["coping_orange"], collection=c, round_rail=True,
-                             smooth_angle=50))
+        v, f, uv = tube(p3, sp / 2, 16, return_uv=True)
+        out.append(make_mesh(name + "_Grind", v, f, ["coping_steel"], collection=c, round_rail=True,
+                             smooth_angle=50, uv=uv))
     return out
 
 
@@ -524,19 +573,20 @@ def rail(name, axis_pts, ground, P, spec, c, kink_end=None, brace=False):
         zt = zt - t * (h - d / 2 + 0.02)
     top = np.column_stack([path, zt])
     parts = []
-    v, f = tube(top, d / 2, 16)
-    pipes = [(v, f)]
+    v, f, uv = tube(top, d / 2, 16, return_uv=True)
+    pipes = [(v, f, uv)]
     if spec.get("pipes", 1) == 2:
         low = spec.get("lower_pipe_height", 0.22)
         zl = zg + low - d / 2
         pl = np.column_stack([path, zl])
         if kink_end is None:
-            v2, f2 = tube(pl, d / 2, 16)
-            pipes.append((v2, f2))
+            v2, f2, uv2 = tube(pl, d / 2, 16, return_uv=True)
+            pipes.append((v2, f2, uv2))
     objs = []
-    for i, (v, f) in enumerate(pipes):
+    for i, (v, f, uv) in enumerate(pipes):
         nm = f"{name}_Grind" if i == 0 else f"{name}_Lower_Grind"
-        objs.append(make_mesh(nm, v, f, ["rail_orange"], collection=c, round_rail=True, smooth_angle=50))
+        objs.append(make_mesh(nm, v, f, ["rail_orange"], collection=c, round_rail=True, smooth_angle=50,
+                              uv=uv))
     # posts
     npost = spec.get("posts", 3)
     s = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(path, axis=0), axis=1))])
@@ -1021,8 +1071,45 @@ def planter(P, ground, c):
     v, f = angle_profile(pth, (0, -1))
     out.append(make_mesh("G2_Edge_Steel", v, f, ["steel_yellow"], collection=c, mode="none"))
     g4 = L["G4"]["pts"].mean(axis=0)
-    out += tree("G4_Tree", g4, z0 + h - drop, c, height=6.5, crown=2.4, seed=4)
+    out += place_tree("G4_Tree", "B", g4, z0 + h - drop, 6.5, 0.4, c, collide=True)
     return out
+
+
+_tree_meshes = {}
+
+
+def place_tree(name, species, xy, z, H, rot, c, collide=True, variant=None):
+    """Birch ("B") or spruce ("S") of height H at xy (ground z): an object pair (trunk, crown) sharing the
+    mesh of one of the species variants (trees.py), turned by rot and scaled to H."""
+    import trees
+    base_h = {"B": 14.0, "S": 6.0}[species]
+    nvar = {"B": 3, "S": 2}[species]
+    k = (variant if variant is not None else int(abs(xy[0] * 7.3 + xy[1] * 3.1)) % nvar)
+    key = (species, k)
+    s = H / base_h
+    objs = []
+    if key not in _tree_meshes:
+        tb, cb = (trees.birch if species == "B" else trees.spruce)(base_h, 500 + 17 * k + (0 if species == "B" else 7))
+        bark = "bark_birch" if species == "B" else "bark"
+        leaf = "leaves_birch" if species == "B" else "spruce_branch"
+        t_ob = make_mesh(f"{name}_Trunk", tb.V, tb.F, [bark], tb.M, c, uv=np.array(tb.UV),
+                         mode="hull" if collide else "none", smooth_angle=60)
+        c_ob = make_mesh(f"{name}_Crown", cb.V, cb.F, [bark, leaf], cb.M, c, uv=np.array(cb.UV), mode="none")
+        _tree_meshes[key] = (t_ob.data, c_ob.data)
+        objs = [t_ob, c_ob]
+    else:
+        tm, cm = _tree_meshes[key]
+        for nm, me, mode in ((f"{name}_Trunk", tm, "hull" if collide else "none"), (f"{name}_Crown", cm, "none")):
+            ob = bpy.data.objects.new(nm, me)
+            c.objects.link(ob)
+            set_sk8(ob, mode)
+            objs.append(ob)
+    for ob in objs:
+        ob.location = (float(xy[0]), float(xy[1]), float(z))
+        ob.rotation_euler = (0.0, 0.0, float(rot))
+        ob.scale = (s, s, s)
+        ob["mt_tree"] = species
+    return objs
 
 
 def tree(name, xy, z, c, height=7.0, crown=2.5, seed=0, collide=True):
@@ -1279,27 +1366,37 @@ def furniture(L, ground, c):
 
 
 def environment(m, ground, c):
-    """Trees on the lawns around the path (deterministic), kept off the park and the path."""
-    rng = np.random.default_rng(2024)
+    """Trees round the park at the crowns of the drone ortho photo (trees.py: birches and spruces, frame 000);
+    outside the photo (north of Y 34.6 and south of Y -23.7) a few deterministic ones, marked assumed."""
+    import trees
     from terrain import path_polygon
     path = path_polygon(m)
-    keep_out = m.P0.buffer(2.5).union(path.buffer(1.5))
-    placed = []
+    keep_out = m.P0.buffer(0.3).union(path.buffer(0.6))
+    rng = np.random.default_rng(2024)
+    items = [(x, y, r, sp, "drone") for x, y, r, sp in trees.crowns()]
+    x0, y0, x1, y1 = m.world.bounds
     tries = 0
-    while len(placed) < 46 and tries < 5000:
+    extra = []
+    while len(extra) < 10 and tries < 3000:
         tries += 1
-        x = rng.uniform(-24, 52)
-        y = rng.uniform(-28, 42)
-        p = Point(x, y)
-        if keep_out.contains(p):
+        x, y = rng.uniform(x0 + 3, x1 - 3), rng.uniform(y0 + 3, y1 - 3)
+        if -23.7 < y < 34.6:
             continue
-        if any((x - a) ** 2 + (y - b) ** 2 < 36 for a, b in placed):
+        extra.append((x, y, float(rng.uniform(2.0, 3.5)), "B" if rng.random() < 0.7 else "S", "assumed"))
+    items += extra
+    n = 0
+    for i, (x, y, r, sp, src) in enumerate(items):
+        if keep_out.contains(Point(x, y)) or not (x0 + 1 < x < x1 - 1 and y0 + 1 < y < y1 - 1):
             continue
-        placed.append((x, y))
-    for i, (x, y) in enumerate(placed):
         z = float(ground.z(np.array([[x, y]]))[0])
-        tree(f"ENV_Tree_{i:02d}", (x, y), z, c, height=float(rng.uniform(6, 11)), crown=float(rng.uniform(2.0, 3.4)),
-             seed=100 + i)
+        if not np.isfinite(z):
+            continue
+        H = float(np.clip(4.2 * r, 7.0, 18.0)) if sp == "B" else float(np.clip(3.2 * r + 0.6, 3.0, 12.0))
+        rot = float((i * 2.399) % (2 * math.pi))
+        for ob in place_tree(f"ENV_Tree_{i:02d}", sp, (x, y), z, H, rot, c, collide=True):
+            ob["mt_source"] = src
+        n += 1
+    print(f"  trees: {n} placed ({len(extra)} assumed outside the drone photo)")
 
 
 def bounds(m, c):
