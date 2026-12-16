@@ -1,0 +1,52 @@
+{
+ "origin": [
+  26.9108,
+  1.0666
+ ],
+ "size": [
+  10.2816,
+  2.427
+ ],
+ "texel_m": 0.015,
+ "texture_px": [
+  685,
+  162
+ ],
+ "sources": [
+  {
+   "frame": "058",
+   "visible_texels": 38911,
+   "median_px_per_m": 50.71462109857211
+  },
+  {
+   "frame": "032",
+   "visible_texels": 2546,
+   "median_px_per_m": 61.424512115145674,
+   "gain": [
+    1.23,
+    1.252,
+    1.256
+   ],
+   "ncc_vs_primary": 0.29,
+   "dropped": true
+  },
+  {
+   "frame": "061",
+   "visible_texels": 8927,
+   "median_px_per_m": 36.443056620468596,
+   "gain": [
+    1.011,
+    0.994,
+    0.993
+   ],
+   "ncc_vs_primary": 0.42
+  }
+ ],
+ "border_gain": [
+  0.904,
+  0.901,
+  0.817
+ ],
+ "photo_share": 0.368,
+ "note": "photo projection with depth visibility (map/tools/bake_graffiti.py); unseen parts = base material"
+}

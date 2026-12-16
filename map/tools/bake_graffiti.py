@@ -41,8 +41,19 @@ CMP = ROOT / "map" / "qa" / "compare"
 # region -> sources: frame, priority, masks [x0, y0, x1, y1] in photo pixels, shadows (flatten low frequencies)
 SOURCES = {
     "L1": [{"frame": "062", "priority": 1.0, "masks": [[186, 438, 350, 476], [415, 150, 480, 255]]},
-           {"frame": "036", "priority": 0.15, "shadows": True, "masks": [[185, 460, 275, 476], [370, 310, 460, 440]]}],
+           {"frame": "036", "priority": 0.15, "shadows": True, "masks": [[185, 460, 275, 476], [370, 310, 460, 440]]},
+           {"frame": "052", "priority": 0.8, "shadows": True, "masks": [[245, 95, 320, 265], [185, 435, 505, 476]]},
+           {"frame": "049", "priority": 0.5, "shadows": True, "masks": [[260, 220, 410, 360]]},
+           {"frame": "066", "priority": 0.4, "shadows": True, "masks": [[480, 160, 700, 430]]},
+           {"frame": "067", "priority": 0.3, "shadows": True, "masks": []}],
     "S2": [{"frame": "037", "priority": 1.0, "shadows": True, "masks": [[190, 436, 272, 476], [550, 180, 600, 280]]}],
+    "Q3W": [{"frame": "032", "priority": 1.0, "masks": [[345, 275, 420, 355], [585, 335, 690, 405]]},
+            {"frame": "072", "priority": 1.0, "masks": []},
+            {"frame": "058", "priority": 0.5, "masks": [[395, 370, 490, 476], [625, 315, 715, 370]]},
+            {"frame": "061", "priority": 0.5, "masks": [[455, 380, 505, 476], [185, 462, 275, 476], [340, 300, 380, 335]]}],
+    "Q3E": [{"frame": "058", "priority": 1.0, "masks": [[395, 370, 490, 476], [625, 315, 715, 370]]},
+            {"frame": "032", "priority": 0.5, "masks": [[345, 275, 420, 355], [585, 335, 690, 405]]},
+            {"frame": "061", "priority": 0.5, "masks": [[455, 380, 505, 476], [185, 462, 275, 476], [340, 300, 380, 335]]}],
     "F1": [],
 }
 
@@ -151,13 +162,28 @@ def project_source(src, P, N, inside, bvh, cams):
         crd = np.vstack([uv[ok, 1], uv[ok, 0]])
         col[ok] = np.stack([ndimage.map_coordinates(img[..., k], crd, order=1) for k in range(3)], axis=1)
     ppm = cam["f"] / dist                                  # photo pixels per metre at the point
-    w = np.where(ok, src.get("priority", 1.0) * np.clip(cosang, 0, 1) * np.clip(ppm / 40.0, 0, 1), 0.0)
+    w = np.where(ok, src.get("priority", 1.0) * np.clip(cosang, 0, 1) * np.clip(ppm / 60.0, 0, 1), 0.0)
     H, W = inside.shape
     C_img = np.zeros((H, W, 3), np.float32)
     W_img = np.zeros((H, W), np.float32)
     C_img[idx[:, 0], idx[:, 1]] = col
     W_img[idx[:, 0], idx[:, 1]] = w
     return C_img, W_img, {"frame": key, "visible_texels": int(ok.sum()), "median_px_per_m": float(np.median(ppm[ok])) if ok.any() else 0}
+
+
+MIN_NCC = 0.35
+
+
+def agreement(ca, cb, m, texel):
+    """NCC of the band-passed luminance (details 3..30 cm) of two projections where both see the surface."""
+    def band(c):
+        lum = c.mean(axis=2)
+        lo = ndimage.gaussian_filter(lum, 0.30 / texel)
+        hi = ndimage.gaussian_filter(lum, 0.03 / texel)
+        return hi - lo
+    a, b = band(ca)[m], band(cb)[m]
+    a, b = a - a.mean(), b - b.mean()
+    return float((a * b).sum() / max(np.sqrt((a * a).sum() * (b * b).sum()), 1e-9))
 
 
 def flatten_shadows(c, w, texel, sigma_m=0.6):
@@ -207,8 +233,11 @@ def bake(gname, cams, bvh):
     if not layers:
         print(f"  {gname}: no calibrated source, placeholder kept")
         return None
-    # exposure: match every source to the first one where both see the surface
+    # exposure: match every source to the first one where both see the surface; a source whose pattern does
+    # not agree with the primary there (normalised cross-correlation of band-passed luminance) is dropped:
+    # its camera does not register on this surface
     c0, w0 = layers[0]
+    keep = [0]
     for i in range(1, len(layers)):
         c, w = layers[i]
         both = (w0 > 0) & (w > 0)
@@ -216,6 +245,14 @@ def bake(gname, cams, bvh):
             g = np.median(c0[both], axis=0) / np.maximum(np.median(c[both], axis=0), 1e-3)
             layers[i] = (np.clip(c * np.clip(g, 0.5, 2.0), 0, 1), w)
             info[i]["gain"] = [round(float(x), 3) for x in g]
+            ncc = agreement(c0, layers[i][0], both, texel)
+            info[i]["ncc_vs_primary"] = round(ncc, 3)
+            if ncc < MIN_NCC:
+                print(f"  {gname}: frame {info[i]['frame']} disagrees with {info[0]['frame']} (NCC {ncc:.2f}), dropped")
+                info[i]["dropped"] = True
+                continue
+        keep.append(i)
+    layers = [layers[i] for i in keep]
     wsum = sum(w for _, w in layers)
     photo = sum(c * w[..., None] for c, w in layers) / np.maximum(wsum, 1e-9)[..., None]
     cover = wsum > 0

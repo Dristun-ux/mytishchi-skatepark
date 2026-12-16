@@ -50,12 +50,41 @@ def _cam(p, W, H):
     return {"R": R, "t": p[3:6], "f": math.exp(p[6]), "k1": p[7], "W": W, "H": H}
 
 
-def solve(points, W, H, fit_k1=None):
+def _line_res(lines, cam):
+    """Distance in pixels from each observed pixel to the projected 3D line (a, b)."""
+    out = []
+    for ln in lines or []:
+        ab, _ = project(np.array([ln["a"], ln["b"]], float), cam)
+        d = ab[1] - ab[0]
+        n = np.array([-d[1], d[0]]) / max(np.linalg.norm(d), 1e-9)
+        for uv in ln["uv"]:
+            out.append(float(np.dot(np.asarray(uv, float) - ab[0], n)))
+    return np.array(out)
+
+
+def _vert_res(segs, cam):
+    """Image segments of world-vertical edges (posts, poles): distance of their ends from the line
+    through the segment middle and the vanishing point of the vertical."""
+    out = []
+    if not segs:
+        return np.array(out)
+    K = np.array([[cam["f"], 0, cam["W"] / 2], [0, cam["f"], cam["H"] / 2], [0, 0, 1.0]])
+    vp = K @ cam["R"] @ np.array([0.0, 0.0, 1.0])
+    for u0, v0, u1, v1 in segs:
+        m = np.array([(u0 + u1) / 2, (v0 + v1) / 2, 1.0])
+        ln = np.cross(m, vp)
+        nrm = math.hypot(ln[0], ln[1]) or 1e-9
+        for q in ((u0, v0, 1.0), (u1, v1, 1.0)):
+            out.append(float(np.dot(ln, q)) / nrm)
+    return np.array(out)
+
+
+def solve(points, W, H, fit_k1=None, lines=None, fix_f=None, verticals=None):
     P = np.array([p[:3] for p in points], float)
     uv = np.array([p[3:5] for p in points], float)
     fit_k1 = len(P) >= 8 if fit_k1 is None else fit_k1
     best = None
-    for f in np.geomspace(0.35 * W, 6.0 * W, 120):
+    for f in ([fix_f] if fix_f else np.geomspace(0.35 * W, 6.0 * W, 120)):
         K = np.array([[f, 0, W / 2], [0, f, H / 2], [0, 0, 1]], float)
         try:
             ok, rvec, tvec = cv2.solvePnP(P, uv, K, None, flags=cv2.SOLVEPNP_SQPNP)
@@ -73,17 +102,26 @@ def solve(points, W, H, fit_k1=None):
             best = (err, _pack(rvec, tvec, f, 0.0))
     p0 = best[1]
 
+    def full(p):
+        if fix_f:
+            p = np.concatenate([p[:6], [math.log(fix_f)], p[6:]])
+        return p if fit_k1 else np.concatenate([p, [0.0]])
+
     def res(p):
-        q = p if fit_k1 else np.concatenate([p, [0.0]])
+        q = full(p)
         pr, _ = project(P, _cam(q, W, H))
-        r = (pr - uv).ravel()
+        c = _cam(q, W, H)
+        r = np.concatenate([(pr - uv).ravel(), _line_res(lines, c), _vert_res(verticals, c)])
         if fit_k1:
             r = np.concatenate([r, [3.0 * q[7]]])          # weak prior: small distortion
         return r
 
     x0 = p0 if fit_k1 else p0[:7]
-    sol = least_squares(res, x0, method="lm" if len(P) * 2 > len(x0) else "trf")
-    q = sol.x if fit_k1 else np.concatenate([sol.x, [0.0]])
+    if fix_f:
+        x0 = np.delete(x0, 6)
+    nres = len(P) * 2 + sum(len(ln["uv"]) for ln in lines or []) + 2 * len(verticals or [])
+    sol = least_squares(res, x0, method="lm" if nres > len(x0) else "trf")
+    q = full(sol.x)
     cam = _cam(q, W, H)
     pr, _ = project(P, cam)
     per = np.linalg.norm(pr - uv, axis=1)
@@ -91,6 +129,8 @@ def solve(points, W, H, fit_k1=None):
     cam["per_point"] = per
     cam["C"] = -cam["R"].T @ cam["t"]
     cam["z_spread"] = float(np.ptp(P[:, 2]))
+    cam["line_res"] = _line_res(lines, cam)
+    cam["vert_res"] = _vert_res(verticals, cam)
     return cam
 
 
@@ -312,6 +352,12 @@ def overlay(key, spec, cam, L, note=""):
             d.line((p[3] * s, p[4] * s, pu * s, pv * s), fill=(0, 255, 255, 255), width=2)
             if len(p) > 5:
                 d.text((p[3] * s + 6, p[4] * s + 4), str(p[5]), fill=(255, 255, 0, 255), font=f)
+    for ln in spec.get("lines", []):
+        ab, dep = project(np.array([ln["a"], ln["b"]], float), cam)
+        if np.all(dep > 0):
+            d.line([tuple(ab[0] * s), tuple(ab[1] * s)], fill=(255, 0, 255, 200), width=1)
+        for u, v in ln["uv"]:
+            d.ellipse((u * s - 3, v * s - 3, u * s + 3, v * s + 3), outline=(255, 0, 255, 255), width=2)
     d.rectangle([0, H * s - 22, W * s, H * s], fill=(0, 0, 0, 160))
     d.text((6, H * s - 18), note, fill=(255, 255, 255, 255), font=ImageFont.truetype(FONT, 13))
     OUT.mkdir(parents=True, exist_ok=True)
@@ -333,7 +379,8 @@ def main(argv):
         spec = cfg[key]
         W, H = Image.open(ROOT / spec["file"]).size
         if cmd == "solve":
-            cam = solve(spec["points"], W, H)
+            cam = solve(spec["points"], W, H, lines=spec.get("lines"), fix_f=spec.get("fix_focal_px"),
+                        fit_k1=spec.get("fit_k1"), verticals=spec.get("verticals"))
             solved[key] = to_json(cam, len(spec["points"]))
             note = (f"{key}: f {cam['f']:.0f} px (FOV {solved[key]['fov_h_deg']:.0f}°), k1 {cam['k1']:.3f}, "
                     f"camera {np.round(cam['C'], 2).tolist()}, {len(spec['points'])} pts, "
@@ -341,6 +388,10 @@ def main(argv):
             print(note)
             for p, e in zip(spec["points"], cam["per_point"]):
                 print(f"   {str(p[5]) if len(p) > 5 else '':>18} {e:6.1f} px")
+            if len(cam["line_res"]):
+                print("   lines (px):", np.round(cam["line_res"], 1).tolist())
+            if len(cam["vert_res"]):
+                print("   verticals (px):", np.round(cam["vert_res"], 1).tolist())
         elif key in solved and solved[key].get("mode") == "calibrated" and "guess" not in spec:
             cam = from_json(solved[key])
             note = f"{key}: calibrated, RMS {solved[key]['rms_px']} px"

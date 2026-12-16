@@ -15,6 +15,8 @@
    "materials": [
     "concrete",
     "graffiti_L1",
+    "graffiti_Q3E",
+    "graffiti_Q3W",
     "graffiti_S2",
     "ledge_black",
     "wall"
@@ -1752,7 +1754,27 @@
     408,
     612
    ],
-   "bytes": 173412
+   "bytes": 176676
+  },
+  "graffiti_Q3E.png": {
+   "path": "//textures/graffiti_Q3E.png",
+   "relative": true,
+   "exists": true,
+   "size": [
+    685,
+    162
+   ],
+   "bytes": 127826
+  },
+  "graffiti_Q3W.png": {
+   "path": "//textures/graffiti_Q3W.png",
+   "relative": true,
+   "exists": true,
+   "size": [
+    530,
+    555
+   ],
+   "bytes": 173673
   },
   "graffiti_S2.png": {
    "path": "//textures/graffiti_S2.png",
@@ -1885,8 +1907,8 @@
    "bytes": 532760
   }
  },
- "texture_bytes": 6703844,
- "materials": 27,
+ "texture_bytes": 7008607,
+ "materials": 29,
  "round_rails": [
   "L_Coping_Grind",
   "Q1_Coping_Grind",

@@ -47,7 +47,6 @@ MATS = {
     "concrete_street": ("concrete_street.png", 3.0, 0.9, 0.0, "concrete", False),
     "concrete_dark":   ("concrete_dark.png", 2.0, 0.9, 0.0, "concrete", False),
     "wall":            ("wall.png", 3.0, 0.9, 0.0, "concrete", False),
-    "wall_graffiti":   ("wall_graffiti.png", 4.0, 0.85, 0.0, "concrete", False),
     "court":           ("court.png", None, 0.8, 0.0, "asphalt", False),
     "asphalt":         ("asphalt.png", 2.0, 0.9, 0.0, "asphalt", False),
     "path":            ("tiles.png", 2.0, 0.85, 0.0, "concrete_rough", False),
@@ -380,6 +379,15 @@ def build_terrain(res, P):
     # (map/tools/bake_graffiti.py), unseen parts stay plain concrete
     graf_l1 = (label == "U_floor") & ~is_wall & near & l1_side & (C[:, 2] > zfl + 0.03)
     mat[graf_l1] = "graffiti_L1"
+    # Q3 murals (frames 058 = v1_134 and 006 = v1_006, drone, looking south): one on each side of the nose of
+    # the coping; the nose itself (21.08..27.40) is plain concrete
+    q3 = LineString(load_xy()["Q3"]["pts"])
+    s_q3 = shapely.line_locate_point(q3, pts)
+    near_q3 = (shapely.distance(pts, q3) < 3.2) & (label == "U_floor") & ~is_wall & (C[:, 2] > zfl + 0.03)
+    sW = q3.project(Point(21.08, 2.94)) + 0.25
+    sE = q3.project(Point(27.40, 2.20)) - 0.25
+    mat[near_q3 & (s_q3 < sW) & (mat == "concrete")] = "graffiti_Q3W"
+    mat[near_q3 & (s_q3 > sE) & (mat == "concrete")] = "graffiti_Q3E"
     court = res["model"].court
     A = np.array(court.exterior.coords[0])
     Dd = np.array(court.exterior.coords[3])
@@ -438,7 +446,8 @@ def build_terrain(res, P):
 # photo decals: material -> (base material for unseen parts, texel size m). Region UVs are the continuous metric
 # map of the surface, normalised to the region's box, so map/tools/bake_graffiti.py can project the photos.
 GRAFFITI_BASE = {"graffiti_F1": ("wall", 0.015), "graffiti_S2": ("concrete", 0.015),
-                 "graffiti_L1": ("concrete", 0.015)}
+                 "graffiti_L1": ("concrete", 0.015), "graffiti_Q3W": ("concrete", 0.015),
+                 "graffiti_Q3E": ("concrete", 0.015)}
 for _g in GRAFFITI_BASE:
     MATS[_g] = (_g + ".png", None, 0.85, 0.0, "concrete", False)
 
