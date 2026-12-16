@@ -711,6 +711,22 @@ def fence(name, pts, ground, P, c, probe_side=None, height=None):
         x, y = path[i]
         v, f = box(x, y, zg[i] - 0.05, 0.06, 0.06, h + 0.05)
         parts.append((v, f, 0))
+        # post details (frames 061, 072): bolted base flange, cap, panel brackets at both rails
+        j = min(i, len(path) - 2)
+        dd = path[j + 1] - path[j]
+        prot = math.atan2(dd[1], dd[0]) if np.linalg.norm(dd) > 1e-6 else 0.0
+        v, f = box(x, y, zg[i], 0.16, 0.16, 0.012, prot)
+        parts.append((v, f, 0))
+        for ox in (-0.055, 0.055):
+            for oy in (-0.055, 0.055):
+                q = np.array([x, y]) + np.array([[math.cos(prot), -math.sin(prot)], [math.sin(prot), math.cos(prot)]]) @ (ox, oy)
+                v, f = box(q[0], q[1], zg[i] + 0.012, 0.018, 0.018, 0.012, prot)
+                parts.append((v, f, 0))
+        v, f = box(x, y, zg[i] + h, 0.075, 0.075, 0.012, prot)
+        parts.append((v, f, 0))
+        for zrel in (clr + 0.0, h - 0.05):
+            v, f = box(x, y, zg[i] + zrel, 0.10, 0.075, 0.06, prot)
+            parts.append((v, f, 0))
     for i in range(len(path) - 1):
         a, b = path[i], path[i + 1]
         L = float(np.linalg.norm(b - a))
@@ -1261,19 +1277,58 @@ def basket(L, ground, c):
     parts.append((v, f, 0))
     v, f = tube([(post[0], post[1], zg + 3.25), (h2[1][0], h2[1][1], zg + 3.25)], 0.05, 10)
     parts.append((v, f, 0))
+    # diagonal brace under the arm and a base flange (frame 084)
+    arm_end = np.array([h2[1][0], h2[1][1]])
+    q = post + (arm_end - post) * 0.6
+    v, f = tube([(post[0], post[1], zg + 2.45), (q[0], q[1], zg + 3.22)], 0.035, 8)
+    parts.append((v, f, 0))
+    v, f = box(post[0], post[1], zg, 0.40, 0.40, 0.015)
+    parts.append((v, f, 0))
     V, F, M = merge(parts)
     make_mesh("H2_Basket_Post", V, F, ["metal_dark"], M, c, mode="hull")
     mid = h3.mean(axis=0)
     d = h3[1] - h3[0]
+    bw = float(np.linalg.norm(d))
     rot = math.atan2(d[1], d[0])
-    v, f = box(mid[0], mid[1], zg + 2.9, float(np.linalg.norm(d)), 0.03, 1.05, rot)
+    v, f = box(mid[0], mid[1], zg + 2.9, bw, 0.03, 1.05, rot)
     make_mesh("H3_Backboard", v, f, ["white"], collection=c, mode="none")
     ring = h4.mean(axis=0)
     r = float(np.mean(np.linalg.norm(h4 - ring, axis=1)))
     r = max(r, 0.2)
+    # board markings: border and shooter square on the court side, painted black (FIBA proportions)
+    ux = d / bw
+    nrm = np.array([-ux[1], ux[0]])
+    if np.dot(ring - mid, nrm) < 0:
+        nrm = -nrm
+    face = mid + nrm * 0.017
+    lines = []
+    def seg(cu, cz, su, sz):
+        p_ = face + ux * cu
+        return box(p_[0], p_[1], zg + 2.9 + cz, su, 0.004, sz, rot)
+    lw = 0.05
+    for (cu, cz, su, sz) in ((0, 1.05 - lw / 2, bw, lw), (0, lw / 2, bw, lw), (-bw / 2 + lw / 2, 0.525, lw, 1.05),
+                             (bw / 2 - lw / 2, 0.525, lw, 1.05),
+                             (0, 0.15 + 0.45 - lw / 2, 0.59, lw), (0, 0.15 + lw / 2, 0.59, lw),
+                             (-0.295 + lw / 2, 0.375, lw, 0.45), (0.295 - lw / 2, 0.375, lw, 0.45)):
+        lines.append((*seg(cu, cz, su, sz), 0))
+    V, F, M = merge(lines)
+    make_mesh("H3_Backboard_Marks", V, F, ["metal_dark"], M, c, mode="none")
     pts = [(ring[0] + r * math.cos(a), ring[1] + r * math.sin(a), zg + 3.05) for a in np.linspace(0, 2 * math.pi, 25)]
     v, f = tube(pts, 0.01, 6, cap=False)
-    make_mesh("H4_Ring", v, f, ["rail_orange"], collection=c, mode="none")
+    ring_parts = [(v, f, 0)]
+    # ring bracket to the board
+    near = ring - nrm * r
+    v, f = box((near[0] + face[0]) / 2 - nrm[0] * 0.0, (near[1] + face[1]) / 2, zg + 2.99,
+               max(0.05, float(np.linalg.norm(near - face))) + 0.02, 0.16, 0.06, math.atan2(nrm[1], nrm[0]))
+    ring_parts.append((v, f, 0))
+    # net: tapered rope cylinder of 12 strands
+    for a in np.linspace(0, 2 * math.pi, 13)[:-1]:
+        strand = [(ring[0] + r * math.cos(a), ring[1] + r * math.sin(a), zg + 3.05),
+                  (ring[0] + 0.6 * r * math.cos(a + 0.3), ring[1] + 0.6 * r * math.sin(a + 0.3), zg + 2.65)]
+        v, f = tube(strand, 0.004, 4, cap=False)
+        ring_parts.append((v, f, 1))
+    V, F, M = merge(ring_parts)
+    make_mesh("H4_Ring", V, F, ["rail_orange", "white"], M, c, mode="none")
 
 
 def canopy(rect, ground, c):
@@ -1354,8 +1409,13 @@ def furniture(L, ground, c):
         else:                                     # benches U26-U33, U39
             long_x = ext[0] > ext[1]
             rot = 0.0 if long_x else math.pi / 2
-            bv, bf = box(cen[0], cen[1], zg + 0.38, 2.0, 0.45, 0.07, rot)
-            make_mesh(f"{k}_Bench_Seat", bv, bf, ["wood"], collection=c, mode="hull")
+            planks = []                            # three planks with 15 mm gaps, one hull for collision
+            for t in (-0.15, 0.0, 0.15):
+                q = cen + (np.array([0, t]) if long_x else np.array([t, 0]))
+                bv, bf = box(q[0], q[1], zg + 0.38, 2.0, 0.135, 0.05, rot)
+                planks.append((bv, bf, 0))
+            V, F, M = merge(planks)
+            make_mesh(f"{k}_Bench_Seat", V, F, ["wood"], M, c, mode="hull")
             parts = []
             for t in (-0.8, 0.8):
                 q = cen + (np.array([t, 0]) if long_x else np.array([0, t]))
@@ -1396,7 +1456,30 @@ def environment(m, ground, c):
         for ob in place_tree(f"ENV_Tree_{i:02d}", sp, (x, y), z, H, rot, c, collide=True):
             ob["mt_source"] = src
         n += 1
-    print(f"  trees: {n} placed ({len(extra)} assumed outside the drone photo)")
+    # far belt outside the playable bounds: render-only grass ring and a tree line for the horizon seen in
+    # frames 061-073 (birches, conifers to the east in the drone photo); assumed placement, no collision
+    R = 90.0
+    ring_o = [(x0 - R, y0 - R), (x1 + R, y0 - R), (x1 + R, y1 + R), (x0 - R, y1 + R)]
+    ring_i = [(x0, y0), (x1, y0), (x1, y1), (x0, y1)]
+    V = [(x, y, -0.01) for x, y in ring_o + ring_i]
+    F = [(k, (k + 1) % 4, 4 + (k + 1) % 4, 4 + k) for k in range(4)]
+    make_mesh("ENV_Far_Grass", np.array(V, float), F, ["grass"], collection=c, mode="none")
+    far = 0
+    for k in range(600):
+        if far >= 130:
+            break
+        side = k % 4
+        t = rng.uniform(0, 1)
+        dpt = rng.uniform(2.0, 40.0)
+        x, y = [(x0 + t * (x1 - x0), y0 - dpt), (x1 + dpt, y0 + t * (y1 - y0)),
+                (x0 + t * (x1 - x0), y1 + dpt), (x0 - dpt, y0 + t * (y1 - y0))][side]
+        sp = "S" if (side == 1 and rng.random() < 0.6) or rng.random() < 0.2 else "B"
+        H = float(rng.uniform(10, 19)) if sp == "B" else float(rng.uniform(8, 14))
+        for ob in place_tree(f"ENV_FarTree_{far:02d}", sp, (x, y), -0.01, H, float(rng.uniform(0, 6.28)), c,
+                             collide=False):
+            ob["mt_source"] = "assumed_far"
+        far += 1
+    print(f"  trees: {n} placed ({len(extra)} assumed outside the drone photo), far belt {far}")
 
 
 def bounds(m, c):

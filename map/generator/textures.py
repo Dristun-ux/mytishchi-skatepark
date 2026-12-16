@@ -93,13 +93,14 @@ def concrete_relief(path_stem, seed=1, rough=(0.62, 0.80), k=6.0, broom=False):
     _rough(r, f"{path_stem}_r.png")
 
 
-def concrete(path, base=(0.62, 0.61, 0.58), seed=1, contrast=0.16, stains=True):
+def concrete(path, base=(0.62, 0.61, 0.58), seed=1, contrast=0.08, stains=True):
     n = fbm(SIZE, seed)
     fine = _noise(SIZE, 1, seed + 99) * 0.5 + _noise(SIZE, 2, seed + 98) * 0.5
     v = 1 + (n - 0.5) * contrast * 2 + (fine - 0.5) * 0.06
     if stains:
         st = fbm(SIZE, seed + 5, ((4, 0.6), (16, 0.4)))
-        v *= 1 - np.clip((st - 0.62) * 1.2, 0, 0.12)
+        t = np.clip((st - 0.48) / 0.30, 0, 1)            # soft-edged damp/dirt patches, no hard outlines
+        v *= 1 - 0.07 * t * t * (3 - 2 * t)
     rgb = np.stack([v * base[0], v * base[1], v * base[2]], axis=-1)
     _save(rgb, path)
 
