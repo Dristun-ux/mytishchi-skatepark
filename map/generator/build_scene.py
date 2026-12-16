@@ -1214,9 +1214,9 @@ def build(out_path: Path):
           h_fn=lambda t: np.where(t >= tE, hE, hE_low + (hE - hE_low) * t / tE))
     ledge("M6", b("M6"), lg["M6"]["h"], ground, c_l, edges=("a", "b"), top_follow=False)
     ledge("M7", b("M7"), lg["M7"]["h"], ground, c_l, edges=("a", "b"), top_follow=False)
-    # parapet walls on the east and north edge of the NE deck
+    # Survey correction QA7: no W2 or W3 next to the curved fence.
     wh = P["ledges.W_wall_h"]
-    for wname in ("W1", "W2", "W3"):
+    for wname in ("W1",):
         pts = L(wname)
         d = pts[1] - pts[0]
         d /= np.linalg.norm(d)
