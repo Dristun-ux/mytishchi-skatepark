@@ -486,6 +486,9 @@ def build_terrain(res, P):
             uv[isc, 1] = rel @ ev / LV
         c = coll(zone_coll[lab])
         ob = make_mesh(oname, V, F, mats, fm, c, uv=uv, mode="triangle_mesh")
+        if lab == "W_deck":
+            from bridge_fair import smooth_bridge
+            smooth_bridge(ob.data)
         if regions:
             import json as _json
             ob["mt_graffiti_regions"] = _json.dumps(regions)
