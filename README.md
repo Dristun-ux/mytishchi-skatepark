@@ -1,12 +1,19 @@
 # Скейтпарк Мытищи — карта для skate.
 
-## [Скачать последнюю версию QA13 для Blender](https://github.com/Dristun-ux/mytishchi-skatepark/raw/main/download/Mytishchi_Blender.blend)
+## [Скачать последнюю версию QA15 для Blender](https://github.com/Dristun-ux/mytishchi-skatepark/raw/main/download/Mytishchi_Blender.blend)
 
-Один файл со встроенными текстурами. Открывается в Blender 5.3.1. Запуск в ReSkate пока не проверен.
-
-[Состав и контрольная сумма](download/VERSION.txt) · [Рабочая сцена QA13](map/Mytishchi_QA13.blend) · [Текстуры для рабочей сцены](map/textures/)
+[Рабочая сцена QA15](map/Mytishchi_QA15.blend) · [Состав и SHA-256](download/VERSION.txt)
 
 <!-- /latest-qa -->
+
+## [Скачать игровую сборку QA15 для ReSkate](https://github.com/Dristun-ux/mytishchi-skatepark/raw/main/download/MytishchiQA15-game.zip)
+
+Распакуйте папку `MytishchiQA15` в `Mods` рядом со `Skate.exe`. В игре откройте **Insert → Map → Travel → MytishchiQA15**.
+
+В QA15 добавлены 14 направляющих для гринда на перилах и коупингах и коллизии девяти металлических уголков. В обе сцены QA15 встроена 41 текстура. Проверка пакета ReSkate Studio прошла без ошибок. Загрузка QA15 в ReSkate подтверждена журналом игры. Проезд по каждой грани в игре пока не подтверждён.
+
+[SHA-256 игрового архива](download/MytishchiQA15-game.sha256)
+
 
 **Хочешь что-то поправить?** Читай [раздел Лёши](lesha/README.md): там объясняется, как прислать правку из Blender,
 поменять размер или просто сообщить, что не так.

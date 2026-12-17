@@ -1,0 +1,40 @@
+name: Assemble verified QA15 files
+on:
+  push:
+    branches: [codex/assemble-qa15-8a11767]
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /qa15-parts/
+            /download/
+            /map/Mytishchi_QA15.blend
+            /map/README.md
+            /README.md
+            /AGENTS.md
+            /.github/workflows/assemble-qa15.yml
+      - run: |
+          set -eu
+          test "$(git rev-parse HEAD^)" = ca27bd7731a913bc2dff385646c82762d5e07517
+          cat qa15-parts/0.* > download/MytishchiQA15-game.zip
+          echo '83f6ae2822f9b485c0965b36c8c7c1d090663d272e805ea38c98e365298b9598  download/MytishchiQA15-game.zip' | sha256sum -c -
+          git add -f -- download/MytishchiQA15-game.zip
+          cat qa15-parts/1.* > map/Mytishchi_QA15.blend
+          echo 'e4ad9e4a0dee1af192ee839cacf1d35cfff049dc20fcffe57c1f939b9d2308e6  map/Mytishchi_QA15.blend' | sha256sum -c -
+          git add -f -- map/Mytishchi_QA15.blend
+          cp map/Mytishchi_QA15.blend download/Mytishchi_Blender.blend
+          echo 'e4ad9e4a0dee1af192ee839cacf1d35cfff049dc20fcffe57c1f939b9d2308e6  download/Mytishchi_Blender.blend' | sha256sum -c -
+          git add -f -- download/Mytishchi_Blender.blend
+          git rm -q -r -- qa15-parts .github/workflows/assemble-qa15.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          commit=$(git commit-tree "$(git write-tree)" -p HEAD^ -m "Publish Mytishchi QA15 game, source, packed Blender scene and README files")
+          git push origin "$commit:refs/heads/main"
