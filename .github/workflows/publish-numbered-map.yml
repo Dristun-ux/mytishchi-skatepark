@@ -1,0 +1,69 @@
+name: Publish latest numbered Blender scene
+on:
+  push:
+    branches: [main, codex/bridge-qa-71c0efa]
+    paths: ['map/Mytishchi_QA*.blend']
+permissions:
+  contents: write
+concurrency:
+  group: publish-qa-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.event.before != '71c0efa92df0a1c5ea7535b6505c2cbb32f25e0e'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          ref: ${{ github.ref_name }}
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /README.md
+            /map/README.md
+            /map/Mytishchi_QA*.blend
+            /map/tools/pack_qa.py
+            /map/textures/
+            /download/VERSION.txt
+      - name: Choose newest numbered scene
+        id: scene
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import os,re,json
+          files={int(m[1]):p for p in Path("map").glob("Mytishchi_QA*.blend") if (m:=re.fullmatch(r"Mytishchi_QA([1-9][0-9]*)\.blend",p.name))}
+          n=max(files)
+          assert n>=int(json.loads(Path('download/VERSION.txt').read_text())['version'][2:])
+          with open(os.environ['GITHUB_OUTPUT'],'a') as f: print('file='+str(files[n]),file=f)
+          PY
+      - name: Pack and reopen the standalone scene
+        run: |
+          set -eu
+          base=https://download.blender.org/release/Blender5.3
+          file=blender-5.3.1-linux-x64.tar.xz
+          curl -fsSL --retry 2 "$base/$file" -o "$file"
+          curl -fsSL "$base/blender-5.3.1.sha256" | grep -F "$file" | sha256sum -c -
+          tar -xf "$file"
+          ./blender-5.3.1-linux-x64/blender -b --factory-startup --disable-autoexec "${{ steps.scene.outputs.file }}" --python-exit-code 1 --python map/tools/pack_qa.py
+          python3 - <<'PY'
+          from pathlib import Path
+          import json,re
+          v=json.loads(Path('download/VERSION.txt').read_text())['version']
+          for file in ('README.md','map/README.md'):
+              p=Path(file)
+              a,b=p.read_text().split('<!-- /latest-qa -->',1)
+              p.write_text(re.sub(r'QA[0-9]+',v,a)+'<!-- /latest-qa -->'+b)
+          PY
+      - name: Publish file and README together
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add --sparse -f download/Mytishchi_Blender.blend download/VERSION.txt README.md map/README.md
+          git diff --cached --quiet && exit 0
+          git commit -m 'Update latest QA download and both README links'
+          gh auth setup-git
+          git push origin "HEAD:refs/heads/$GITHUB_REF_NAME"
