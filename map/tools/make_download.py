@@ -13,6 +13,15 @@ from pathlib import Path
 import bpy
 
 ROOT = Path(__file__).resolve().parents[2]
+# Keep the latest numbered download when rebuilding the base generator.
+import re
+import runpy
+numbered = {int(m[1]):p for p in (ROOT / 'map').glob('Mytishchi_QA*.blend')
+            if (m := re.fullmatch(r'Mytishchi_QA([1-9][0-9]*)[.]blend', p.name))}
+if numbered:
+    bpy.ops.wm.open_mainfile(filepath=str(numbered[max(numbered)]), use_scripts=False)
+    runpy.run_path(str(ROOT / 'map' / 'tools' / 'pack_qa.py'))
+    raise SystemExit(0)
 src = ROOT / "map" / "Mytishchi.blend"
 dst_dir = ROOT / "download"
 dst_dir.mkdir(exist_ok=True)
